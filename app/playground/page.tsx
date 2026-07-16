@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import { RegexPlayground } from "@/components/playground/RegexPlayground";
 import { defaultPlaygroundState } from "@/lib/regex/initial-state";
+import { pageMetadata } from "@/lib/metadata";
 
-export const metadata: Metadata = { title: "Regex Playground", description: "在站內安全執行 JavaScript Regex，查看匹配、捕捉組與替換結果。", alternates: { canonical: "/playground" }, openGraph: { title: "Regex Playground", description: "安全、可視化、接近 SillyTavern 使用方式的 Regex 實驗室。", url: "/playground" } };
+export const metadata: Metadata = pageMetadata("Regex Playground", "在站內安全執行 JavaScript Regex，查看匹配、捕捉組與替換結果。", "/playground");
 type Props = { searchParams: Promise<Record<string, string | string[] | undefined>> };
 const short = (value: string | string[] | undefined, fallback: string, max: number) => typeof value === "string" && value.length <= max ? value : fallback;
 

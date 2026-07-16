@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import { absoluteSiteUrl } from "@/lib/site";
+import Link from "@/components/common/BaseLink";
 import { notFound } from "next/navigation";
 import { RuleBlock } from "@/components/library/RuleBlock";
 import { exampleItems } from "@/content/examples/index";
@@ -7,7 +8,7 @@ import { glossaryItems } from "@/content/glossary/index";
 import { getLessons } from "@/lib/content/loader";
 type Props={params:Promise<{slug:string}>};
 export function generateStaticParams(){return exampleItems.map(({slug})=>({slug}))}
-export async function generateMetadata({params}:Props):Promise<Metadata>{const {slug}=await params;const item=exampleItems.find((x)=>x.slug===slug);return item?{title:item.title,description:item.summary,alternates:{canonical:`/examples/${slug}`},openGraph:{title:item.title,description:item.summary,url:`/examples/${slug}`}}:{}}
+export async function generateMetadata({params}:Props):Promise<Metadata>{const {slug}=await params;const item=exampleItems.find((x)=>x.slug===slug);const url=absoluteSiteUrl(`/examples/${slug}`);return item?{title:item.title,description:item.summary,alternates:{canonical:url},openGraph:{title:item.title,description:item.summary,url}}:{}}
 export default async function ExamplePage({params}:Props){
  const {slug}=await params;
  const item=exampleItems.find((x)=>x.slug===slug);if(!item)notFound();

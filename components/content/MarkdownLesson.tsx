@@ -5,6 +5,7 @@ import rehypeSanitize, { defaultSchema } from "rehype-sanitize";
 import remarkGfm from "remark-gfm";
 import { CodeBlock } from "./CodeBlock";
 import type { TocItem } from "@/lib/content/loader";
+import { withBasePath } from "@/lib/paths";
 
 const safeSchema = {
   ...defaultSchema,
@@ -36,7 +37,7 @@ export function MarkdownLesson({ source, toc }: { source: string; toc: TocItem[]
     },
     a({ href = "", children }) {
       const external = /^https?:\/\//i.test(href);
-      return <a href={href} {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}>{children}{external && <span className="external-mark" aria-label="（另開新視窗）">↗</span>}</a>;
+      return <a href={external ? href : withBasePath(href)} {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}>{children}{external && <span className="external-mark" aria-label="（另開新視窗）">↗</span>}</a>;
     },
     blockquote({ children }) { return <blockquote className="callout">{children}</blockquote>; },
     table({ children }) { return <div className="table-scroll" tabIndex={0}><table>{children}</table></div>; },

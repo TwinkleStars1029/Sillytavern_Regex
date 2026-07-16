@@ -14,12 +14,11 @@
 - [ ] 200% zoom、深淺色、reduced motion、螢幕閱讀器抽查。
 - [ ] 逐頁像素／點擊 QA，確認導覽、篩選、複製與焦點。
 
-## Sites hosting（只由發布負責人執行）
+## GitHub Pages（只由發布負責人執行）
 
-- [ ] 使用 Sites hosting 建立 preview，確認 HTTPS 與深層路由重新整理。
-- [ ] 設定正式 URL／網域與 `NEXT_PUBLIC_SITE_URL`。
+- [ ] 在 repository 的 Settings → Pages 將 Source 設為 GitHub Actions。
+- [ ] 推送 `main`，確認 Deploy GitHub Pages workflow 的 build、audit 與 deploy 全部通過。
+- [ ] 確認正式 URL 為 `https://twinklestars1029.github.io/Sillytavern_Regex/`。
 - [ ] 執行 `npm run audit:production -- <production-url>` 或正式 URL smoke 流程。
 - [ ] 檢查 robots、sitemap、favicon、manifest、OG 圖與 404。
 - [ ] 建立 release tag，保存上一個可用 artifact／版本。
-
-本 repository 不提供會與 Sites Hosting 衝突的公開 GitHub deployment。

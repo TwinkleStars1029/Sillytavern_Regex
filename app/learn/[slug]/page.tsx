@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { absoluteSiteUrl } from "@/lib/site";
 import { notFound } from "next/navigation";
 import { MarkdownLesson } from "@/components/content/MarkdownLesson";
 import { ExerciseSection } from "@/components/exercise/ExerciseSection";
@@ -14,7 +15,8 @@ type Props = { params: Promise<{ slug: string }> };
 export function generateStaticParams() { return getLessons().map((lesson) => ({ slug: lesson.slug })); }
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const lesson = getLessonBySlug((await params).slug); if (!lesson) return {};
-  return { title: `第 ${lesson.order} 課｜${lesson.title}`, description: lesson.description, alternates: { canonical: `/learn/${lesson.slug}` }, openGraph: { title: `第 ${lesson.order} 課｜${lesson.title}`, description: lesson.description, url: `/learn/${lesson.slug}` } };
+  const url = absoluteSiteUrl(`/learn/${lesson.slug}`);
+  return { title: `第 ${lesson.order} 課｜${lesson.title}`, description: lesson.description, alternates: { canonical: url }, openGraph: { title: `第 ${lesson.order} 課｜${lesson.title}`, description: lesson.description, url } };
 }
 export default async function LessonPage({ params }: Props) {
   const lesson = getLessonBySlug((await params).slug); if (!lesson) notFound();

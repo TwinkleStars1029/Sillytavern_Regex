@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/common/BaseLink";
 import type { Lesson } from "@/lib/content/schemas";
 
 export function LessonSidebar({ lessons, currentId }: { lessons: Lesson[]; currentId: string }) {

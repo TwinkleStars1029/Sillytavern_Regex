@@ -1,12 +1,14 @@
-# Tavern Regex Interactive Classroom
+# Regex Tavern: Interactive Pattern Learning
 
 An interactive, Traditional Chinese learning platform that teaches practical regular expressions through 15 structured lessons, 77 behavior-graded exercises, a safe in-browser playground, review queues, reference patterns, and worked examples.
 
 The product is designed for people who customize AI role-play interfaces but find conventional Regex documentation too abstract. Learners can read a concept, change a pattern, see matches and capture groups, run hidden behavioral tests, and immediately understand why an answer works.
 
-> This is an independent, unofficial educational project. It is not affiliated with or endorsed by SillyTavern or its maintainers. No third-party logos or proprietary assets are included.
+> This is an independent, unofficial educational project. Third-party product names are referenced only to identify compatibility and educational context. The project is not affiliated with or endorsed by SillyTavern or its maintainers, and it includes no third-party logos or proprietary assets.
 
 [繁體中文 README](README.zh-TW.md)
+
+Live demo: **https://twinklestars1029.github.io/Sillytavern_Regex/**
 
 ## What the project does
 
@@ -38,7 +40,7 @@ Suggested judge flow:
 4. Open `/examples`, load an example into the Playground, and inspect its output.
 5. Open `/practice/review` to see how missed questions become a targeted review queue.
 
-The hosted test URL must be made public before submission. The current configured Sites URL is not yet a valid judge handoff because it returns `401 Unauthorized` without a signed-in session.
+The production site is deployed to GitHub Pages by the repository's GitHub Actions workflow. No account or credentials are required.
 
 ## Verification
 
@@ -60,7 +62,7 @@ Latest local verification on July 16, 2026:
 
 ## Technical implementation
 
-The site uses TypeScript, React, Vinext, and Cloudflare-compatible ESM output. Lesson Markdown is normalized into a validated content layer; exercises, examples, cheatsheets, and glossary entries use typed catalogs.
+The site uses TypeScript, React, and Vinext, and is exported as a static GitHub Pages site. Lesson Markdown is normalized into a validated content layer; exercises, examples, cheatsheets, and glossary entries use typed catalogs.
 
 The most important non-trivial implementation is the safety boundary around arbitrary Regex and generated HTML:
 

@@ -1,14 +1,15 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import Link from "@/components/common/BaseLink";
+import { absoluteSiteUrl } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "關於本站",
-  description: "酒館 Regex 互動教室的定位、使用聲明與隱私說明。",
-  alternates: { canonical: "/about" },
+  description: "Regex Tavern 互動教室的定位、使用聲明與隱私說明。",
+  alternates: { canonical: absoluteSiteUrl("/about") },
   openGraph: {
     title: "關於本站",
-    description: "酒館 Regex 互動教室的定位、使用聲明與隱私說明。",
-    url: "/about",
+    description: "Regex Tavern 互動教室的定位、使用聲明與隱私說明。",
+    url: absoluteSiteUrl("/about"),
   },
 };
 

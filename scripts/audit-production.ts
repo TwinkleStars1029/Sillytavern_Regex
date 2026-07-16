@@ -5,14 +5,15 @@ import { exampleItems } from "../content/examples/index.ts";
 type WorkerLike = {
   fetch(request: Request, env: unknown, context: unknown): Promise<Response>;
 };
+type VinextHandler = (request: Request, context: unknown) => Promise<Response>;
 
 const remoteOrigin = process.argv[2]?.replace(/\/$/, "");
-let worker: WorkerLike | undefined;
+let worker: WorkerLike | VinextHandler | undefined;
 
 if (!remoteOrigin) {
   const workerUrl = new URL("../dist/server/index.js", import.meta.url);
   workerUrl.searchParams.set("audit", String(Date.now()));
-  worker = (await import(workerUrl.href)).default as WorkerLike;
+  worker = (await import(workerUrl.href)).default as WorkerLike | VinextHandler;
 }
 
 const env = {
@@ -46,11 +47,10 @@ async function request(path: string) {
       signal: AbortSignal.timeout(15_000),
     });
   }
-  return worker!.fetch(
-    new Request(url, { headers: { accept: "text/html" } }),
-    env,
-    context,
-  );
+  const localRequest = new Request(url, { headers: { accept: "text/html" } });
+  return typeof worker === "function"
+    ? worker(localRequest, {})
+    : worker!.fetch(localRequest, env, context);
 }
 
 for (const route of routes) {

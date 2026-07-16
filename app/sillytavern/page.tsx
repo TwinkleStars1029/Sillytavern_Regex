@@ -1,16 +1,17 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import Link from "@/components/common/BaseLink";
 import { MarkdownLesson } from "@/components/content/MarkdownLesson";
 import { appendixDocument } from "@/lib/content/course-documents";
+import { absoluteSiteUrl } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "SillyTavern Regex 設定指南",
   description: "Find Regex、Replace With、Affects、Ephemerality、Global/Scoped 與順序說明。",
-  alternates: { canonical: "/sillytavern" },
+  alternates: { canonical: absoluteSiteUrl("/sillytavern") },
   openGraph: {
     title: "SillyTavern Regex 設定指南",
     description: "Find Regex、Replace With、Affects、Ephemerality、Global/Scoped 與順序說明。",
-    url: "/sillytavern",
+    url: absoluteSiteUrl("/sillytavern"),
   },
 };
 

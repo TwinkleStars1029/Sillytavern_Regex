@@ -7,7 +7,7 @@ workerUrl.searchParams.set("e2e", `${process.pid}-${Date.now()}`);
 const { default: worker } = await import(workerUrl.href);
 const env = { ASSETS: { fetch: async () => new Response("Not found", { status: 404 }) } };
 const ctx = { waitUntil() {}, passThroughOnException() {} };
-async function page(path) { const response = await worker.fetch(new Request(`http://localhost${path}`, { headers: { accept: "text/html" } }), env, ctx); return { response, html: await response.text() }; }
+async function page(path) { const request = new Request(`http://localhost${path}`, { headers: { accept: "text/html" } }); const response = typeof worker === "function" ? await worker(request, {}) : await worker.fetch(request, env, ctx); return { response, html: await response.text() }; }
 
 test("homepage CTA, overview and first-to-second navigation form a reading flow", async () => {
   const home = await page("/"); assert.match(home.html, /href="\/learn\/introduction"[^>]*>從前言開始/); assert.match(home.html, /href="\/learn\/regex-as-text-detector"/);

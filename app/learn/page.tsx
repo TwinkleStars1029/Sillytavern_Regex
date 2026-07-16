@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import Link from "@/components/common/BaseLink";
 import { StageLessons, type LessonSummary } from "@/components/lesson/StageLessons";
 import { getLessonSummaries } from "@/lib/content/loader";
+import { pageMetadata } from "@/lib/metadata";
 
-export const metadata: Metadata = { title: "課程總覽", description: "依初階、進階與應用三階段瀏覽 15 堂酒館 Regex 教材。", alternates: { canonical: "/learn" } };
+export const metadata: Metadata = pageMetadata("課程總覽", "依初階、進階與應用三階段瀏覽 15 堂酒館 Regex 教材。", "/learn");
 const stageInfo = {
   beginner: ["第一階段 · 初階", "建立 Regex 的搜尋、跳脫、量詞與捕捉直覺。"],
   intermediate: ["第二階段 · 進階", "控制跨行、貪婪、前後文與 flags。"],

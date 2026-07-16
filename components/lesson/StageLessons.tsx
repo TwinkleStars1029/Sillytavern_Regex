@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import Link from "@/components/common/BaseLink";
 import { useEffect, useState } from "react";
 import { readLearningState } from "@/lib/storage/progress-store";
 

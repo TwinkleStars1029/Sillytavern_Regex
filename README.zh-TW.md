@@ -1,8 +1,10 @@
-# 酒館 Regex 互動教室
+# Regex Tavern 互動教室
 
 專為 SillyTavern 使用者設計的繁體中文 Regex 靜態教材網站。1.0 內容包含 15 課、77 題行為式互動練習、安全 Playground、練習／錯題中心、34 個速查模板、12 個教材案例及 15 個術語。
 
-這是獨立製作的非官方教學資源，與 SillyTavern 專案、維護者及相關服務沒有隸屬、合作或背書關係。
+這是獨立製作的非官方教學資源。第三方產品名稱僅用於說明相容性與教學情境；本專案與 SillyTavern 專案、維護者及相關服務沒有隸屬、合作或背書關係，也不包含第三方 Logo 或專有素材。
+
+線上版本：**https://twinklestars1029.github.io/Sillytavern_Regex/**
 
 ## 本機開發
 
@@ -13,7 +15,7 @@ npm ci
 npm run dev
 ```
 
-Vinext build 保留現有 Cloudflare/Sites 架構。正式發布由 Sites hosting 負責。
+正式版本以 Vinext 靜態匯出，並由 GitHub Actions 自動部署至 GitHub Pages。
 
 ## 品質閘門
 
@@ -55,4 +57,3 @@ npm run quality
 - [發布檢查表](docs/release-checklist.md)
 - [Rollback 流程](docs/rollback.md)
 - [完整開發手冊](docs/網站開發手冊.md)
-

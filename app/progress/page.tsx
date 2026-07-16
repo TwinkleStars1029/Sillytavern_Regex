@@ -4,8 +4,9 @@ import { ClearProgressButton } from "@/components/progress/ClearProgressButton";
 import { ExerciseProgressSummary } from "@/components/progress/ExerciseProgressSummary";
 import { exercises } from "@/lib/content/exercises";
 import { getLessonSummaries, getLessons } from "@/lib/content/loader";
+import { pageMetadata } from "@/lib/metadata";
 
-export const metadata: Metadata = { title: "學習進度", description: "查看課程與互動練習進度。", alternates: { canonical: "/progress" } };
+export const metadata: Metadata = pageMetadata("學習進度", "查看課程與互動練習進度。", "/progress");
 export default function ProgressPage() {
   const summaries = getLessonSummaries();
   const lessons: LessonSummary[] = summaries.map((item) => ({ ...item.lesson, readingMinutes: item.readingMinutes, exerciseCount: exercises.filter((exercise) => exercise.lessonId === item.lesson.id).length }));

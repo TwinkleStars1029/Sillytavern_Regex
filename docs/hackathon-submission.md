@@ -8,9 +8,7 @@ This file is written in English so its content can be reused in the official sub
 
 ## Project title
 
-**Tavern Regex Interactive Classroom**
-
-Before submission, confirm that the title and demo comply with any applicable third-party trademark rules. A more product-neutral alternative is **Regex Tavern: Interactive Pattern Learning**.
+**Regex Tavern: Interactive Pattern Learning**
 
 ## One-line pitch
 
@@ -18,7 +16,7 @@ An interactive Traditional Chinese course that turns practical Regex learning in
 
 ## Short description
 
-Tavern Regex Interactive Classroom helps Traditional Chinese learners move from copying fragile patterns to understanding and testing them. It combines 15 structured lessons with 77 in-page exercises, a safe Regex Playground, personalized review queues, 34 cheatsheet patterns, 12 worked examples, and a glossary.
+Regex Tavern helps Traditional Chinese learners move from copying fragile patterns to understanding and testing them. It combines 15 structured lessons with 77 in-page exercises, a safe Regex Playground, personalized review queues, 34 cheatsheet patterns, 12 worked examples, and a glossary.
 
 Unlike tutorials that grade a learner by comparing one exact answer string, this project runs hidden behavioral tests. Different Regex solutions can pass when they produce the correct matches, captures, replacements, flags, and rule order. User-authored patterns run in an isolated Web Worker with strict timeout and size limits. Generated HTML is sanitized and rendered inside a sandboxed iframe with a dedicated CSP.
 
@@ -38,7 +36,7 @@ Practical Regex learners often face a gap between abstract syntax references and
 
 ## How it was built
 
-The application uses TypeScript, React, Vinext, and a Cloudflare-compatible Sites build. Markdown curriculum content is normalized into validated typed records. Exercise answers are graded by running authored cases through a shared Regex engine. Arbitrary patterns execute in a dedicated worker that is terminated and rebuilt on timeout. HTML output passes through an allowlist sanitizer before entering a permissionless iframe with a dedicated Content Security Policy.
+The application uses TypeScript, React, and Vinext, with a static export deployed to GitHub Pages through GitHub Actions. Markdown curriculum content is normalized into validated typed records. Exercise answers are graded by running authored cases through a shared Regex engine. Arbitrary patterns execute in a dedicated worker that is terminated and rebuilt on timeout. HTML output passes through an allowlist sanitizer before entering a permissionless iframe with a dedicated Content Security Policy.
 
 The release gate validates all 15 lessons, all 77 reference answers and wrong-answer fixtures, library content, internal links, accessibility requirements, security boundaries, bundle budgets, 37 routes, production rendering, smoke flows, and end-to-end learning navigation.
 
@@ -74,7 +72,7 @@ The second challenge was fair grading. Exact-string grading would reject valid a
 
 ## Judge testing instructions
 
-Hosted URL: **[PUBLIC URL REQUIRED]**
+Hosted URL: **https://twinklestars1029.github.io/Sillytavern_Regex/**
 
 No login or credentials should be required. Recommended flow:
 
@@ -101,7 +99,7 @@ Use original screen recording and your own narration. Do not add copyrighted mus
 
 **Visual:** Homepage, then the three learning stages.
 
-**Narration:** “Regex is powerful, but most learners meet it as abstract syntax. Tavern Regex Interactive Classroom turns a Traditional Chinese curriculum into a complete read, try, test, and review experience.”
+**Narration:** “Regex is powerful, but most learners meet it as abstract syntax. Regex Tavern turns a Traditional Chinese curriculum into a complete read, try, test, and review experience.”
 
 ### 0:15–0:40 — Lesson experience
 
@@ -142,17 +140,16 @@ Use original screen recording and your own narration. Do not add copyrighted mus
 ## Submission blockers
 
 - [ ] Verify the official submission-period start date against the first qualifying commit on July 14, 2026.
-- [ ] Make the hosted site public; the configured production URL currently returns `401 Unauthorized`.
-- [ ] Put the final public URL in this file, the README, and the Devpost testing field.
+- [ ] Enable GitHub Pages with **GitHub Actions** as the publishing source and confirm the public URL loads while signed out.
+- [x] Put the final public URL in this file and the README; copy it to the Devpost testing field.
 - [ ] Decide whether the repository will be public or private.
 - [ ] If public, add the project owner's chosen license before publishing.
 - [ ] If private, share it with `testing@devpost.com` and `build-week-event@openai.com`.
 - [ ] Confirm that every dependency, font, image, and third-party reference complies with its license and the event rules.
-- [ ] Confirm the project title and on-screen third-party product-name references comply with the event's trademark rule.
+- [ ] Confirm that descriptive on-screen third-party product-name references comply with the event's trademark rule; do not use third-party logos or imply endorsement.
 - [ ] Record an English demo with clear narration and a duration below three minutes.
 - [ ] Upload the video publicly to YouTube and add its URL to Devpost.
 - [ ] Show Codex and GPT-5.6 usage in the video, including the core session and a passing verification run.
 - [ ] Replace all bracketed placeholders in the submission materials.
 - [ ] Re-run `npm run quality` on the exact submitted commit.
 - [ ] Test the public URL in a signed-out/incognito browser, including a deep link and 404 page.
-

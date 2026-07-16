@@ -1,17 +1,18 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import Link from "@/components/common/BaseLink";
 import { MarkdownLesson } from "@/components/content/MarkdownLesson";
 import { introductionDocument } from "@/lib/content/course-documents";
 import { getLessons } from "@/lib/content/loader";
+import { absoluteSiteUrl } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "前言：Regex 在 SillyTavern 裡是做什麼的？",
   description: "開始十五堂課以前，先認識 Regex 能替 SillyTavern 對話完成哪些文字整理工作。",
-  alternates: { canonical: "/learn/introduction" },
+  alternates: { canonical: absoluteSiteUrl("/learn/introduction") },
   openGraph: {
     title: "前言：Regex 在 SillyTavern 裡是做什麼的？",
     description: "開始十五堂課以前，先認識 Regex 能替 SillyTavern 對話完成哪些文字整理工作。",
-    url: "/learn/introduction",
+    url: absoluteSiteUrl("/learn/introduction"),
   },
 };
 

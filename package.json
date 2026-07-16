@@ -1,5 +1,5 @@
 {
-  "name": "sillytavern-regex-tutorial",
+  "name": "regex-tavern-interactive-learning",
   "version": "1.0.0",
   "private": true,
   "engines": {
@@ -8,6 +8,8 @@
   "scripts": {
     "dev": "vinext dev",
     "build": "vinext build",
+    "build:pages": "vinext build",
+    "audit:pages": "node scripts/audit-github-pages.mjs",
     "start": "vinext start",
     "typecheck": "tsc --noEmit",
     "validate:content": "node --experimental-strip-types scripts/validate-content.ts",
@@ -43,7 +45,6 @@
     "sanitize-html": "^2.17.0"
   },
   "devDependencies": {
-    "@cloudflare/vite-plugin": "1.44.0",
     "@cloudflare/workers-types": "^5.20260714.1",
     "@tailwindcss/postcss": "4.2.1",
     "@types/node": "22.19.19",
@@ -59,8 +60,7 @@
     "tailwindcss": "4.2.1",
     "typescript": "5.9.3",
     "vinext": "0.0.50",
-    "vite": "8.1.4",
-    "wrangler": "4.110.0"
+    "vite": "8.1.4"
   },
   "type": "module"
 }

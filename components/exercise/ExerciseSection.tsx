@@ -1,5 +1,5 @@
 "use client";
-import Link from "next/link";
+import Link from "@/components/common/BaseLink";
 import type { Exercise } from "@/lib/grading/types";
 import { useLearningState } from "@/lib/storage/use-learning-state";
 import { exampleItems } from "@/content/examples/index";
