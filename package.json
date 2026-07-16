@@ -8,7 +8,7 @@
   "scripts": {
     "dev": "vinext dev",
     "build": "vinext build",
-    "build:pages": "vinext build",
+    "build:pages": "node scripts/build-github-pages.mjs",
     "audit:pages": "node scripts/audit-github-pages.mjs",
     "start": "vinext start",
     "typecheck": "tsc --noEmit",
@@ -26,7 +26,7 @@
     "test:e2e": "node --test tests/e2e/learning-flow.test.mjs",
     "test:security": "node --experimental-strip-types --test tests/security/release-security.test.ts tests/unit/html-preview.test.ts tests/unit/worker-client.test.ts tests/unit/catastrophic-timeout.test.mjs",
     "test:smoke": "node --test tests/production-smoke.test.mjs",
-    "quality": "npm run format:check && npm run lint && npm run typecheck && npm run audit:content && npm run audit:a11y && npm run validate:content && npm run validate:exercises && npm run validate:examples && npm run check:links && npm run test && npm run test:security && npm run build && npm run audit:bundle && npm run audit:production && npm run test:smoke && npm run test:e2e",
+    "quality": "npm run format:check && npm run lint && npm run typecheck && npm run audit:content && npm run audit:a11y && npm run validate:content && npm run validate:exercises && npm run validate:examples && npm run check:links && npm run build && npm run test && npm run test:security && npm run audit:bundle && npm run audit:production && npm run test:smoke && npm run test:e2e",
     "test:ci": "npm run quality",
     "lint": "eslint . --ignore-pattern dist --ignore-pattern .next",
     "db:generate": "drizzle-kit generate"
