@@ -1,0 +1,92 @@
+[
+  {
+    "id": "lesson-01", "order": 1, "slug": "regex-as-text-detector", "title": "Regex 是文字偵測器",
+    "description": "從日常搜尋理解 Regex 如何找到並替換文字。", "stage": "beginner",
+    "objectives": ["理解 Regex 是描述文字模式的規則", "完成最基本的尋找與替換"], "prerequisites": [],
+    "sourceFile": "content/course/ch1.md", "status": "published", "updatedAt": "2026-07-16"
+  },
+  {
+    "id": "lesson-02", "order": 2, "slug": "special-characters-and-escaping", "title": "特殊符號與跳脫",
+    "description": "辨認特殊符號，並用反斜線尋找符號本身。", "stage": "beginner",
+    "objectives": ["辨認常見 Regex 特殊符號", "正確使用跳脫字元"], "prerequisites": ["lesson-01"],
+    "sourceFile": "content/course/ch2.md", "status": "published", "updatedAt": "2026-07-16"
+  },
+  {
+    "id": "lesson-03", "order": 3, "slug": "dot-star-plus", "title": "用 .、*、+ 找不固定長度的內容",
+    "description": "運用萬用字元與量詞處理長度不固定的文字。", "stage": "beginner",
+    "objectives": ["理解點號的匹配範圍", "區分星號與加號量詞"], "prerequisites": ["lesson-02"],
+    "sourceFile": "content/course/ch3.md", "status": "published", "updatedAt": "2026-07-14"
+  },
+  {
+    "id": "lesson-04", "order": 4, "slug": "capture-groups-and-replacement", "title": "括號捕捉與 $1 替換",
+    "description": "把匹配內容分組保存，再放回替換結果。", "stage": "beginner",
+    "objectives": ["建立捕捉分組", "使用 $1 與多個捕捉結果"], "prerequisites": ["lesson-03"],
+    "sourceFile": "content/course/ch4.md", "status": "published", "updatedAt": "2026-07-14"
+  },
+  {
+    "id": "lesson-05", "order": 5, "slug": "sillytavern-regex-workflow", "title": "酒館 Regex 的基本使用流程",
+    "description": "把 Find、Replace 與影響範圍組合成第一條完整規則。", "stage": "beginner",
+    "objectives": ["理解酒館 Regex 執行流程", "建立並測試完整規則"], "prerequisites": ["lesson-04"],
+    "sourceFile": "content/course/ch5.md", "status": "published", "updatedAt": "2026-07-14"
+  },
+  {
+    "id": "lesson-06", "order": 6, "slug": "greedy-and-lazy", "title": "貪婪與非貪婪",
+    "description": "控制匹配終點，避免一次吃掉多個區塊。", "stage": "intermediate",
+    "objectives": ["比較貪婪與非貪婪匹配", "選擇安全的區塊匹配寫法"], "prerequisites": ["lesson-05"],
+    "sourceFile": "content/course/ch6.md", "status": "published", "updatedAt": "2026-07-14"
+  },
+  {
+    "id": "lesson-07", "order": 7, "slug": "groups-alternation-optionals", "title": "分組、或、可選內容",
+    "description": "使用分組、alternation 與問號組合更有彈性的規則。", "stage": "intermediate",
+    "objectives": ["使用 A|B 表達選擇", "建立可選分組"], "prerequisites": ["lesson-06"],
+    "sourceFile": "content/course/ch7.md", "status": "published", "updatedAt": "2026-07-14"
+  },
+  {
+    "id": "lesson-08", "order": 8, "slug": "multiline-and-whitespace", "title": "多行內容、換行、空白處理",
+    "description": "可靠地匹配跨行文字與各種空白格式。", "stage": "intermediate",
+    "objectives": ["處理換行與空白字元", "撰寫可跨行的匹配"], "prerequisites": ["lesson-07"],
+    "sourceFile": "content/course/ch8.md", "status": "published", "updatedAt": "2026-07-14"
+  },
+  {
+    "id": "lesson-09", "order": 9, "slug": "lookaround", "title": "Lookahead（附 Lookbehind）",
+    "description": "檢查前後文條件，而不把條件本身放入匹配。", "stage": "intermediate",
+    "objectives": ["理解前瞻不消耗文字", "辨認適合使用後顧的情境"], "prerequisites": ["lesson-08"],
+    "sourceFile": "content/course/ch9.md", "status": "published", "updatedAt": "2026-07-14"
+  },
+  {
+    "id": "lesson-10", "order": 10, "slug": "flags-and-match-modes", "title": "Flags 與酒館常見匹配模式",
+    "description": "掌握 g、i、m、s 對 Regex 行為的影響。", "stage": "intermediate",
+    "objectives": ["區分四種常用 flags", "為酒館規則選擇正確模式"], "prerequisites": ["lesson-09"],
+    "sourceFile": "content/course/ch10.md", "status": "published", "updatedAt": "2026-07-14"
+  },
+  {
+    "id": "lesson-11", "order": 11, "slug": "hide-thinking-blocks", "title": "隱藏 AI 的思考區塊",
+    "description": "以實務規則移除或隱藏 thinking 類區塊。", "stage": "applied",
+    "objectives": ["匹配完整思考區塊", "評估刪除與顯示端隱藏"], "prerequisites": ["lesson-10"],
+    "sourceFile": "content/course/ch11.md", "status": "published", "updatedAt": "2026-07-14"
+  },
+  {
+    "id": "lesson-12", "order": 12, "slug": "render-story-card", "title": "把 <story> 渲染成漂亮正文卡",
+    "description": "捕捉 story 內容並替換成可閱讀的 HTML 卡片。", "stage": "applied",
+    "objectives": ["擷取 story 區塊內容", "建立安全清楚的替換模板"], "prerequisites": ["lesson-11"],
+    "sourceFile": "content/course/ch12.md", "status": "published", "updatedAt": "2026-07-14"
+  },
+  {
+    "id": "lesson-13", "order": 13, "slug": "render-json-patch", "title": "把 JSONPatch 變成變數更新卡",
+    "description": "把結構化更新資訊轉換成容易閱讀的狀態卡。", "stage": "applied",
+    "objectives": ["辨認 JSONPatch 輸出結構", "設計更新卡的匹配與替換"], "prerequisites": ["lesson-12"],
+    "sourceFile": "content/course/ch13.md", "status": "published", "updatedAt": "2026-07-14"
+  },
+  {
+    "id": "lesson-14", "order": 14, "slug": "interactive-buttons", "title": "互動按鈕與 /setinput 設計",
+    "description": "將選項文字轉成可操作的酒館互動按鈕。", "stage": "applied",
+    "objectives": ["分清 Regex 與命令的責任", "設計可維護的互動選項"], "prerequisites": ["lesson-13"],
+    "sourceFile": "content/course/ch14.md", "status": "published", "updatedAt": "2026-07-14"
+  },
+  {
+    "id": "lesson-15", "order": 15, "slug": "complete-output-system", "title": "設計完整的酒館輸出格式",
+    "description": "整合正文、狀態與選項，規劃完整輸出與 Regex 執行順序。", "stage": "applied",
+    "objectives": ["設計穩定的輸出協定", "安排多條規則的執行順序"], "prerequisites": ["lesson-14"],
+    "sourceFile": "content/course/ch15.md", "status": "published", "updatedAt": "2026-07-14"
+  }
+]

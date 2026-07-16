@@ -1,0 +1,32 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22.13.0
+          cache: npm
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - run: npm run format:check
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npm run audit:content
+      - run: npm run audit:a11y
+      - run: npm run validate:content
+      - run: npm run validate:exercises
+      - run: npm run validate:examples
+      - run: npm run check:links
+      - run: npm run test
+      - run: npm run test:security
+      - run: npm run build
+      - run: npm run audit:bundle
+      - run: npm run audit:production
+      - run: npm run test:smoke
+      - run: npm run test:e2e

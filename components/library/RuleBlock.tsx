@@ -1,0 +1,2 @@
+import { RuleActions } from "./RuleActions";
+export function RuleBlock({find,flags,replace,input}:{find:string;flags:string;replace:string;input:string}){return <div className="rule-block"><div><strong>Find</strong><pre>{find||"（指南項目，無單一規則）"}</pre></div><div><strong>Flags</strong><pre>{flags||"（無）"}</pre></div><div><strong>Replace</strong><pre>{replace||"（留空）"}</pre></div>{find&&<RuleActions pattern={find} flags={flags} replacement={replace} input={input}/>}</div>}

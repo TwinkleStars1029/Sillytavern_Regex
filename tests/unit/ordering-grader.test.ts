@@ -1,0 +1,3 @@
+import assert from "node:assert/strict"; import test from "node:test";
+import { exercises } from "../../content/exercises/index.ts"; import { gradeExercise } from "../../lib/grading/grade-exercise.ts"; import { trustedReferenceRunner } from "../../lib/grading/reference-runner.ts";
+test("ordering grader accepts exact sequence and explains wrong impact",async()=>{const exercise=exercises.find((item)=>item.id==="l15-e01")!;assert.equal((await gradeExercise(exercise,exercise.referenceAnswer,trustedReferenceRunner)).passed,true);const wrong=await gradeExercise(exercise,exercise.typicalWrongAnswer,trustedReferenceRunner);assert.equal(wrong.passed,false);assert.match(wrong.cases[0].reason??"",/HTML|刪除/)});
