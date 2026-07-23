@@ -5,10 +5,10 @@ import { exerciseTypes } from "../lib/grading/types.ts";
 
 const errors: string[] = [];
 const fail = (id: string, message: string) => errors.push(`${id}: ${message}`);
-const expectedCounts: Record<string, number> = { "lesson-01": 3, "lesson-02": 5, "lesson-03": 8, "lesson-04": 10, "lesson-05": 7, "lesson-06": 5, "lesson-07": 5, "lesson-08": 5, "lesson-09": 5, "lesson-10": 5, "lesson-11": 3, "lesson-12": 3, "lesson-13": 3, "lesson-14": 3, "lesson-15": 3 };
+const expectedCounts: Record<string, number> = { "lesson-01": 3, "lesson-02": 5, "lesson-03": 8, "lesson-04": 10, "lesson-05": 7, "lesson-06": 5, "lesson-07": 5, "lesson-08": 5, "lesson-09": 5, "lesson-10": 5, "lesson-11": 3, "lesson-12": 3, "lesson-13": 3, "lesson-14": 3, "lesson-15": 4 };
 const behavioral = new Set(["regex-find", "regex-replace", "fix-regex", "flags", "open-design", "ordering"]);
 
-if (exercises.length !== 77) fail("catalog", `expected 77 exercises, found ${exercises.length}`);
+if (exercises.length !== 78) fail("catalog", `expected 78 exercises, found ${exercises.length}`);
 const ids = new Set<string>();
 for (const exercise of exercises) {
   if (ids.has(exercise.id)) fail(exercise.id, "duplicate id");

@@ -22,7 +22,37 @@ test("server-renders the formal homepage without starter markers", async () => {
 });
 
 test("server-renders course overview and supporting routes", async () => {
-  for (const [route, marker] of [["/learn", "課程總覽"], ["/learn/introduction", "文字小幫手"], ["/progress", "學習進度"], ["/about", "非官方聲明"], ["/practice", "練習中心"]]) {
+  for (const [route, marker] of [["/learn", "課程總覽"], ["/learn/introduction", "Regex 在 SillyTavern 裡是做什麼的"], ["/progress", "學習進度"], ["/about", "非官方聲明"], ["/practice", "練習中心"]]) {
     const response = await render(route); const html = await response.text(); assert.equal(response.status, 200, route); assert.match(html, new RegExp(marker), route);
   }
+});
+
+test("course overview renders exercise counts from the exercise catalog", async () => {
+  const response = await render("/learn");
+  const html = await response.text();
+  assert.equal(response.status, 200);
+  assert.match(html, /把四種資料組成一套輸出協議[\s\S]*?4 個練習段落/);
+});
+
+test("course overview places a checkpoint after every stage", async () => {
+  const response = await render("/learn");
+  const html = await response.text();
+  assert.equal(response.status, 200);
+  assert.equal(html.match(/class="lesson-number"/g)?.length, 15);
+  for (const anchor of ["beginner", "intermediate", "applied", "final"])
+    assert.match(html, new RegExp(`href="(?:/Sillytavern_Regex)?/practice/challenges#${anchor}"`));
+  assert.equal(html.match(/Checkpoint · 階段驗收/g)?.length, 3);
+
+  const progressResponse = await render("/progress");
+  const progressHtml = await progressResponse.text();
+  assert.equal(progressResponse.status, 200);
+  assert.doesNotMatch(progressHtml, /Checkpoint · 階段驗收/);
+});
+
+test("applied lessons preserve recaps without rendering authored static exercises", async () => {
+  const response = await render("/learn/hide-thinking-blocks");
+  const html = await response.text();
+  assert.equal(response.status, 200);
+  assert.match(html, /第十一課回顧/);
+  assert.doesNotMatch(html, /練習：先判斷，再動手/);
 });

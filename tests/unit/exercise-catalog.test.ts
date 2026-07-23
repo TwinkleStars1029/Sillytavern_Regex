@@ -17,7 +17,7 @@ test("every reference passes and every authored wrong fixture fails", async () =
 
 test("lessons 6–15 and three challenge stages meet Phase 4 coverage", () => {
   assert.deepEqual([6,7,8,9,10].map((order) => exercises.filter((item) => item.lessonId === `lesson-${String(order).padStart(2,"0")}`).length), [5,5,5,5,5]);
-  assert.deepEqual([11,12,13,14,15].map((order) => exercises.filter((item) => item.lessonId === `lesson-${order}`).length), [3,3,3,3,3]);
+  assert.deepEqual([11,12,13,14,15].map((order) => exercises.filter((item) => item.lessonId === `lesson-${order}`).length), [3,3,3,3,4]);
   for (const stage of ["beginner","intermediate","applied"]) assert.ok(exercises.some((item) => item.collection === "challenge" && item.stage === stage));
-  assert.equal(exercises.filter((item) => item.status === "published").length, 77);
+  assert.equal(exercises.filter((item) => item.status === "published").length, 78);
 });

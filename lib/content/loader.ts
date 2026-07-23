@@ -2,6 +2,7 @@ import lessonsJson from "@/content/lessons/index.json";
 import { rawLessonSources } from "./raw-lessons";
 import type { Lesson } from "./schemas";
 import { lessonNavigation, publishedLessons } from "./lessons";
+import { stripStaticExerciseSection } from "./strip-static-exercises";
 
 export interface TocItem { id: string; text: string; level: number; }
 export interface LessonContent { lesson: Lesson; markdown: string; toc: TocItem[]; readingMinutes: number; exerciseCount: number; }
@@ -24,10 +25,10 @@ export function getLessonNavigation(lesson: Lesson) {
 
 function normalizeMarkdown(source: string, lesson: Lesson): string {
   let normalized = source.replace(/^# .*\r?\n/, "");
-  // Lessons 1–5 use the interactive exercise catalog below the article. Keep
-  // the original Markdown untouched, but omit its static questions/answers so
-  // learners do not see the answer before attempting the in-page exercise.
-  if (lesson.order <= 15) normalized = normalized.split(/^#{1,2} .*練習(?:題|：|$).*$/m)[0];
+  // Lessons 1–15 use the interactive exercise catalog below the article. Omit
+  // only the authored exercise section so its answers are not shown early;
+  // preserve the recap and any later sections.
+  if (lesson.order <= 15) normalized = stripStaticExerciseSection(normalized);
   // Original chapters use h1 for sections. The page title owns h1, so demote
   // every content heading while preserving the original hierarchy.
   normalized = normalized.replace(/^(#{1,5})(\s+)/gm, (_, hashes: string, space: string) => `${"#".repeat(hashes.length + 1)}${space}`);

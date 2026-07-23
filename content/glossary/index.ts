@@ -15,5 +15,5 @@ export const glossaryItems:GlossaryItem[]=[
  g("gl-global","Global script",["全域規則","Global"],"適用所有角色、保存在整體設定的 Regex script。","Global",["lesson-05"]),
  g("gl-scoped","Scoped script",["角色規則","Scoped"],"只跟目前角色卡一起使用的 Regex script。","Scoped",["lesson-05"]),
  g("gl-jsonpatch","JSONPatch",["JSON Patch","變數更新"],"教材中的結構化更新文字；本站只切分與展示，不執行資料修改。","<JSONPatch>…</JSONPatch>",["lesson-13"],["split-analysis-jsonpatch"]),
- g("gl-stscript","STscript",["slash command","Quick Reply"],"SillyTavern 的腳本語言；Regex 可準備資料或按鈕結構，但不會自己執行命令。","/regex name=scriptName",["lesson-14"],["action-command-button"]),
+ g("gl-stscript","STscript",["slash command","Quick Reply"],"SillyTavern 的腳本語言；Regex 可整理選項資料與外觀，但不會自己執行命令或點擊事件。","/regex name=scriptName",["lesson-14"],["choice-to-button"]),
 ];

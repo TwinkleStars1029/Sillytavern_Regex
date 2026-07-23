@@ -1,417 +1,288 @@
 # 第五課：酒館 Regex 的基本使用流程
 
-## 這一課，我們第一次讓規則「真的動起來」
+## 第一次把規則掛進 SillyTavern
 
-前面四課，你都是在紙上、在 regex101 上練 Regex：寫 Find、寫 Replace、看 `$1`。
+好，各位同學大家好啊，我們就準備來上課吧。
 
-但那些都還沒進酒館。這一課要做一件很有儀式感的事：
+前四課我們做了很多小零件。
 
-**第一次把一條規則掛進 SillyTavern，讓 AI 吐出來的文字，經過你的規則，變成玩家看到的漂亮樣子。**
-
-這一課的重點不是學很多新語法，而是把「一條規則從寫好到生效」的完整流程，從頭到尾走一遍。
-
-* * *
-
-# 一、先看懂整個流程
-
-酒館 Regex 的核心，其實只有三步：
-
-```plain text
-AI 輸出原始內容
-→ Regex 偵測指定格式
-→ Replace 替換成玩家真正看到的格式
+```text
+固定文字可以直接找
+特殊符號需要跳脫
+不固定長度可以用量詞
+重要內容可以用括號存起來，再用 $1 取回
 ```
 
-用一張圖來記：
+但是到目前為止，這些零件大多只在 Playground 裡運作。
 
-```plain text
-AI 輸出原始內容        <story>佐助沒有回頭。</story>
-        ↓
-Regex 偵測指定格式     Find:    <story>([\s\S]*?)</story>
-        ↓
-Replace 替換成新格式   Replace: <div class="story-card">$1</div>
-        ↓
-玩家看到美化結果       一張漂亮的劇情卡片
-```
+今天要做一件可以立刻看到成果的事：讓 AI 繼續輸出簡單的 `<story>` 標籤，玩家畫面上卻出現一個可以套 CSS 的正文容器。
 
-你要記住一件事：**AI 只負責吐出乾淨的標籤，好不好看是 Regex 加 CSS 的事。**
+這堂課不追求一次理解所有 SillyTavern 選項。我們只走通第一條完整流程。先知道整台機器怎麼動，再去研究每一顆螺絲。
 
-這樣分工的好處是：AI 不用每次都寫一大堆 HTML，出錯機率低，你也可以隨時改樣式，不用重新調教 AI。
+一言以蔽之：
 
-* * *
+> AI 負責穩定輸出資料；Regex 負責轉換結構；CSS 負責決定長相。
 
-# 二、你的第一個完整酒館 Regex
+# 一、為什麼不直接叫 AI 輸出漂亮 HTML？
 
-我們的目標很簡單：讓 AI 輸出的 `<story>` 標籤，變成一張劇情卡片（也就是把 `<story>...</story>` 換成 `<div class="story-card">...</div>`）。
+假設你希望每段正文都有卡片外觀。
 
-規則是：
-
-```regex
-Find:
-<story>([\s\S]*?)</story>
-
-Replace:
-<div class="story-card">$1</div>
-```
-
-拆開來看，其實你在第四課都學過了：
-
-- `<story>` 和 `</story>`：就是普通的標籤文字，直接寫。
-- `(...)`：括號，把中間的內容抓起來，變成 `$1`。
-- `$1`：在 Replace 裡，代表剛剛括號抓到的內容。
-
-唯一一個新面孔，是括號裡的 `[\s\S]*?`。
-
-* * *
-
-# 三、`[\s\S]*?`：先背起來就好
-
-第四課抓內容時，你用的是 `.*`。這一課開始，我們換成新寫法 `[\s\S]*?`。
-
-它的意思，你現在只要先簡化理解成一句話：
-
-> **抓取包含換行在內的任意內容，而且不要貪心。**
-
-就這樣。這一課不用懂原理，先照抄、先會用。但我先誠實講清楚之後會在哪裡拆開：
-
-- **為什麼它比 `.*` 穩？** 因為 `.` 預設不吃換行，酒館內容常常好幾行，用 `.*` 容易抓不到。這個原因，**第八課**會講。
-- **為什麼要加那個 `?`？** 那個 `?` 是「不要貪心」，避免一次抓太多。這個原因，**第六課**會講。
-
-現在你只要記住這個「萬用抓內容」的樣子：以後只要抓一對標籤中間的內容，就把它放進括號裡。
-
-```regex
-<標籤名>([\s\S]*?)</標籤名>
-```
-
-這一條，就是你未來處理酒館 60% 渲染需求的萬用模板。先背起來。
-
-* * *
-
-# 四、實際把它掛進酒館
-
-規則寫好了，但只要沒掛進酒館，它就什麼都不會發生。
-
-這一節，我們一步一步把上面那條 story 規則，第一次掛進 SillyTavern。
-
-**第 1 步：找到 Regex 擴充**
-
-右上角選單（Extensions / 擴充功能）→ 找到「Regex」→ 打開設定面板 → 點「新增 script」的按鈕。
-
-**第 2 步：填三個最重要的欄位**
-
-打開新增畫面後，會有很多欄位，但你現在只要填三個：
-
-| 酒館欄位 | 填什麼 |
-| --- | --- |
-| Script Name（腳本名稱） | 隨便取個好認的名字，例如「story 正文卡」 |
-| Find Regex（尋找） | `<story>([\s\S]*?)</story>` |
-| Replace With（替換成） | `<div class="story-card">$1</div>` |
-
-**第 3 步：勾 Affects → AI Response**
-
-Affects 是「這條規則要作用在哪一種文字」。
-
-我們要處理的 `<story>` 是 **AI 吐出來的**，所以勾 **AI Response**。舊版本或部分翻譯可能仍顯示 AI Output。
-
-**第 4 步：勾 Ephemerality → Alter Chat Display**
-
-Ephemerality 決定「只改顯示，還是連內容一起改」。
-
-我們只是想把畫面變漂亮，不想動到存檔、也不想污染送給 AI 的內容，所以勾 **Alter Chat Display（只改顯示）**。
-
-**第 5 步：儲存**
-
-存檔之後，這條規則就生效了。
-
-> 以上是最精簡的第一次上手版本。每個選項（Global / Scoped、flags、順序、Ephemerality 的其他模式……）的完整說明，見[附錄：在 SillyTavern 裡掛上你的 Regex 規則](附錄-在SillyTavern掛上規則.md)。
-
-* * *
-
-# 五、看到成果：替換前 vs 替換後
-
-現在假設在對話裡，AI 這樣回覆：
-
-```html
-<story>
-佐助沒有回頭，只是聲音低了下去。
-千渟站在原地，沒有追上去。
-</story>
-```
-
-**掛規則之前**，你在畫面上會直接看到一堆標籤：
-
-```plain text
-<story>
-佐助沒有回頭，只是聲音低了下去。
-千渟站在原地，沒有追上去。
-</story>
-```
-
-很醜，`<story>` 這種標籤還大剌剌露在外面。
-
-**掛規則之後**，酒館偵測到 `<story>...</story>`，把它替換成：
+最直覺可能是直接在 prompt 裡要求 AI 每次輸出：
 
 ```html
 <div class="story-card">
-佐助沒有回頭，只是聲音低了下去。
-千渟站在原地，沒有追上去。
+  <div class="story-card__body">佐助沒有回頭。</div>
 </div>
 ```
 
-標籤不見了，內容被包進一個 `story-card` 的容器裡。
+這不是完全不能用。
 
-**關於「美不美」這件事：**
+但你很快會遇到一個問題：AI 每次都要同時負責寫故事、記 class、補引號、關標籤。只要漏掉一個 `</div>`，畫面就開始進入另一個世界線。
 
-你可能會發現，掛完之後畫面好像也沒真的變漂亮，只是標籤消失了。這是正常的。`<div class="story-card">` 只是「掛了一個名牌」，真正讓它變成有邊框、底色、圓角的卡片，是 **CSS** 的工作。
+而且有一天你想把 `story-card` 改名，還要回頭改 prompt，期待 AI 以後都照新版本輸出。
 
-CSS 樣式（像是 `.story-card { ... }`）**不是寫在 Regex 這裡**，而是另外貼在酒館的「使用者介面設定 → 自訂 CSS」區。
+那怎麼辦呢？
 
-這一課**先不管美不美**，只要確認 AI 的 `<story>` 標籤成功被換成了 `<div class="story-card">`，就代表整個流程通了。美化是之後的事。
-
-* * *
-
-# 六、沒作用時的三步排查
-
-第一次掛規則，很常掛完發現「畫面完全沒變」。別慌，照這三步檢查，幾乎都能解決：
-
-**第 1 步：Affects 勾了嗎？**
-
-最常見的錯，就是忘了勾 **AI Response**。沒勾對象，規則等於對空氣生效。回去確認 Affects 有勾 AI Response。
-
-**第 2 步：規則打錯了嗎？**
-
-回到 [regex101.com](https://regex101.com)，把你的 Find 規則和 AI 的原文貼上去，確認它真的抓得到 `<story>...</story>`。如果在 regex101 上就抓不到，那問題在規則本身，不是酒館。
-
-**第 3 步：標籤名對得上 AI 實際輸出嗎？**
-
-你寫的是 `<story>`，但 AI 實際吐的可能是 `<Story>`（大寫）、`<story >`（多空格），或根本是別的字。去看 AI 真正輸出的原文，確認標籤名一字不差地對得上。
-
-> 排查清單的完整版（包含 `g` flag、Disabled、Global/Scoped、執行順序等）見[附錄](附錄-在SillyTavern掛上規則.md)第十節。
-
-* * *
-
-# 七、這一課你學會了什麼
-
-用一句話總結第五課：
-
-**你已經能完成第一個可用的酒館 Regex，把指定標籤變成 HTML 卡片，並且知道怎麼把它掛進酒館、怎麼檢查它有沒有生效。**
-
-要記住的模板只有一條：
-
-```regex
-Find:    <標籤名>([\s\S]*?)</標籤名>
-Replace: <div class="你的卡片class">$1</div>
-```
-
-以及掛規則的三個關鍵：Find / Replace 填對、Affects 勾 **AI Response**、Ephemerality 勾 **Alter Chat Display**。
-
-* * *
-
-## 第 5 課練習：把規則掛進流程
-
-這一課的練習，重點在「照著萬用模板，把不同標籤套進去」，順便熟悉掛規則的設定。
-
-* * *
-
-## 題目 1：把 `<story>` 變成劇情卡片
-
-原文：
+讓 AI 只輸出最簡單、最穩定的資料格式：
 
 ```html
+<story>佐助沒有回頭。</story>
+```
+
+再由 Regex 統一轉成：
+
+```html
+<div class="story-card">佐助沒有回頭。</div>
+```
+
+最後交給 CSS 決定邊框、底色、字距與圓角。
+
+這樣資料、轉換、外觀各管一層。以後改樣式，不需要重新教 AI 寫故事。
+
+# 二、先看完整 black box
+
+整個流程的 input 是 AI 原始回覆，output 是玩家畫面使用的顯示結構。
+
+中間發生四件事：
+
+```text
+AI 輸出
+<story>佐助沒有回頭。</story>
+
+        ↓ Find Regex 找到 story 區塊
+
+<story>([\s\S]*?)</story>
+
+        ↓ 捕捉中間內容成為 $1
+
+$1 = 佐助沒有回頭。
+
+        ↓ Replace 建立新結構
+
+<div class="story-card">$1</div>
+```
+
+最後結果：
+
+```html
+<div class="story-card">佐助沒有回頭。</div>
+```
+
+這裡沒有一條「把 story 變漂亮」的神奇 Regex。其實就是 Find 找到資料、group 保存資料、Replace 重新排版而已。
+
+# 三、組出第一條完整規則
+
+我們的 Find 是：
+
+```regex
+<story>([\s\S]*?)</story>
+```
+
+Replace 是：
+
+```html
+<div class="story-card">$1</div>
+```
+
+先看你已經學過的部分：
+
+- `<story>` 和 `</story>`：區塊邊界。
+- `(...)`：建立第 1 個捕捉分組。
+- `$1`：把第 1 組內容放進新結構。
+
+剩下的 `[\s\S]*?` 可以先讀成：
+
+```text
+跨行抓任意長度內容，並在最近的結束標籤停下
+```
+
+為什麼不繼續用第四課的 `(.*)`？因為 AI 正文通常會換行，而 `.` 預設不包含換行。
+
+那 `*?` 為什麼會停在最近的結束標籤？這正是下一課的主題。現在不是叫你無條件背模板，而是先借用一個已經可以處理真實回覆的版本。下一課會把它拆開，讓你知道它怎麼被想出來。
+
+# 四、先在 Playground 證明規則有效
+
+不要一寫完就直接貼進 SillyTavern。先把變因減少。
+
+在 Playground 輸入：
+
+```text
+Pattern：<story>([\s\S]*?)</story>
+Replace：<div class="story-card">$1</div>
+Input：
 <story>
-千渟低下頭，沒有回答佐助。
+佐助沒有回頭，只是聲音低了下去。
+千渟站在原地，沒有追上去。
 </story>
 ```
 
-目標：把它變成 `<div class="story-card">內容</div>`。
+先確認三件事：
 
-請寫出 Find 和 Replace。
+```text
+有一筆 match
+第 1 個 capture 是正文
+replacement output 是 story-card div
+```
 
-* * *
+如果這裡就不對，問題在 Pattern 或 Replace。先不要去 SillyTavern 裡面翻二十個設定。
 
-## 題目 2：把 `<thinking>` 隱藏起來（初版）
+Debug 的原則是：一次只讓一層接受審問。
 
-原文：
+# 五、把規則掛進 SillyTavern
+
+SillyTavern 更新速度很快，選項名稱與位置可能隨版本或翻譯略有不同。下面描述的是功能；若你的介面文字不同，請找對應功能，並參考[完整設定附錄](附錄-在SillyTavern掛上規則.md)。
+
+## 第一步：新增 Regex script
+
+從 Extensions／擴充功能開啟 Regex 設定，新增一條 script。
+
+名稱可以取：
+
+```text
+story 正文卡
+```
+
+名字不影響匹配。它只是讓未來的你知道這條規則在做什麼。
+
+## 第二步：填入 Find 與 Replace
+
+| 欄位 | 內容 |
+| --- | --- |
+| Find Regex | `<story>([\s\S]*?)</story>` |
+| Replace With | `<div class="story-card">$1</div>` |
+
+如果同一則回覆可能有多段 story，還需要全域匹配 `g`。介面若把 flags 分開，就在 flags 啟用 `g`；若使用 `/pattern/flags` 格式，則要依第二課規則跳脫內部斜線。
+
+## 第三步：讓規則作用在 AI 回覆
+
+`Affects` 決定規則要處理哪一種文字。
+
+`<story>` 是 AI 輸出的，所以選擇 **AI Response**。某些版本或翻譯也許顯示 AI Output。
+
+如果只勾 User Input，規則會去檢查玩家輸入。AI 回覆裡的 `<story>` 完全不在它的工作範圍。
+
+## 第四步：只改顯示結果
+
+這次目標是美化畫面，不是改寫存檔或送回模型的內容。
+
+因此在 `Ephemerality` 相關設定中，選擇 **Alter Chat Display**。
+
+白話文就是：
+
+```text
+玩家看到 div 卡片
+原始訊息仍保留簡單 story 標籤
+```
+
+這樣 HTML 不會反過來污染後續送給 AI 的上下文。
+
+## 第五步：儲存並用真實訊息測試
+
+儲存後，讓 AI 或測試訊息產生一段 `<story>...</story>`。
+
+先確認標籤被轉成 `story-card` 結構。這一步成功，就代表資料流已經通了。
+
+# 六、為什麼還沒有「漂亮」？
+
+你可能會看著畫面想說：不是叫正文卡嗎？怎麼只是標籤不見了？卡在哪裡？
+
+這是正常的。
 
 ```html
-<thinking>
-佐助其實很想追上去，但他停住了。
-</thinking>
+<div class="story-card">...</div>
 ```
 
-目標：讓玩家在畫面上看不到這段 `<thinking>`。
+只是在 HTML 上掛了一個 class 名稱。它像替角色填好職業欄，但還沒有發裝備。
 
-提示：Replace 留空，就等於「把抓到的東西換成空的」，也就是刪掉。
+真正的外觀由 CSS 提供，例如：
 
-請寫出 Find 和 Replace，並說明 Affects 和 Ephemerality 各要勾什麼。
-
-* * *
-
-## 題目 3：把 `<name>` 變成粗體
-
-原文：
-
-```html
-<name>佐助</name>
+```css
+.story-card {
+  padding: 1rem;
+  border: 1px solid #888;
+  border-radius: 0.75rem;
+}
 ```
 
-目標：變成 `<b>佐助</b>`。
+CSS 應放在 SillyTavern 的自訂 CSS 位置，不是 Replace 欄位。
 
-請寫出 Find 和 Replace。
+這堂課的成功標準只有一個：`<story>` 能穩定轉成帶有 `story-card` class 的容器。配色與美術先不要同時進場，否則壞掉時你不知道是哪一層出的事。
 
-* * *
+# 七、畫面沒變時，照資料流往回查
 
-## 題目 4：判斷這條規則會不會生效
+不要隨機切換設定。從最接近症狀的位置，一層一層查。
 
-小明寫了一條規則：
+## Playground 能不能 match？
 
-```regex
-Find:
-<story>([\s\S]*?)</story>
+不能的話，先檢查 Pattern 和原始文字。常見差異包括：
 
-Replace:
-<div class="story-card">$1</div>
+```text
+規則是 <story>，輸出卻是 <Story>
+規則是 <story>，輸出卻是 <story >
+少了結束標籤
+內容換行，但仍使用 .*
 ```
 
-他掛進酒館後，發現畫面完全沒變。檢查發現：Affects 只勾了 **User Input**。
+## SillyTavern 有沒有讓規則看到 AI 回覆？
 
-請問為什麼沒生效？該怎麼改？
+確認 script 已啟用，`Affects` 包含 AI Response，且規則放在正確的 Global／Scoped 範圍。
 
-* * *
+## Match 有了，Replace 是否正確？
 
-## 題目 5：標籤名對不上
+查看 capture。若 Find 沒有括號，或正文其實在 `$2`，Replace 使用 `$1` 就不會得到預期內容。
 
-小美的規則是：
+## HTML 是否被當成普通文字？
 
-```regex
-<story>([\s\S]*?)</story>
+若畫面直接顯示 `<div class="story-card">`，檢查目前版本的 HTML／Markdown 顯示設定，以及 User Settings 中與顯示 tags 相關的選項。完整排查項目放在[設定附錄](附錄-在SillyTavern掛上規則.md)。
+
+# 八、這套做法的邊界
+
+把 AI 內容放進 HTML 前，要知道它不是天然安全的資料。
+
+如果內容被放進 HTML attribute，裡面的引號、`<`、`>`、`&` 可能破壞結構。這一課把 `$1` 放在 div 的文字區域，仍應依 SillyTavern 實際的 sanitization 與顯示設定測試。
+
+不要把未知來源的 Replace 規則直接啟用。匯入別人的 script 時，先查看 Find、Replace、Affects 和 Ephemerality。
+
+Regex 適合做受控格式的文字轉換。它不是 HTML 安全處理器，也不是完整的 parser。
+
+# 九、本課回顧
+
+好，講到這邊，我們第一次把完整流程走完了。
+
+第一，AI 不必每次生成最終 HTML。讓它輸出簡單、固定的標籤，通常更容易維護。
+
+第二，Regex 負責從原始標籤捕捉內容，再由 Replace 統一產生 HTML 結構；CSS 才負責外觀。
+
+第三，規則沒作用時，要沿著資料流檢查：Pattern → capture → Replace → Affects → display settings。不要一次亂改五個地方。
+
+今天真正要帶走的不是某一條 Pattern，而是這個分工：
+
+```text
+AI 管資料
+Regex 管轉換
+CSS 管長相
 ```
 
-但她的 AI 實際輸出的是：
+下一課會接著追問：`[\s\S]*?` 裡的 `?` 為什麼能避免一次吃掉兩段 story？我們會先把規則故意寫壞，再從失敗中把非貪婪匹配推導出來。
 
-```html
-<STORY>
-佐助轉過身。
-</STORY>
-```
-
-規則抓不到。請說出原因，並提出至少一種解決方向。
-
-* * *
-
-## 題目 6：自己設計一個標籤（開放題）
-
-想像你想讓 AI 輸出「角色心情」，然後你用 Regex 把它變成一張心情卡片。
-
-請你：
-
-1. 自己設計一個標籤名（例如 `<mood>`）。
-2. 寫出配套的 Find 和 Replace（Replace 要包成一個帶 class 的 `<div>`）。
-3. 說明這條規則的 Affects 和 Ephemerality 要怎麼勾。
-
-* * *
-
-## 題目 7：完整流程口述
-
-不用寫 Regex。請你用自己的話，把「AI 輸出 → Regex 偵測 → Replace 替換 → 玩家看到」這四步，套在 `<story>` 的例子上講一遍。
-
-* * *
-
-## 第 5 課參考答案
-
-**題目 1：**
-
-```regex
-Find:
-<story>([\s\S]*?)</story>
-
-Replace:
-<div class="story-card">$1</div>
-```
-
-* * *
-
-**題目 2：**
-
-```regex
-Find:
-<thinking>([\s\S]*?)</thinking>
-
-Replace:
-（留空）
-```
-
-- Affects：勾 **AI Response**（因為 thinking 是 AI 吐出來的）。
-- Ephemerality：勾 **Alter Chat Display**（只改顯示，原文還在，AI 之後仍讀得到自己的推理）。
-
-Replace 留空，抓到的整段 `<thinking>...</thinking>` 就被換成空字串，畫面上就看不到了。
-
-* * *
-
-**題目 3：**
-
-```regex
-Find:
-<name>([\s\S]*?)</name>
-
-Replace:
-<b>$1</b>
-```
-
-`$1` 抓到的是 `佐助`，所以結果是 `<b>佐助</b>`。
-
-* * *
-
-**題目 4：**
-
-因為 `<story>` 是 **AI 輸出的**內容，但小明的 Affects 只勾了 **User Input（使用者輸入）**，等於規則只會去處理「玩家自己打的字」，完全碰不到 AI 的回覆。
-
-**改法**：把 Affects 改成勾 **AI Response**。
-
-* * *
-
-**題目 5：**
-
-原因：Regex 預設**區分大小寫**。小美寫的是小寫 `<story>`，但 AI 輸出的是大寫 `<STORY>`，標籤名對不上，所以抓不到。
-
-解決方向（任一即可）：
-
-1. 把規則改成大寫，對上 AI 的輸出：`<STORY>([\s\S]*?)</STORY>`。
-2. 讓規則不分大小寫（加上 `i` flag，這在第十課會學）。
-3. 或者回頭調 AI 的輸出格式，讓它固定吐小寫 `<story>`。
-
-（重點觀念：規則要跟 AI 的**實際輸出**一字不差地對上。）
-
-* * *
-
-**題目 6：**（參考答案，設計不唯一）
-
-假設標籤設計成 `<mood>`：
-
-```regex
-Find:
-<mood>([\s\S]*?)</mood>
-
-Replace:
-<div class="mood-card">$1</div>
-```
-
-- Affects：勾 **AI Response**。
-- Ephemerality：勾 **Alter Chat Display**。
-
-只要 AI 之後固定輸出 `<mood>佐助此刻很煩躁。</mood>`，這條規則就會把它變成一張 `mood-card`。
-
-（你也可以設計成 `<emotion>`、`<feeling>` 等等，重點是：先決定標籤名，再把它套進萬用模板 `<標籤名>([\s\S]*?)</標籤名>`。）
-
-* * *
-
-**題目 7：**（參考答案，講法不唯一）
-
-1. **AI 輸出**：AI 在回覆裡吐出 `<story>佐助轉過身。</story>` 這種帶標籤的原始內容。
-2. **Regex 偵測**：我掛的規則用 `<story>([\s\S]*?)</story>` 去偵測，抓到 `<story>` 和 `</story>` 之間的內容。
-3. **Replace 替換**：把抓到的內容放進 `<div class="story-card">$1</div>`，`$1` 就是剛剛抓到的那句話。
-4. **玩家看到**：畫面上不再是裸露的 `<story>` 標籤，而是一個 `story-card` 容器包住的正文（再配上 CSS 就是漂亮卡片）。
-
-* * *
-
-上一課：[第四課](ch4.md)｜下一課：[第六課](ch6.md)｜更多練習：[第 1～5 課練習題](1~5課的練習題.md)｜掛規則完整版：[附錄](附錄-在SillyTavern掛上規則.md)
+以上就是今天想跟大家分享的內容。

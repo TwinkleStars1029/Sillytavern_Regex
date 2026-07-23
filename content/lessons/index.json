@@ -61,32 +61,32 @@
   },
   {
     "id": "lesson-11", "order": 11, "slug": "hide-thinking-blocks", "title": "隱藏 AI 的思考區塊",
-    "description": "以實務規則移除或隱藏 thinking 類區塊。", "stage": "applied",
-    "objectives": ["匹配完整思考區塊", "評估刪除與顯示端隱藏"], "prerequisites": ["lesson-10"],
-    "sourceFile": "content/course/ch11.md", "status": "published", "updatedAt": "2026-07-14"
+    "description": "先辨認推理來源，再決定顯示層與送模層的處理方式。", "stage": "applied",
+    "objectives": ["區分 inline thinking 與獨立 reasoning 來源", "搭配 Affects 與 Ephemerality 安全處理顯示"], "prerequisites": ["lesson-10"],
+    "sourceFile": "content/course/ch11.md", "status": "published", "updatedAt": "2026-07-23"
   },
   {
-    "id": "lesson-12", "order": 12, "slug": "render-story-card", "title": "把 <story> 渲染成漂亮正文卡",
-    "description": "捕捉 story 內容並替換成可閱讀的 HTML 卡片。", "stage": "applied",
-    "objectives": ["擷取 story 區塊內容", "建立安全清楚的替換模板"], "prerequisites": ["lesson-11"],
-    "sourceFile": "content/course/ch12.md", "status": "published", "updatedAt": "2026-07-14"
+    "id": "lesson-12", "order": 12, "slug": "render-story-card", "title": "把 story 變成正文卡",
+    "description": "用同名標籤配對與清楚分組，安全渲染 story/content。", "stage": "applied",
+    "objectives": ["用反向引用避免混搭開尾標籤", "建立支援跨行內容的正文卡"], "prerequisites": ["lesson-11"],
+    "sourceFile": "content/course/ch12.md", "status": "published", "updatedAt": "2026-07-23"
   },
   {
-    "id": "lesson-13", "order": 13, "slug": "render-json-patch", "title": "把 JSONPatch 變成變數更新卡",
-    "description": "把結構化更新資訊轉換成容易閱讀的狀態卡。", "stage": "applied",
-    "objectives": ["辨認 JSONPatch 輸出結構", "設計更新卡的匹配與替換"], "prerequisites": ["lesson-12"],
-    "sourceFile": "content/course/ch13.md", "status": "published", "updatedAt": "2026-07-14"
+    "id": "lesson-13", "order": 13, "slug": "render-json-patch", "title": "拆解巢狀輸出區塊——以 UpdateVariable 為例",
+    "description": "驗證必要子區塊後才渲染，並讓不完整資料保留原樣。", "stage": "applied",
+    "objectives": ["驗證 Analysis 與 JSONPatch 的完整結構", "區分正式成功卡與外層除錯包裝"], "prerequisites": ["lesson-12"],
+    "sourceFile": "content/course/ch13.md", "status": "published", "updatedAt": "2026-07-23"
   },
   {
-    "id": "lesson-14", "order": 14, "slug": "interactive-buttons", "title": "互動按鈕與 /setinput 設計",
-    "description": "將選項文字轉成可操作的酒館互動按鈕。", "stage": "applied",
-    "objectives": ["分清 Regex 與命令的責任", "設計可維護的互動選項"], "prerequisites": ["lesson-13"],
-    "sourceFile": "content/course/ch14.md", "status": "published", "updatedAt": "2026-07-14"
+    "id": "lesson-14", "order": 14, "slug": "interactive-buttons", "title": "選項資料與互動邊界",
+    "description": "分清輸出資料、Regex 視覺轉換與真正互動三層責任。", "stage": "applied",
+    "objectives": ["辨識資料、畫面與行為的責任邊界", "把 choice 安全轉成純顯示結構"], "prerequisites": ["lesson-10"],
+    "sourceFile": "content/course/ch14.md", "status": "published", "updatedAt": "2026-07-23"
   },
   {
-    "id": "lesson-15", "order": 15, "slug": "complete-output-system", "title": "設計完整的酒館輸出格式",
-    "description": "整合正文、狀態與選項，規劃完整輸出與 Regex 執行順序。", "stage": "applied",
-    "objectives": ["設計穩定的輸出協定", "安排多條規則的執行順序"], "prerequisites": ["lesson-14"],
-    "sourceFile": "content/course/ch15.md", "status": "published", "updatedAt": "2026-07-14"
+    "id": "lesson-15", "order": 15, "slug": "complete-output-system", "title": "把四種資料組成一套輸出協議",
+    "description": "以輸出契約、相依關係與測試矩陣整合四類資料。", "stage": "applied",
+    "objectives": ["設計 thinking、story、UpdateVariable、choice 輸出契約", "由相依關係排序並以測試矩陣驗收"], "prerequisites": ["lesson-11", "lesson-12", "lesson-13", "lesson-14"],
+    "sourceFile": "content/course/ch15.md", "status": "published", "updatedAt": "2026-07-23"
   }
 ]

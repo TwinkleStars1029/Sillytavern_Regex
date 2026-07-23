@@ -1,529 +1,392 @@
 # 第九課：Lookahead（附 Lookbehind）
 
-## 讓 Regex「看到某個位置就停」，但不要把它吃掉
+## 你只想拿 `<content>` 當路標，為什麼 Regex 把路標也搬走了？
 
-第九課會比第六、七、八課稍微抽象一點，但它在酒館裡非常實用。你可以先不用急著完全背語法，只要先理解它的用途：
+好，各位同學大家好啊，我們就開始來上課吧。
 
-**Lookahead / Lookbehind 是零寬斷言：讓 Regex 判斷前後有沒有某個東西，但不把那個東西一起吃掉。**
+今天要處理一個很像第六課，但又多了一層的問題。
 
-用比較簡單的說法：
+第六課學的是「在哪一個結束位置停下來」。今天要問的是：停下來以後，那個負責叫你停的標籤，要不要一起拿走？
 
-> Regex 平常是「看到什麼，就吃掉什麼」。  
-> Lookahead / Lookbehind 則是「我只看一眼，確認有沒有，但我不吃它」。
+假設 AI 輸出：
 
-這在酒館裡最常用於一件事：
-
-**設定「必須出現的邊界條件」。**
-
-例如你想抓 `[metacognition]` 後面的內容，但只抓到 `<content>` 前面，不要把 `<content>` 本身抓走。這時候就很適合用 Lookahead。
-
-* * *
-
-# 一、先理解「吃掉」是什麼意思
-
-假設原文是：
-
-```plain text
+```text
 [metacognition]
-佐助現在壓著情緒。
+佐助其實很在意她，但不想承認。
 
 <content>
 佐助別開視線：「隨便妳。」
 ```
 
-你想抓出：
+我們想處理 `[metacognition]`，但 `<content>` 還要留給下一條正文規則使用。
 
-```plain text
-佐助現在壓著情緒。
-```
+結果第一條 Regex 跑完，`<content>` 不見了。第二條規則站在原地，連工作對象都找不到。
 
-但不要抓到：
+這堂課我們分成三個部分。先讓最直覺的寫法把停止標籤吃掉。接著推導出 Lookahead。最後再看負向 Lookahead 和 Lookbehind 各自在檢查什麼。
 
-```html
-<content>
-```
+一言以蔽之：
 
-如果你寫：
+> Lookaround 只檢查條件，不消耗文字。停止標籤可以是路標，不一定要成為行李。
 
-```regex
-\[metacognition\]\s*([\s\S]*?)<content>
-```
+今天如果只記得這句話，其實就夠用了。
 
-它可以成功找到內容，但是 `<content>` 也被整條 Regex 吃掉了。
+# 一、先把停止標籤一起寫進規則
 
-拆開來看：
+我們先用已經學過的零件來寫。
+
+開頭是：
 
 ```regex
-\[metacognition\]
+\[metacognition\]\s*
 ```
 
-找到 `[metacognition]`（中括號是特殊符號，要跳脫成 `\[`、`\]`）。
-
-```regex
-\s*
-```
-
-吃掉後面的空白與換行。
+中間是不固定長度的多行內容：
 
 ```regex
 ([\s\S]*?)
 ```
 
-抓中間內容，存成 `$1`。
+結束位置是 `<content>`：
 
 ```regex
 <content>
 ```
 
-找到 `<content>`，但是它也會被這條 Regex 包含進整體匹配裡。
-
-如果 Replace 留空，可能會連 `<content>` 一起刪掉。  
-如果後面還有另一條 Regex 想處理 `<content>`，也可能因為 `<content>` 已經被前一條吃掉而失效。
-
-所以我們需要一種寫法：
-
-```plain text
-看到 <content> 就停，
-但不要把 <content> 抓進來。
-```
-
-這就是 Lookahead。嚴格來說，Lookahead 本身不會讓 Regex 自動停止；是前面的 `*?` 以非貪婪方式擴張，再用 Lookahead 確認「現在正好停在 `<content>` 前」。
-
-* * *
-
-# 二、Lookahead 是什麼：`(?=...)`
-
-Lookahead 的基本寫法是：
-
-```regex
-(?=目標)
-```
-
-意思是：
-
-```plain text
-確認後面是「目標」，但不要吃掉它。
-```
-
-例如：
-
-```regex
-(?=<content>)
-```
-
-意思是：
-
-```plain text
-確認目前位置後面是 <content>，但不要把 <content> 抓進來。
-```
-
-所以剛才的例子可以改成：
-
-```regex
-\[metacognition\]\s*([\s\S]*?)(?=<content>)
-```
-
-這條意思是：
-
-```plain text
-找到 [metacognition]
-吃掉後面的空白
-抓中間內容
-抓到 <content> 前停下
-但不要吃掉 <content>
-```
-
-原文：
-
-```plain text
-[metacognition]
-佐助現在壓著情緒。
-
-<content>
-佐助別開視線：「隨便妳。」
-```
-
-抓到的 `$1` 是：
-
-```plain text
-佐助現在壓著情緒。
-```
-
-而 `<content>` 還留在原文裡，可以繼續被其他 Regex 處理。
-
-* * *
-
-# 三、Lookahead 的國中生比喻
-
-你可以把 Regex 想成一支螢光筆。
-
-普通寫法：
-
-```regex
-([\s\S]*?)<content>
-```
-
-像是你用螢光筆一路畫，畫到 `<content>` 的時候，連 `<content>` 也一起畫進去了。
-
-Lookahead 寫法：
-
-```regex
-([\s\S]*?)(?=<content>)
-```
-
-像是你用螢光筆一路畫，看到 `<content>` 出現在前方，就在它前面停筆。
-
-也就是：
-
-```plain text
-普通寫法：停在 <content> 後面，並且吃掉 <content>
-Lookahead：停在 <content> 前面，不吃掉 <content>
-```
-
-這就是最重要的差別。
-
-* * *
-
-# 四、正向 Lookahead：`(?=...)`
-
-正向 Lookahead 的意思是：
-
-```plain text
-後面必須是某個東西。
-```
-
-格式：
-
-```regex
-(?=A)
-```
-
-意思是：
-
-```plain text
-我現在這個位置的後面，要看得到 A。
-```
-
-例如：
-
-```regex
-佐助(?=看著她)
-```
-
-可以匹配：
-
-```plain text
-佐助看著她。
-```
-
-但它只會匹配「佐助」，不會匹配「看著她」。
-
-因為 `(?=看著她)` 只是檢查「佐助」後面是不是「看著她」，但不會吃掉「看著她」。
-
-如果原文是：
-
-```plain text
-佐助轉身離開。
-```
-
-就不匹配，因為「佐助」後面不是「看著她」。
-
-* * *
-
-# 五、負向 Lookahead：`(?!...)`
-
-負向 Lookahead 的意思是：
-
-```plain text
-後面不能是某個東西。
-```
-
-格式：
-
-```regex
-(?!A)
-```
-
-意思是：
-
-```plain text
-我現在這個位置的後面，不可以是 A。
-```
-
-例如：
-
-```regex
-佐助(?!君)
-```
-
-可以匹配：
-
-```plain text
-佐助看著她。
-```
-
-但不匹配：
-
-```plain text
-佐助君看著她。
-```
-
-因為第二句裡，「佐助」後面接著「君」，而 `(?!君)` 的意思就是「後面不能是君」。
-
-在酒館裡，負向 Lookahead 常用於「不要跨過某些結束標籤」。
-
-例如：
-
-```regex
-(?:(?!</thinking>|<content>)[\s\S])+
-```
-
-這看起來很可怕，但意思其實是：
-
-```plain text
-每抓一個字之前，都先確認：
-接下來不是 </thinking>
-也不是 <content>
-如果不是，就抓一個字。
-如果是，就停。
-```
-
-這種寫法常用於避免內容跨到不該跨的區塊。
-
-* * *
-
-# 六、Lookbehind 是什麼：`(?<=...)` 和 `(?<!...)`
-
-Lookbehind 是往後看，不是看後面，而是看前面。
-
-正向 Lookbehind：
-
-```regex
-(?<=A)
-```
-
-意思是：
-
-```plain text
-前面必須是 A。
-```
-
-負向 Lookbehind：
-
-```regex
-(?<!A)
-```
-
-意思是：
-
-```plain text
-前面不能是 A。
-```
-
-例如：
-
-```regex
-(?<=角色：)佐助
-```
-
-可以匹配：
-
-```plain text
-角色：佐助
-```
-
-但只會匹配「佐助」，不會匹配「角色：」。
-
-如果原文是：
-
-```plain text
-姓名：佐助
-```
-
-就不匹配，因為「佐助」前面不是「角色：」。
-
-不過在酒館實務上，你可以先把重點放在 Lookahead。  
-因為酒館渲染最常見的需求是「抓到某個標籤前停下」，這通常用 Lookahead 就夠了。
-
-* * *
-
-# 七、範例一：抓 `[metacognition]` 到 `<content>` 前
-
-這是你很可能會實際用到的酒館例子。
-
-## 原文
-
-```plain text
-[metacognition]
-佐助現在其實很在意千渟，但他不想承認。
-他選擇用冷淡語氣掩飾。
-
-<content>
-佐助別開視線：「隨便妳。」
-```
-
-你想抓出 `[metacognition]` 後面的思考內容，但不能吃掉 `<content>`。
-
-* * *
-
-## 不建議寫法
+合起來：
 
 ```regex
 \[metacognition\]\s*([\s\S]*?)<content>
 ```
 
-這條會讓 `$1` 抓到：
+這條規則可以成功找到內容。`$1` 也確實是：
 
-```plain text
-佐助現在其實很在意千渟，但他不想承認。
-他選擇用冷淡語氣掩飾。
+```text
+佐助其實很在意她，但不想承認。
 ```
 
-看起來好像成功了，但整體匹配範圍包含 `<content>`。
+看起來沒有問題，對不對？
 
-也就是 `<content>` 會被這條 Regex 吃掉。
+但請注意兩個不同的東西：
 
-如果 Replace 是：
+- `$1` 是第一個捕捉分組保存的內容。
+- 整體 match 是整條 Regex 實際匹配的範圍。
+
+這條規則的整體 match 包含：
+
+```text
+[metacognition]
+佐助其實很在意她，但不想承認。
+
+<content>
+```
+
+所以 Replace 如果寫成：
 
 ```html
 <div class="thinking-card">$1</div>
 ```
 
-替換後可能變成：
+替換後會變成：
 
 ```html
-<div class="thinking-card">
-佐助現在其實很在意千渟，但他不想承認。
-他選擇用冷淡語氣掩飾。
-</div>
+<div class="thinking-card">佐助其實很在意她，但不想承認。</div>
 
 佐助別開視線：「隨便妳。」
 ```
 
-你會發現 `<content>` 不見了。  
-如果你後面原本還想用另一條 Regex 把 `<content>` 轉成正文卡片，那就會失敗。
+`<content>` 消失了。
 
-* * *
+為什麼？因為普通 Pattern 裡寫出的文字，不只負責確認條件，也會成為 match 的一部分。你叫 `<content>` 當終點，它很敬業地出現了。然後 Regex 順手把終點站的站牌也拆走。
 
-## 建議寫法
+但我們真正想說的是：
+
+```text
+我必須確認前方是 <content>，
+可是不要把 <content> 放進這次的 match。
+```
+
+那問題就來了。怎麼辦呢？
+
+# 二、把「要匹配的文字」和「必須成立的條件」分開
+
+我們需要一個只負責檢查、不負責消耗文字的零件。
+
+先看寫法：
+
+```regex
+(?=<content>)
+```
+
+它的意思是：目前位置的後面必須看得到 `<content>`，但不要把 `<content>` 納入 match。
+
+這個東西就叫做正向 Lookahead，也叫正向前瞻。
+
+```regex
+(?=A)
+```
+
+可以先讀成：
+
+> 往前看一眼，確認接下來是 A；確認完留在原地，不把 A 吃掉。
+
+因為它只檢查位置，自己不佔任何字元，所以 Lookahead 是一種 zero-width assertion，中文常叫「零寬斷言」。名字聽起來很厲害，其實就是檢查完以後，游標沒有往前走而已。
+
+把它放回原本的規則：
+
+```regex
+\[metacognition\]\s*([\s\S]*?)(?=<content>)
+```
+
+現在工作分配是：
+
+```text
+\[metacognition\]   找到思考段落的起點
+\s*                  接住標籤後面的排版空白
+([\s\S]*?)          非貪婪地保存多行內容到 $1
+(?=<content>)        確認前方是 <content>，但不消耗它
+```
+
+你會發現，`[\s\S]*?` 和 Lookahead 是合作關係。
+
+前者會從最短內容開始嘗試。後者負責回答：「你現在停的位置，後面真的是 `<content>` 嗎？」如果不是，前者就再多拿一個字元，重新檢查。直到條件成立。
+
+所以嚴格來說，不是 Lookahead 自己把 Regex 煞停。是非貪婪量詞逐步擴張，Lookahead 負責驗收停止位置。
+
+# 三、先用一個更小的例子確認差別
+
+假設原文是：
+
+```text
+佐助：妳到底想說什麼？
+佐助站在窗邊，沒有回頭。
+```
+
+我們只想匹配後面緊接全形冒號的「佐助」。
+
+普通寫法：
+
+```regex
+佐助：
+```
+
+匹配結果包含冒號。
+
+Lookahead 寫法：
+
+```regex
+佐助(?=：)
+```
+
+匹配結果只有「佐助」。冒號只是條件，仍然留在原文裡。
+
+如果 Replace 是：
+
+```html
+<span class="speaker">佐助</span>
+```
+
+結果會是：
+
+```html
+<span class="speaker">佐助</span>：妳到底想說什麼？
+佐助站在窗邊，沒有回頭。
+```
+
+這個例子裡沒有 `*?`，Lookahead 仍然可以工作。它的本質不是「停止」，而是「這個位置必須滿足某個條件」。
+
+如果要匹配任意中文角色名，可以寫：
+
+```regex
+/[\p{Script=Han}]+(?=：)/u
+```
+
+這裡的 `\p{Script=Han}` 代表漢字，`u` 讓 JavaScript 以 Unicode 規則解讀這種字元屬性。Flags 是下一課的主題；現在先注意 `(?=：)` 只負責保留冒號。
+
+# 四、一條停止線不夠，就把多個出口放進條件
+
+AI 的格式有時候不完全穩定。
+
+有時 `[metacognition]` 後面接的是：
+
+```html
+</thinking>
+```
+
+有時直接進入：
+
+```html
+<content>
+```
+
+如果只把 `<content>` 當停止點：
+
+```regex
+\[metacognition\]\s*([\s\S]*?)(?=<content>)
+```
+
+遇到 `</thinking>` 時就不能得到預期結果。
+
+那怎麼辦呢？第七課學過 `A|B`。Lookahead 裡面也可以使用 alternation：
+
+```regex
+\[metacognition\]\s*([\s\S]*?)(?=</thinking>|<content>)
+```
+
+現在它會在兩種位置驗收成功：
+
+- 前方是 `</thinking>`。
+- 前方是 `<content>`。
+
+如果開頭也可能是 `[love_qkll]`，再把第七課的非捕捉分組接回來：
+
+```regex
+\[(?:metacognition|love_qkll)\]\s*([\s\S]*?)(?=</thinking>|<content>)
+```
+
+看起來開始變長了。但沒有新魔法。只是把以前學過的三件事接起來：
+
+```text
+(?:A|B)       起點可以有兩種
+[\s\S]*?      內容可以跨行，而且先試最近的位置
+(?=A|B)       終點可以有兩種，但都不要吃掉
+```
+
+如果格式也允許思考內容一路延伸到全文結尾，可以再加入 `$`：
+
+```regex
+\[(?:metacognition|love_qkll)\]\s*([\s\S]*?)(?=</thinking>|<content>|$)
+```
+
+這裡的 `$` 在預設模式下表示文字結尾。下一課會看到，`m` flag 會改變它的判斷方式，所以 flags 不是貼心貼越多越好。
+
+# 五、條件反過來，就是負向 Lookahead
+
+到目前為止，我們問的是：後面「必須」是什麼。
+
+如果需求是後面「不能」是什麼呢？
+
+比如說只匹配不是敬稱開頭的「佐助」：
+
+```regex
+佐助(?!君)
+```
+
+它可以匹配：
+
+```text
+佐助看著她。
+```
+
+但不匹配：
+
+```text
+佐助君看著她。
+```
+
+這個寫法叫負向 Lookahead：
+
+```regex
+(?!A)
+```
+
+意思是「目前位置後面不可以是 A」。它一樣只檢查，不消耗文字。
+
+負向 Lookahead 還能組成一種比較進階的「每走一步都檢查」寫法：
+
+```regex
+(?:(?!</thinking>|<content>)[\s\S])*
+```
+
+它的邏輯是：
+
+```text
+準備抓下一個字元
+→ 先確認這裡不是 </thinking> 或 <content>
+→ 如果不是，抓一個字元
+→ 回到前面，再檢查一次
+```
+
+這種寫法常被稱為 tempered dot 的變形，可以防止內容跨過指定標籤。但它每個位置都要重新檢查條件，讀起來和執行起來都比「非貪婪內容＋正向 Lookahead」更重。
+
+所以初學時先使用：
+
+```regex
+([\s\S]*?)(?=</thinking>|<content>)
+```
+
+只有真的需要「逐字禁止跨越」時，再考慮負向 Lookahead 的進階組合。
+
+# 六、Lookbehind 只是把檢查方向轉過來
+
+Lookahead 看目前位置的後方。Lookbehind 則檢查目前位置的前方。
+
+假設原文是：
+
+```text
+角色：佐助
+地點：教室
+```
+
+我們只想匹配前面剛好是 `角色：` 的「佐助」，但不要把 `角色：` 一起匹配。
+
+可以寫：
+
+```regex
+(?<=角色：)佐助
+```
+
+`(?<=A)` 叫正向 Lookbehind，意思是「前面必須是 A」。
+
+如果寫：
+
+```regex
+(?<!宇智波)佐助
+```
+
+`(?<!A)` 叫負向 Lookbehind，意思是「前面不能是 A」。
+
+四種 Lookaround 的關係如下：
+
+| 寫法 | 檢查方向 | 條件 |
+| --- | --- | --- |
+| `(?=A)` | 後面 | 必須是 A |
+| `(?!A)` | 後面 | 不能是 A |
+| `(?<=A)` | 前面 | 必須是 A |
+| `(?<!A)` | 前面 | 不能是 A |
+
+你可能會想說，那以後是不是都用 Lookbehind，就不用捕捉前面的標籤了？
+
+不一定。Lookbehind 的支援度與可使用的內部寫法會受到 Regex 引擎影響。在酒館實務裡，若只是取出 `角色：` 後面的文字，這種寫法通常更直白：
+
+```regex
+角色：([^\r\n]+)
+```
+
+然後使用 `$1`。
+
+Lookbehind 是工具，不是升級版捕捉分組。哪一種讓規則更容易讀、在目前環境更可靠，就用哪一種。
+
+# 七、把它放進兩條酒館規則的完整流程
+
+假設原始輸出是：
+
+```text
+[metacognition]
+佐助知道她在試探自己，所以故意裝得冷淡。
+
+<content>
+佐助移開視線。「不知道。」
+```
+
+第一條規則負責包裝內部狀態。
+
+Find：
 
 ```regex
 \[metacognition\]\s*([\s\S]*?)(?=<content>)
 ```
 
 Replace：
-
-```html
-<div class="thinking-card">$1</div>
-```
-
-這樣 `<content>` 仍然留在原文中。
-
-替換後概念會是：
-
-```html
-<div class="thinking-card">
-佐助現在其實很在意千渟，但他不想承認。
-他選擇用冷淡語氣掩飾。
-</div>
-
-<content>
-佐助別開視線：「隨便妳。」
-```
-
-接下來你仍然可以用另一條 Regex 處理：
-
-```regex
-<content>\s*([\s\S]*)
-```
-
-或是：
-
-```regex
-<content>\s*([\s\S]*?)$
-```
-
-把正文轉成你要的樣式。
-
-* * *
-
-# 八、範例二：同時抓 `[metacognition]` 或 `[love_qkll]`，遇到 `<content>` 停
-
-這個例子會把第七課和第九課合起來。
-
-## 原文 A
-
-```plain text
-[metacognition]
-佐助判斷千渟現在不是在開玩笑，而是在試探他的反應。
-
-<content>
-佐助沉默了一下。
-```
-
-## 原文 B
-
-```plain text
-[love_qkll]
-他其實很想靠近她，但還是把情緒壓回去。
-
-<content>
-他只是低聲說：「別靠太近。」
-```
-
-你希望兩種開頭都能抓，並且都停在 `<content>` 前。
-
-* * *
-
-## 寫法
-
-```regex
-\[(?:metacognition|love_qkll)\]\s*([\s\S]*?)(?=<content>)
-```
-
-拆解如下：
-
-```regex
-\[
-```
-
-找 `[`（記得跳脫）。
-
-```regex
-(?:metacognition|love_qkll)
-```
-
-中間可以是 `metacognition` 或 `love_qkll`。
-
-```regex
-\]
-```
-
-找 `]`（記得跳脫）。
-
-```regex
-\s*
-```
-
-吃掉標籤後面的空白與換行。
-
-```regex
-([\s\S]*?)
-```
-
-抓中間內容，存成 `$1`。
-
-```regex
-(?=<content>)
-```
-
-看到 `<content>` 就停，但不吃掉 `<content>`。
-
-* * *
-
-## Replace
-
-如果你想顯示成可折疊的思考區，可以先簡單寫：
 
 ```html
 <details class="thinking-box">
@@ -532,826 +395,113 @@ Replace：
 </details>
 ```
 
-如果你不想讓玩家看到，Replace 可以留空。
-
-這條的價值是：它可以刪除或包裝思考段，同時保留 `<content>` 給正文規則繼續處理。
-
-* * *
-
-# 九、範例三：避免抓到 `</thinking>` 或 `<content>`
-
-這個範例比較進階，但很接近酒館實務。
-
-假設 AI 有時候輸出：
+第一條執行後，`<content>` 仍然存在：
 
 ```html
-<thinking>
-[metacognition]
-佐助其實很想留下。
-</thinking>
+<details class="thinking-box">
+  <summary>角色內部狀態</summary>
+  <div>佐助知道她在試探自己，所以故意裝得冷淡。</div>
+</details>
 
 <content>
-他最後還是停下腳步。
-</content>
+佐助移開視線。「不知道。」
 ```
 
-但有時候 AI 會漏掉 `</thinking>`，變成：
-
-```html
-<thinking>
-[metacognition]
-佐助其實很想留下。
-
-<content>
-他最後還是停下腳步。
-</content>
-```
-
-你希望抓 `[metacognition]` 後面的內容時，只要遇到：
-
-```html
-</thinking>
-```
-
-或：
-
-```html
-<content>
-```
-
-其中任一個，就停下。
-
-* * *
-
-## 較進階寫法
+第二條規則才有機會繼續處理正文：
 
 ```regex
-\[(?:metacognition|love_qkll)\]\s*((?:(?!</thinking>|<content>)[\s\S])*)
+<content>\s*([\s\S]*)
 ```
 
-這條看起來很複雜，但可以慢慢拆。
+這就是 Lookahead 在多條酒館規則裡真正的價值。它不是單純讓 Pattern 看起來比較高級。它是在保留下一條規則仍然需要的結構。
 
-* * *
+# 八、最容易混淆的三件事
 
-## 第一段
-
-```regex
-\[(?:metacognition|love_qkll)\]\s*
-```
-
-這部分你已經懂了。
-
-它就是找：
-
-```plain text
-[metacognition]
-```
-
-或：
-
-```plain text
-[love_qkll]
-```
-
-後面可以接空白或換行。
-
-* * *
-
-## 第二段
-
-```regex
-((?:(?!</thinking>|<content>)[\s\S])+)
-```
-
-這段才是重點。
-
-先看最裡面：
-
-```regex
-(?!</thinking>|<content>)
-```
-
-意思是：
-
-```plain text
-接下來不能是 </thinking>
-也不能是 <content>
-```
-
-再看：
-
-```regex
-[\s\S]
-```
-
-意思是：
-
-```plain text
-抓任意一個字元，包含換行。
-```
-
-合起來：
-
-```regex
-(?!</thinking>|<content>)[\s\S]
-```
-
-意思就是：
-
-```plain text
-在抓下一個字之前，先檢查：
-如果接下來不是 </thinking> 或 <content>，
-那就抓一個字。
-```
-
-外面再加：
-
-```regex
-+
-```
-
-代表重複一次以上。
-
-所以整段：
-
-```regex
-(?:(?!</thinking>|<content>)[\s\S])+
-```
-
-意思就是：
-
-```plain text
-一直抓字，
-但每次抓之前都檢查：
-不能碰到 </thinking> 或 <content>。
-碰到就停。
-```
-
-* * *
-
-## 這條 Regex 的效果
-
-原文：
-
-```html
-<thinking>
-[metacognition]
-佐助其實很想留下。
-</thinking>
-
-<content>
-他最後還是停下腳步。
-</content>
-```
-
-`$1` 會抓到：
-
-```plain text
-佐助其實很想留下。
-```
-
-不會抓到 `</thinking>`。
-
-另一種原文：
-
-```html
-<thinking>
-[metacognition]
-佐助其實很想留下。
-
-<content>
-他最後還是停下腳步。
-</content>
-```
-
-`$1` 也會抓到：
-
-```plain text
-佐助其實很想留下。
-```
-
-不會抓到 `<content>`。
-
-這種寫法的好處是，它比單純的：
-
-```regex
-([\s\S]*?)(?=<content>)
-```
-
-更有防呆能力，因為它可以設定多個停止點。
-
-* * *
-
-# 十、範例四：只匹配「後面接冒號」的角色名
-
-這個例子比較生活化，可以幫你理解 Lookahead 不是只能用在標籤。
-
-## 原文
-
-```plain text
-佐助：妳到底想說什麼？
-佐助站在窗邊，沒有回頭。
-千渟：我只是想知道你的答案。
-```
-
-你只想匹配「作為說話者名稱的佐助」，也就是後面接著 `：` 的佐助。
-
-* * *
-
-## 寫法
+## Lookahead 不是捕捉分組
 
 ```regex
 佐助(?=：)
 ```
 
-它會匹配第一句的「佐助」：
+裡面的 `：` 不會成為 `$1`。Lookahead 是條件，不是資料盒。
 
-```plain text
-佐助：妳到底想說什麼？
-```
-
-但不匹配第二句的「佐助」：
-
-```plain text
-佐助站在窗邊，沒有回頭。
-```
-
-因為第二句的「佐助」後面不是 `：`。
-
-* * *
-
-## 如果要把說話者名稱包起來
-
-Find：
-
-```regex
-佐助(?=：)
-```
-
-Replace：
-
-```html
-<span class="speaker-sasuke">佐助</span>
-```
-
-結果：
-
-```html
-<span class="speaker-sasuke">佐助</span>：妳到底想說什麼？
-佐助站在窗邊，沒有回頭。
-千渟：我只是想知道你的答案。
-```
-
-注意，冒號還在。  
-因為 `(?=：)` 只是看見冒號，沒有吃掉冒號。
-
-* * *
-
-# 十一、範例五：只匹配「前面是角色：」後面的名字
-
-這個例子用 Lookbehind。
-
-## 原文
-
-```plain text
-角色：佐助
-地點：教室
-狀態：沉默
-```
-
-你只想抓「角色：」後面的名字，不想抓到「角色：」本身。
-
-* * *
-
-## 寫法
-
-```regex
-(?<=角色：)佐助
-```
-
-這條意思是：
-
-```plain text
-只匹配前面剛好是「角色：」的佐助。
-```
-
-它會匹配：
-
-```plain text
-角色：佐助
-```
-
-裡面的「佐助」。
-
-但不匹配：
-
-```plain text
-佐助站在教室裡。
-```
-
-因為這個「佐助」前面不是「角色：」。
-
-* * *
-
-## 注意事項
-
-Lookbehind 在不同 Regex 引擎裡支援度不完全一致。  
-所以酒館實務上，如果 Lookbehind 不穩，可以改用捕捉分組。
-
-例如不用：
-
-```regex
-(?<=角色：)([^\n]+)
-```
-
-可以改成：
-
-```regex
-角色：([^\n]+)
-```
-
-然後用 `$1` 取出名字。
-
-這種寫法比較保守，也比較容易理解。
-
-* * *
-
-# 十二、第九課常見錯誤
-
-## 錯誤一：忘記 Lookahead 不會吃掉內容
-
-例如：
-
-```regex
-佐助(?=：)
-```
-
-它只會匹配「佐助」，不會匹配冒號。
-
-如果 Replace 寫：
-
-```html
-<b>{{match}}</b>
-```
-
-結果是：
-
-```html
-<b>佐助</b>：妳到底想說什麼？
-```
-
-不是：
-
-```html
-<b>佐助：</b>妳到底想說什麼？
-```
-
-如果你想連冒號一起替換，就不要用 Lookahead，直接寫：
-
-```regex
-佐助：
-```
-
-* * *
-
-## 錯誤二：把 Lookahead 當成捕捉內容
-
-例如：
-
-```regex
-佐助(?=：)
-```
-
-這裡的 `(?=：)` 不會變成 `$1`。
-
-如果你 Replace 寫：
-
-```html
-$1
-```
-
-可能會拿不到東西。
-
-Lookahead 只是條件，不是捕捉分組。
-
-如果你真的要捕捉冒號，應該寫：
+如果要把冒號存成 `$1`，應該使用普通捕捉分組：
 
 ```regex
 佐助(：)
 ```
 
-這樣 `$1` 才是：
-
-```plain text
-：
-```
-
-* * *
-
-## 錯誤三：停止點太少，導致內容仍然抓過頭
-
-例如：
-
-```regex
-\[metacognition\]\s*([\s\S]*?)(?=<content>)
-```
-
-這條只會遇到 `<content>` 才停。
-
-如果 AI 輸出中沒有 `<content>`，它可能就找不到，或者抓不到你想要的結果。
-
-如果你的格式有多種可能結束點，可以寫：
-
-```regex
-\[metacognition\]\s*([\s\S]*?)(?=</thinking>|<content>|$)
-```
-
-這裡：
-
-```regex
-(?=</thinking>|<content>|$)
-```
-
-意思是：
-
-```plain text
-遇到 </thinking> 停，
-或遇到 <content> 停，
-或遇到文字結尾也停。
-```
-
-`$` 代表文字結尾。
-
-這在酒館裡很實用，因為 AI 有時候會漏掉某個標籤。
-
-* * *
-
-# 十三、第九課酒館實用模板
-
-## 模板一：抓到某標籤前停，但不吃掉該標籤
-
-```regex
-<開始標籤>\s*([\s\S]*?)(?=<停止標籤>)
-```
-
-例子：
-
-```regex
-\[metacognition\]\s*([\s\S]*?)(?=<content>)
-```
-
-意思是：
-
-```plain text
-抓 [metacognition] 後面的內容，
-直到 <content> 前停下，
-但不吃掉 <content>。
-```
-
-* * *
-
-## 模板二：多個停止點
-
-```regex
-<開始標籤>\s*([\s\S]*?)(?=<停止A>|<停止B>|$)
-```
-
-例子：
-
-```regex
-\[metacognition\]\s*([\s\S]*?)(?=</thinking>|<content>|$)
-```
-
-意思是：
-
-```plain text
-抓 [metacognition] 後面的內容，
-遇到 </thinking>、<content> 或全文結尾就停。
-```
-
-* * *
-
-## 模板三：防止跨過停止標籤
-
-```regex
-((?:(?!停止A|停止B)[\s\S])+)
-```
-
-例子：
-
-```regex
-\[(?:metacognition|love_qkll)\]\s*((?:(?!</thinking>|<content>)[\s\S])*)
-```
-
-意思是：
-
-```plain text
-抓 [metacognition] 或 [love_qkll] 後面的內容，
-但每抓一個字之前都檢查：
-不能遇到 </thinking> 或 <content>。
-```
-
-這條比較難，而且每個字都要重複檢查停止條件；初學時請先優先使用前一個「非貪婪 + 多個 Lookahead 停止點」模板。只有在確實需要防止跨越多種標籤時，再把它當作進階選項。這裡使用 `*`，所以空內容也能正確匹配。
-
-* * *
-
-# 十四、Lookahead 和第六課的非貪婪有什麼差別？
-
-第六課的非貪婪：
-
-```regex
-[\s\S]*?
-```
-
-意思是：
-
-```plain text
-不要貪心，能少抓就少抓。
-```
-
-但它需要後面有一個明確的東西讓它知道在哪裡停。
-
-例如：
-
-```regex
-<story>\s*([\s\S]*?)\s*</story>
-```
-
-這裡的停止點是：
-
-```html
-</story>
-```
-
-第九課的 Lookahead：
+## Lookahead 不會自動尋找停止點
 
 ```regex
 (?=<content>)
 ```
 
-意思是：
+只會匹配 `<content>` 前方那個零寬位置。
 
-```plain text
-用 <content> 當停止點，
-但不要把 <content> 吃掉。
-```
-
-所以兩者通常會一起用：
+要取得前面的內容，仍然需要：
 
 ```regex
 ([\s\S]*?)(?=<content>)
 ```
 
-意思是：
+一個負責走，一個負責驗收。
 
-```plain text
-用非貪婪方式抓內容，
-抓到 <content> 前停下，
-但保留 <content>。
-```
+## 不需要保留邊界時，就不必使用 Lookahead
 
-* * *
-
-# 十五、第九課總結
-
-第九課你先記住四個符號就好。
-
-| 寫法 | 名稱 | 意思 |
-| --- | --- | --- |
-| `(?=A)` | 正向 Lookahead | 後面必須是 A，但不吃掉 A |
-| `(?!A)` | 負向 Lookahead | 後面不能是 A |
-| `(?<=A)` | 正向 Lookbehind | 前面必須是 A，但不吃掉 A |
-| `(?<!A)` | 負向 Lookbehind | 前面不能是 A |
-
-酒館最常用的是：
+如果 `<content>` 本來就應該被這條規則刪除或替換，直接寫：
 
 ```regex
-(?=<content>)
+([\s\S]*?)<content>
 ```
 
-也就是：
+反而比較簡單。
 
-```plain text
-看到 <content> 就停，但不要吃掉它。
+不要看到結束標籤就反射性加 Lookahead。先問：這個邊界，後面還有人要用嗎？
+
+# 九、看到需求時，怎麼自己選寫法
+
+不用先背四個怪符號。先問三個問題就好。
+
+第一，我只想檢查條件，還是也要把條件文字放進 match？
+
+- 條件也要一起處理：直接把它寫進普通 Pattern。
+- 只檢查，不消耗：使用 Lookaround。
+
+第二，條件在目前位置的哪一邊？
+
+- 在後面：Lookahead。
+- 在前面：Lookbehind。
+
+第三，條件是必須出現，還是禁止出現？
+
+- 必須出現：使用 `=`。
+- 禁止出現：使用 `!`。
+
+所以判斷順序其實就是：
+
+```text
+要不要消耗？
+往前看，還是往後看？
+必須有，還是不能有？
 ```
 
-你可以先把這條模板背起來：
+回答完，`(?=A)`、`(?!A)`、`(?<=A)`、`(?<!A)` 就不是四條要硬背的咒語，而是三個選擇組合出來的結果。
 
-```regex
-\[(?:metacognition|love_qkll)\]\s*([\s\S]*?)(?=<content>)
-```
+# 十、本課回顧
 
-它的意思是：
+好，講到這邊我們來總結一下今天的三個重點。
 
-```plain text
-找 [metacognition] 或 [love_qkll]，
-抓後面的多行內容，
-直到 <content> 前停下，
-但不要吃掉 <content>。
-```
+第一，普通 Pattern 會消耗它匹配的文字；Lookaround 只檢查條件，不消耗條件文字。
 
-如果你想要更防呆，可以用：
+第二，`([\s\S]*?)(?=<content>)` 裡面，非貪婪內容負責逐步擴張，Lookahead 負責確認是不是停在 `<content>` 前面。
 
-```regex
-\[(?:metacognition|love_qkll)\]\s*([\s\S]*?)(?=</thinking>|<content>|$)
-```
+第三，Lookahead 看後面，Lookbehind 看前面；`=` 代表必須符合，`!` 代表不能符合。
 
-這條的意思是：
+如果你只想帶走一句話，就是這句：
 
-```plain text
-遇到 </thinking>、<content> 或全文結尾就停。
-```
+> 停止標籤可以是路標，不一定要成為行李。
 
-第九課真正要掌握的觀念不是背所有 Lookaround，而是理解這句話：
+接下來請直接做下方互動練習。先觀察題目要不要保留冒號或 `<content>`，再決定條件應該放進普通 Pattern，還是放進 Lookahead。
 
-**Lookahead 是 Regex 的「停止線」，它可以讓你停在某個標籤前面，卻不破壞那個標籤。**
-* * *
-
-# 第 9 課練習：Lookahead / Lookbehind
-
-這一課練習「看到某個停止點就停，但不要吃掉它」。
-
-* * *
-
-## 題目 1：抓 `[metacognition]` 到 `<content>` 前
-
-原文：
-
-```plain text
-[metacognition]
-佐助現在其實很在意她。
-
-<content>
-佐助別開視線：「隨便妳。」
-```
-
-目標：抓出 `[metacognition]` 後面的內容，存成 `$1`，但不要吃掉 `<content>`。
-
-請寫 Find。
-
-* * *
-
-## 題目 2：同時支援 `[metacognition]` 和 `[love_qkll]`
-
-原文可能是：
-
-```plain text
-[metacognition]
-佐助正在分析千渟的反應。
-
-<content>
-正文
-```
-
-也可能是：
-
-```plain text
-[love_qkll]
-他其實想靠近她。
-
-<content>
-正文
-```
-
-目標：同一條 Regex 支援兩種標籤，抓內容為 `$1`，遇到 `<content>` 前停下。
-
-請寫 Find。
-
-* * *
-
-## 題目 3：多個停止點
-
-原文可能是：
-
-```html
-[metacognition]
-佐助其實很想留下。
-</thinking>
-
-<content>
-正文
-```
-
-也可能是：
-
-```html
-[metacognition]
-佐助其實很想留下。
-
-<content>
-正文
-```
-
-目標：遇到 `</thinking>`、`<content>` 或全文結尾 `$` 都可以停。
-
-請寫 Find。
-
-* * *
-
-## 題目 4：只匹配後面接冒號的角色名
-
-原文：
-
-```plain text
-佐助：妳到底想說什麼？
-佐助站在窗邊，沒有回頭。
-千渟：我只是想知道答案。
-```
-
-目標：只匹配第一行作為說話者的「佐助」，不要匹配第二行敘事裡的「佐助」。
-
-請寫 Find。
-
-* * *
-
-## 題目 5：判斷哪一條會吃掉 `<content>`
-
-原文：
-
-```plain text
-[metacognition]
-角色思考內容
-
-<content>
-正文內容
-```
-
-A：
-
-```regex
-\[metacognition\]\s*([\s\S]*?)<content>
-```
-
-B：
-
-```regex
-\[metacognition\]\s*([\s\S]*?)(?=<content>)
-```
-
-哪一條會吃掉 `<content>`？哪一條只停在 `<content>` 前面？
-
-* * *
-
-## 第 9 課參考答案
-
-題目 1：
-
-```regex
-\[metacognition\]\s*([\s\S]*?)(?=<content>)
-```
-
-`(?=<content>)` 是 Lookahead，代表看到 `<content>` 就停，但不吃掉它。
-
-* * *
-
-題目 2：
-
-```regex
-\[(?:metacognition|love_qkll)\]\s*([\s\S]*?)(?=<content>)
-```
-
-這裡結合了第 7 課的 `(?:A|B)` 和第 9 課的 Lookahead。
-
-* * *
-
-題目 3：
-
-```regex
-\[metacognition\]\s*([\s\S]*?)(?=</thinking>|<content>|$)
-```
-
-如果也要支援 `[love_qkll]`：
-
-```regex
-\[(?:metacognition|love_qkll)\]\s*([\s\S]*?)(?=</thinking>|<content>|$)
-```
-
-* * *
-
-題目 4：
-
-```regex
-佐助(?=：)
-```
-
-`(?=：)` 代表後面必須是冒號，但不吃掉冒號。
-
-* * *
-
-題目 5：
-
-A 會吃掉 `<content>`：
-
-```regex
-\[metacognition\]\s*([\s\S]*?)<content>
-```
-
-因為 `<content>` 是整條匹配的一部分。
-
-B 不會吃掉 `<content>`：
-
-```regex
-\[metacognition\]\s*([\s\S]*?)(?=<content>)
-```
-
-因為 `(?=<content>)` 只是檢查，不會把 `<content>` 包進匹配結果。
+以上就是這堂課想跟大家分享的內容。
