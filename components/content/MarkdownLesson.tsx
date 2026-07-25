@@ -4,8 +4,11 @@ import rehypeRaw from "rehype-raw";
 import rehypeSanitize, { defaultSchema } from "rehype-sanitize";
 import remarkGfm from "remark-gfm";
 import { CodeBlock } from "./CodeBlock";
+import { PlaygroundTestCard, RegexRuleCard } from "./RegexRuleCard";
 import type { TocItem } from "@/lib/content/loader";
+import { parsePlaygroundTestBlock, parseRegexRuleBlock } from "@/lib/content/regex-rule";
 import { withBasePath } from "@/lib/paths";
+import { sanitizePreviewHtml } from "@/lib/security/html-preview";
 
 const safeSchema = {
   ...defaultSchema,
@@ -33,6 +36,14 @@ export function MarkdownLesson({ source, toc }: { source: string; toc: TocItem[]
       const child = isValidElement<{ children?: ReactNode; className?: string }>(children) ? children : undefined;
       const code = textContent(child?.props.children).replace(/\n$/, "");
       const language = child?.props.className?.match(/language-([\w-]+)/)?.[1];
+      if (language === "regex-rule") {
+        const rule = parseRegexRuleBlock(code);
+        if (rule) return <RegexRuleCard {...rule} safeOutputHtml={sanitizePreviewHtml(rule.outputHtml)} />;
+      }
+      if (language === "playground-test") {
+        const test = parsePlaygroundTestBlock(code);
+        if (test) return <PlaygroundTestCard {...test} />;
+      }
       return <CodeBlock code={code} language={language} />;
     },
     a({ href = "", children }) {

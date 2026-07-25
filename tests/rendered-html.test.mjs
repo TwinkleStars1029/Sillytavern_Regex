@@ -56,3 +56,17 @@ test("applied lessons preserve recaps without rendering authored static exercise
   assert.match(html, /第十一課回顧/);
   assert.doesNotMatch(html, /練習：先判斷，再動手/);
 });
+
+test("lesson renders the finalized Find, Replace and Output rule card", async () => {
+  const response = await render("/learn/capture-groups-and-replacement");
+  const html = await response.text();
+  assert.equal(response.status, 200);
+  assert.match(html, /class="regex-rule-card"/);
+  assert.match(html, /Find Regex/);
+  assert.match(html, /Replace With/);
+  assert.match(html, /Output HTML/);
+  assert.match(html, /Output View/);
+  assert.match(html, /class="regex-rule-card playground-test-card"/);
+  assert.match(html, /Input[\s\S]*Find Regex[\s\S]*Replace With[\s\S]*Expected Capture/);
+  assert.match(html, /帶入 Playground/);
+});
