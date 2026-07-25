@@ -28,6 +28,24 @@ export default function AboutPage() {
           使用情境，內容從基礎搜尋一路延伸到正文卡、變數更新與互動選項。
         </p>
       </section>
+      <section>
+        <h2>教材製作方式</h2>
+        <p>
+          本站教材在編寫與改寫過程中，曾使用 AI
+          工具協助整理教學結構、潤飾文字與檢查範例。其中部分內容使用
+          <Link
+            href="https://github.com/voidful/hung-yi-lee-skill"
+            target="_blank"
+            rel="noreferrer"
+          >
+            voidful/hung-yi-lee-skill
+          </Link>
+          ，採「受李宏毅教學風格啟發」的方式，著重先建立直覺、再解釋機制，並從問題逐步導出方法。
+        </p>
+        <p>
+          這項說明僅代表教學方法上的啟發，不表示李宏毅教授本人參與本站製作、審閱內容或為本站背書。教材的選題、內容取捨與正確性仍由本站作者負責。
+        </p>
+      </section>
       <section id="sillytavern">
         <h2>非官方聲明</h2>
         <p>
