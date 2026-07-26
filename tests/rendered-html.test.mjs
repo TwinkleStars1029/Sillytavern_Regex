@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
+import { readFile } from "node:fs/promises";
 
 async function render(pathname = "/", redirects = 0) {
   const workerUrl = new URL("../dist/server/index.js", import.meta.url);
@@ -53,7 +54,7 @@ test("applied lessons preserve recaps without rendering authored static exercise
   const response = await render("/learn/hide-thinking-blocks");
   const html = await response.text();
   assert.equal(response.status, 200);
-  assert.match(html, /第十一課回顧/);
+  assert.match(html, /八、本課回顧/);
   assert.doesNotMatch(html, /練習：先判斷，再動手/);
 });
 
@@ -69,4 +70,13 @@ test("lesson renders the finalized Find, Replace and Output rule card", async ()
   assert.match(html, /class="regex-rule-card playground-test-card"/);
   assert.match(html, /Input[\s\S]*Find Regex[\s\S]*Replace With[\s\S]*Expected Capture/);
   assert.match(html, /帶入 Playground/);
+});
+
+test("exercise explanations preserve the authored demo template", async () => {
+  const component = await readFile(new URL("../components/exercise/ExerciseExplanation.tsx", import.meta.url), "utf8");
+  const panel = await readFile(new URL("../components/exercise/ExercisePanel.tsx", import.meta.url), "utf8");
+  const styles = await readFile(new URL("../app/globals.css", import.meta.url), "utf8");
+  for (const contract of ["explanation-section-number", "explanation-fields", "explanation-transform", "explanation-reason-list", "common-mistake"]) assert.match(component, new RegExp(contract), contract);
+  assert.match(panel, /className="button primary"[^>]*>檢查答案/);
+  for (const selector of [".reference-body", ".explanation-section-number", ".explanation-transform-card", ".explanation-reason-list", ".common-mistake"]) assert.match(styles, new RegExp(selector.replace(".", "\\.")), selector);
 });
