@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>練習解說版型 Demo</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --page: #f5f2eb;
+      --panel: #fffdf8;
+      --ink: #151a35;
+      --muted: #6f6a78;
+      --line: #ded7cc;
+      --purple: #5d36bd;
+      --purple-soft: #eee9ff;
+      --green: #197148;
+      --green-soft: #e8f6ee;
+      --red: #a53d45;
+      --red-soft: #fff0f0;
+      --code: #f4f1ec;
+      --shadow: 0 18px 50px rgb(39 29 19 / 8%);
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--page);
+      color: var(--ink);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans TC", sans-serif;
+      line-height: 1.65;
+    }
+
+    button, input { font: inherit; }
+    code { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; }
+    .page { width: min(1120px, calc(100% - 32px)); margin: 28px auto 60px; }
+    .demo-note { margin: 0 0 12px; color: var(--muted); font-size: .92rem; }
+    .exercise {
+      border: 1px solid #54a171;
+      border-radius: 22px;
+      background: var(--panel);
+      box-shadow: var(--shadow);
+      padding: clamp(22px, 4vw, 42px);
+    }
+
+    .exercise-header { display: flex; justify-content: space-between; gap: 20px; align-items: flex-start; }
+    .kicker { margin: 0 0 3px; color: var(--muted); font-size: .88rem; }
+    h1 { margin: 0; font-size: clamp(1.55rem, 3vw, 2rem); line-height: 1.3; }
+    h2, h3 { line-height: 1.35; }
+    .badges { display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-end; }
+    .badge { border-radius: 999px; padding: 5px 11px; font-weight: 700; font-size: .82rem; white-space: nowrap; }
+    .badge.purple { background: var(--purple-soft); color: var(--purple); }
+    .badge.green { background: var(--green-soft); color: var(--green); }
+    .prompt { margin: 24px 0 16px; font-size: 1.08rem; }
+    .source-label { display: block; margin-bottom: 8px; font-weight: 750; }
+    .source-text { margin: 0; padding: 14px 16px; border-radius: 12px; background: var(--code); }
+
+    .fields { display: grid; grid-template-columns: minmax(0, 1fr) 130px; gap: 15px; margin-top: 22px; }
+    label { display: grid; gap: 7px; font-weight: 720; }
+    label.replace { grid-column: 1 / -1; }
+    input { width: 100%; min-height: 48px; border: 1px solid var(--line); border-radius: 11px; background: #fffefa; padding: 10px 13px; color: var(--ink); }
+    input:focus { outline: 3px solid rgb(93 54 189 / 18%); border-color: var(--purple); }
+    .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 18px 0; }
+    button { min-height: 44px; border: 1px solid var(--line); border-radius: 11px; background: #fffefa; color: var(--ink); padding: 9px 16px; font-weight: 750; cursor: pointer; }
+    button.primary { border-color: var(--purple); background: var(--purple); color: white; }
+    button.link { border-color: transparent; background: transparent; color: var(--purple); text-decoration: underline; }
+
+    .run-result { display: none; margin: 14px 0 22px; border-radius: 13px; background: var(--purple-soft); padding: 14px 16px; }
+    .run-result.visible { display: block; }
+    .run-result.stale { background: #f1eee8; color: var(--muted); }
+    .run-result strong { display: block; margin-bottom: 2px; }
+    .check-result { display: none; grid-template-columns: 1fr 1fr; gap: 12px; margin: 14px 0 22px; }
+    .check-result.visible { display: grid; }
+    .check-item { border: 1px solid #a7d4b9; border-radius: 12px; background: var(--green-soft); padding: 13px 15px; }
+    .check-item strong { display: block; color: var(--green); }
+
+    .hint-row { border-top: 1px solid var(--line); padding: 18px 0 8px; }
+    .hint-row button { padding-left: 0; }
+    details.reference { margin-top: 16px; border: 1px solid var(--line); border-radius: 17px; overflow: hidden; background: #fffefa; }
+    details.reference > summary { cursor: pointer; list-style: none; padding: 18px 20px; font-weight: 800; font-size: 1.08rem; }
+    details.reference > summary::-webkit-details-marker { display: none; }
+    details.reference > summary::before { content: "▸"; display: inline-block; margin-right: 8px; transition: transform .18s ease; }
+    details.reference[open] > summary::before { transform: rotate(90deg); }
+    details.reference[open] > summary { border-bottom: 1px solid var(--line); }
+    .reference-body { padding: clamp(18px, 3vw, 28px); }
+
+    .section-title { display: flex; gap: 9px; align-items: center; margin: 0 0 12px; font-size: 1.05rem; }
+    .section-number { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--purple-soft); color: var(--purple); font-size: .86rem; }
+    .answer-grid { display: grid; grid-template-columns: 165px 1fr; border: 1px solid var(--line); border-radius: 13px; overflow: hidden; }
+    .answer-grid > div { padding: 12px 15px; border-bottom: 1px solid var(--line); }
+    .answer-grid > div:nth-last-child(-n+2) { border-bottom: 0; }
+    .answer-grid .field-name { background: #f7f4ee; color: var(--muted); font-weight: 720; }
+    .answer-grid code { font-size: 1rem; color: var(--purple); font-weight: 750; }
+
+    .explain-section + .explain-section { margin-top: 26px; }
+    .transform { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 14px; }
+    .transform-card { min-width: 0; border: 1px solid var(--line); border-radius: 13px; padding: 15px 17px; background: #fff; }
+    .transform-card span.label { display: block; color: var(--muted); font-size: .82rem; font-weight: 750; margin-bottom: 5px; }
+    .transform-card p { margin: 0; overflow-wrap: anywhere; }
+    mark.before { background: #e9defe; color: #3f1c8d; border-radius: 4px; padding: 1px 3px; }
+    mark.after { background: #d9f3e3; color: #125c39; border-radius: 4px; padding: 1px 3px; }
+    .arrow { color: var(--purple); font-size: 1.6rem; font-weight: 900; }
+    .reason-list { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; counter-reset: reason; }
+    .reason-list li { position: relative; padding-left: 38px; }
+    .reason-list li::before { counter-increment: reason; content: counter(reason); position: absolute; left: 0; top: 1px; display: grid; place-items: center; width: 25px; height: 25px; border-radius: 50%; background: var(--green-soft); color: var(--green); font-size: .8rem; font-weight: 850; }
+    .mistake { border-left: 4px solid var(--red); border-radius: 11px; background: var(--red-soft); padding: 14px 16px; }
+    .mistake-grid { display: flex; flex-wrap: wrap; gap: 9px 20px; margin-bottom: 7px; }
+    .mistake p { margin: 0; }
+    .attempts { margin: 12px 2px 0; color: var(--muted); font-size: .86rem; }
+
+    @media (max-width: 700px) {
+      .exercise-header { display: grid; }
+      .badges { justify-content: flex-start; }
+      .fields { grid-template-columns: 1fr; }
+      label.replace { grid-column: auto; }
+      .check-result { grid-template-columns: 1fr; }
+      .transform { grid-template-columns: 1fr; }
+      .arrow { justify-self: center; transform: rotate(90deg); }
+      .answer-grid { grid-template-columns: 125px 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <p class="demo-note">版型 Demo · 可修改欄位並按下按鈕測試狀態</p>
+    <article class="exercise">
+      <header class="exercise-header">
+        <div>
+          <p class="kicker">練習 2</p>
+          <h1>把小櫻換成全名</h1>
+        </div>
+        <div class="badges">
+          <span class="badge purple">答案不唯一</span>
+          <span class="badge green">已通過</span>
+        </div>
+      </header>
+
+      <p class="prompt">把「小櫻」替換成「春野小櫻」。</p>
+      <strong class="source-label">測試文字</strong>
+      <p class="source-text">小櫻皺起眉頭。</p>
+
+      <div class="fields">
+        <label>Find / Pattern<input id="pattern" value="小櫻" spellcheck="false"></label>
+        <label>Flags<input id="flags" value="" spellcheck="false" aria-describedby="flags-note"></label>
+        <label class="replace">Replace<input id="replacement" value="春野小櫻" spellcheck="false"></label>
+      </div>
+
+      <div class="actions">
+        <button id="run" type="button">執行</button>
+        <button id="check" class="primary" type="button">檢查答案</button>
+        <button id="reset" class="link" type="button">重設輸入</button>
+      </div>
+
+      <section id="run-result" class="run-result" aria-live="polite"></section>
+      <section id="check-result" class="check-result" aria-live="polite">
+        <div class="check-item"><strong>✓ 寫法要求 1/1</strong><span>Regex 語法可以執行</span></div>
+        <div class="check-item"><strong>✓ 執行結果 2/2</strong><span>題目文字與不同文字情境皆正確</span></div>
+      </section>
+
+      <div class="hint-row"><button class="link" type="button">需要提示？</button></div>
+
+      <details class="reference" open>
+        <summary>參考答案與解說</summary>
+        <div class="reference-body">
+          <section class="explain-section">
+            <h2 class="section-title"><span class="section-number">1</span>正確填法</h2>
+            <div class="answer-grid">
+              <div class="field-name">Find / Pattern</div><div><code>小櫻</code></div>
+              <div class="field-name">Flags</div><div>不需要</div>
+              <div class="field-name">Replace</div><div><code>春野小櫻</code></div>
+            </div>
+          </section>
+
+          <section class="explain-section">
+            <h2 class="section-title"><span class="section-number">2</span>實際變化</h2>
+            <div class="transform">
+              <div class="transform-card"><span class="label">替換前</span><p><mark class="before">小櫻</mark>皺起眉頭。</p></div>
+              <span class="arrow" aria-hidden="true">→</span>
+              <div class="transform-card"><span class="label">替換後</span><p><mark class="after">春野小櫻</mark>皺起眉頭。</p></div>
+            </div>
+          </section>
+
+          <section class="explain-section">
+            <h2 class="section-title"><span class="section-number">3</span>為什麼這樣寫？</h2>
+            <ol class="reason-list">
+              <li>Pattern <code>小櫻</code> 會找到原文中的「小櫻」。</li>
+              <li>Replace <code>春野小櫻</code> 會取代找到的文字。</li>
+              <li>「皺起眉頭。」不符合 Pattern，所以保持不變。</li>
+            </ol>
+          </section>
+
+          <section class="explain-section">
+            <h2 class="section-title"><span class="section-number">4</span>常見錯誤</h2>
+            <div class="mistake">
+              <div class="mistake-grid"><span>Find：<code>春野小櫻</code></span><span>Replace：<code>小櫻</code></span></div>
+              <p>這是相反的方向。原文裡沒有「春野小櫻」，所以會找到 0 筆。</p>
+            </div>
+          </section>
+        </div>
+      </details>
+      <p class="attempts">作答 1 次 · 已看參考答案</p>
+    </article>
+  </main>
+
+  <script>
+    const pattern = document.querySelector("#pattern");
+    const flags = document.querySelector("#flags");
+    const replacement = document.querySelector("#replacement");
+    const runResult = document.querySelector("#run-result");
+    const checkResult = document.querySelector("#check-result");
+    let hasRun = false;
+
+    function markStale() {
+      checkResult.classList.remove("visible");
+      if (!hasRun) return;
+      runResult.className = "run-result visible stale";
+      runResult.innerHTML = "<strong>答案已修改</strong><span>上次結果已失效，請重新執行。</span>";
+    }
+
+    [pattern, flags, replacement].forEach((input) => input.addEventListener("input", markStale));
+
+    document.querySelector("#run").addEventListener("click", () => {
+      hasRun = true;
+      checkResult.classList.remove("visible");
+      try {
+        const regex = new RegExp(pattern.value, flags.value);
+        const source = "小櫻皺起眉頭。";
+        const matches = [...source.matchAll(regex.global ? regex : new RegExp(regex.source, regex.flags + "g"))];
+        const output = source.replace(regex, replacement.value);
+        runResult.className = "run-result visible";
+        runResult.innerHTML = `<strong>執行完成</strong><span>找到 ${matches.length} 筆</span><br><span>輸出：${escapeHtml(output || "（空字串）")}</span>`;
+      } catch (error) {
+        runResult.className = "run-result visible";
+        runResult.innerHTML = `<strong>Regex 語法錯誤</strong><span>${escapeHtml(error.message)}</span>`;
+      }
+    });
+
+    document.querySelector("#check").addEventListener("click", () => {
+      document.querySelector("#run").click();
+      if (pattern.value === "小櫻" && replacement.value === "春野小櫻") checkResult.classList.add("visible");
+    });
+
+    document.querySelector("#reset").addEventListener("click", () => {
+      pattern.value = "";
+      flags.value = "";
+      replacement.value = "";
+      hasRun = false;
+      runResult.className = "run-result";
+      runResult.textContent = "";
+      checkResult.classList.remove("visible");
+      pattern.focus();
+    });
+
+    function escapeHtml(value) {
+      return value.replace(/[&<>"']/g, (character) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#039;" })[character]);
+    }
+  </script>
+</body>
+</html>

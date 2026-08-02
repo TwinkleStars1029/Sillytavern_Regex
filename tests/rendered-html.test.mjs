@@ -23,7 +23,7 @@ test("server-renders the formal homepage without starter markers", async () => {
 });
 
 test("server-renders course overview and supporting routes", async () => {
-  for (const [route, marker] of [["/learn", "課程總覽"], ["/learn/introduction", "Regex 在 SillyTavern 裡是做什麼的"], ["/progress", "學習進度"], ["/about", "非官方聲明"], ["/practice", "練習中心"]]) {
+  for (const [route, marker] of [["/learn", "課程總覽"], ["/learn/introduction", "Regex 在 SillyTavern 裡是做什麼的"], ["/progress", "學習進度"], ["/site-map", "完整內容地圖"], ["/about", "非官方聲明"], ["/practice", "練習中心"]]) {
     const response = await render(route); const html = await response.text(); assert.equal(response.status, 200, route); assert.match(html, new RegExp(marker), route);
   }
 });

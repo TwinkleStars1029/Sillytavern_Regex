@@ -38,7 +38,7 @@ Practical Regex learners often face a gap between abstract syntax references and
 
 The application uses TypeScript, React, and Vinext, with a static export deployed to GitHub Pages through GitHub Actions. Markdown curriculum content is normalized into validated typed records. Exercise answers are graded by running authored cases through a shared Regex engine. Arbitrary patterns execute in a dedicated worker that is terminated and rebuilt on timeout. HTML output passes through an allowlist sanitizer before entering a permissionless iframe with a dedicated Content Security Policy.
 
-The release gate validates all 15 lessons, all 77 reference answers and wrong-answer fixtures, library content, internal links, accessibility requirements, security boundaries, bundle budgets, 37 routes, production rendering, smoke flows, and end-to-end learning navigation.
+The release gate validates all 15 lessons, all 77 reference answers and wrong-answer fixtures, library content, internal links, accessibility requirements, security boundaries, bundle budgets, 38 audited routes, production rendering, smoke flows, and end-to-end learning navigation.
 
 ## How Codex and GPT-5.6 contributed
 

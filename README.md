@@ -50,7 +50,7 @@ Run the complete release gate:
 npm run quality
 ```
 
-The gate covers formatting, linting, type checking, content and accessibility audits, all lesson and exercise data, internal links, unit tests, security tests, a production build, bundle budgets, 37 published routes, smoke tests, and end-to-end learning flows.
+The gate covers formatting, linting, type checking, content and accessibility audits, all lesson and exercise data, internal links, unit tests, security tests, a production build, bundle budgets, 38 audited routes, smoke tests, and end-to-end learning flows.
 
 Latest local verification on July 16, 2026:
 

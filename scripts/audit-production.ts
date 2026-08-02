@@ -31,6 +31,7 @@ const routes = [
   "/glossary",
   "/sillytavern",
   "/progress",
+  "/site-map",
   ...lessons.map((lesson) => `/learn/${lesson.slug}`),
   ...exampleItems.map((example) => `/examples/${example.slug}`),
 ];

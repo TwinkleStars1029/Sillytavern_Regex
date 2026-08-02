@@ -13,8 +13,8 @@ test("homepage CTA, overview and first-to-second navigation form a reading flow"
   const home = await page("/"); assert.match(home.html, /href="\/learn\/introduction"[^>]*>從前言開始/); assert.match(home.html, /href="\/learn\/regex-as-text-detector"/);
   const overview = await page("/learn"); assert.equal((overview.html.match(/class="lesson-number"/g) ?? []).length, 15); assert.match(overview.html, /href="\/learn\/introduction"/);
   const introduction = await page("/learn/introduction"); assert.equal(introduction.response.status, 200); assert.match(introduction.html, /Regex 在 SillyTavern 裡是做什麼的/); assert.match(introduction.html, /href="\/learn\/regex-as-text-detector"/);
-  const first = await page("/learn/regex-as-text-detector"); assert.equal(first.response.status, 200); assert.match(first.html, /先讓一條最普通的規則真的找到東西/); assert.match(first.html, /本課回顧/); assert.doesNotMatch(first.html, /怎麼叫句點不要執行指令/); assert.match(first.html, /href="\/learn\/special-characters-and-escaping"/);
-  const second = await page("/learn/special-characters-and-escaping"); assert.match(second.html, /怎麼叫句點不要執行指令/); assert.match(second.html, /本課回顧/); assert.doesNotMatch(second.html, /先讓一條最普通的規則真的找到東西/); assert.match(second.html, /標記為已完成/);
+  const first = await page("/learn/regex-as-text-detector"); assert.equal(first.response.status, 200); assert.match(first.html, /先把 Regex 當成一台文字偵測器/); assert.match(first.html, /本課回顧/); assert.doesNotMatch(first.html, /怎麼叫句點暫時不要執行指令/); assert.match(first.html, /href="\/learn\/special-characters-and-escaping"/);
+  const second = await page("/learn/special-characters-and-escaping"); assert.match(second.html, /怎麼叫句點暫時不要執行指令/); assert.match(second.html, /本課回顧/); assert.doesNotMatch(second.html, /先把 Regex 當成一台文字偵測器/); assert.match(second.html, /標記為已完成/);
 });
 
 test("final lesson has no nonexistent next lesson and unknown paths render 404", async () => {
@@ -30,7 +30,7 @@ test("all 15 lesson routes render unique titles and safe learning components", a
     assert.equal(result.response.status, 200, lesson.slug);
     const htmlTitle = lesson.title.replaceAll("<", "&lt;").replaceAll(">", "&gt;");
     assert.match(result.html, new RegExp(htmlTitle.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")), lesson.slug);
-    assert.match(result.html, /aria-label="複製程式碼"/, lesson.slug);
+    assert.match(result.html, /aria-label="複製/, lesson.slug);
     assert.match(result.html, /class="lesson-navigation"/, lesson.slug);
     titles.add(result.html.match(/<title>(.*?)<\/title>/)?.[1]);
   }
@@ -39,15 +39,16 @@ test("all 15 lesson routes render unique titles and safe learning components", a
 
 test("Markdown preserves examples, details and TOC anchors", async () => {
   const flags = await page("/learn/flags-and-match-modes");
-  assert.match(flags.html, /class="reference-answer"/); assert.match(flags.html, /參考答案與解說/); assert.match(flags.html, /href="#二第一個失敗標籤正確但內容一換行就抓不到"/);
+  assert.match(flags.html, /class="reference-answer"/); assert.match(flags.html, /參考答案與解說/); assert.match(flags.html, /href="#二第一個症狀單行成功多行完全抓不到"/);
   assert.match(flags.html, /&lt;story&gt;/); assert.match(flags.html, /\\s/);
   const quantifiers = await page("/learn/dot-star-plus");
-  assert.match(quantifiers.html, /href="#六用-playground-建立手感"/); assert.match(quantifiers.html, /class="callout"/);
+  assert.match(quantifiers.html, /href="#實驗只改一個量詞觀察空內容"/); assert.match(quantifiers.html, /class="callout"/);
 });
 
 test("SEO metadata routes are available", async () => {
   const robots = await page("/robots.txt"); assert.equal(robots.response.status, 200); assert.match(robots.html, /User-Agent|user-agent/i);
-  const sitemap = await page("/sitemap.xml"); assert.equal(sitemap.response.status, 200); assert.match(sitemap.html, /regex-as-text-detector/);
+  const sitemap = await page("/sitemap.xml"); assert.equal(sitemap.response.status, 200); assert.match(sitemap.html, /regex-as-text-detector/); assert.match(sitemap.html, /site-map/);
+  const siteMapPage = await page("/site-map"); assert.equal(siteMapPage.response.status, 200); assert.match(siteMapPage.html, /本站導覽/); assert.match(siteMapPage.html, /78(?:<!-- -->)? 題/); assert.match(siteMapPage.html, /href="\/learn\/complete-output-system"/);
 });
 
 test("Playground renders safe controls without creating an HTML iframe by default", async () => {
