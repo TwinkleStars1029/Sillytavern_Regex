@@ -3,7 +3,7 @@ const g=(id:string,term:string,aliases:string[],definition:string,syntax:string,
 export const glossaryItems:GlossaryItem[]=[
  g("gl-pattern","Pattern",["模式","Find Regex"],"描述要找哪些文字的規則。","<story>[\\s\\S]*?</story>",["lesson-01"],["render-story-card"]),
  g("gl-flags","Flags",["旗標","g i m s"],"放在 Regex 後方、調整匹配方式的字母。","/pattern/gim",["lesson-10"]),
- g("gl-capture","捕捉組",["Capture Group","括號分組"],"用括號保存匹配片段，Replace 可用 $1、$2 放回。","(內容)",["lesson-04"],["split-analysis-jsonpatch"]),
+ g("gl-capture","捕捉組",["Capture Group","括號分組","捕捉分組"],"用括號保存匹配片段，Replace 可用 $1、$2 放回。","(內容)",["lesson-04"],["split-analysis-jsonpatch"]),
  g("gl-backreference","反向引用",["Backreference","\\1"],"在 Pattern 內再次要求與前一捕捉組相同的文字。","<(story|content)>…</\\1>",["lesson-07"],["parse-story-or-content"]),
  g("gl-greedy","貪婪",["Greedy","貪婪量詞"],"量詞預設盡量匹配更多內容，可能跨過多個尾標籤。","*",["lesson-06"]),
  g("gl-lazy","非貪婪",["Lazy","懶惰量詞"],"在量詞後加 ?，讓匹配停在最近可行的位置。","*?",["lesson-06"],["hide-thinking-block"]),

@@ -4,16 +4,24 @@ import rehypeRaw from "rehype-raw";
 import rehypeSanitize, { defaultSchema } from "rehype-sanitize";
 import remarkGfm from "remark-gfm";
 import { CodeBlock } from "./CodeBlock";
+import { GlossaryInteraction } from "./GlossaryInteraction";
 import { PlaygroundTestCard, RegexRuleCard } from "./RegexRuleCard";
+import { glossaryItems } from "@/content/glossary/index";
+import { rehypeGlossaryMarkers } from "@/lib/content/glossary-markup";
 import type { TocItem } from "@/lib/content/loader";
 import { parsePlaygroundTestBlock, parseRegexRuleBlock } from "@/lib/content/regex-rule";
 import { withBasePath } from "@/lib/paths";
 import { sanitizePreviewHtml } from "@/lib/security/html-preview";
 
+const anchorAttributes = (defaultSchema.attributes?.a ?? []).filter((attribute) => !Array.isArray(attribute) || attribute[0] !== "className");
 const safeSchema = {
   ...defaultSchema,
   tagNames: [...(defaultSchema.tagNames ?? []), "details", "summary", "kbd"],
-  attributes: { ...defaultSchema.attributes, a: [...(defaultSchema.attributes?.a ?? []), "target", "rel"], code: [...(defaultSchema.attributes?.code ?? []), "className"] },
+  attributes: {
+    ...defaultSchema.attributes,
+    a: [...anchorAttributes, "target", "rel", "dataGlossaryId", ["className", "data-footnote-backref", "glossary-term"]],
+    code: [...(defaultSchema.attributes?.code ?? []), "className"],
+  },
 };
 
 function textContent(node: ReactNode): string {
@@ -46,12 +54,14 @@ export function MarkdownLesson({ source, toc }: { source: string; toc: TocItem[]
       }
       return <CodeBlock code={code} language={language} />;
     },
-    a({ href = "", children }) {
+    a({ href = "", children, ...rest }) {
+      const { node, ...anchorProps } = rest;
+      void node;
       const external = /^https?:\/\//i.test(href);
-      return <a href={external ? href : withBasePath(href)} {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}>{children}{external && <span className="external-mark" aria-label="（另開新視窗）">↗</span>}</a>;
+      return <a href={external ? href : withBasePath(href)} {...anchorProps} {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}>{children}{external && <span className="external-mark" aria-label="（另開新視窗）">↗</span>}</a>;
     },
     blockquote({ children }) { return <blockquote className="callout">{children}</blockquote>; },
     table({ children }) { return <div className="table-scroll" tabIndex={0}><table>{children}</table></div>; },
   };
-  return <article className="lesson-content"><ReactMarkdown remarkPlugins={[remarkGfm]} rehypePlugins={[rehypeRaw, [rehypeSanitize, safeSchema]]} components={components}>{source}</ReactMarkdown></article>;
+  return <GlossaryInteraction><article className="lesson-content"><ReactMarkdown remarkPlugins={[remarkGfm]} rehypePlugins={[rehypeRaw, [rehypeGlossaryMarkers, { items: glossaryItems }], [rehypeSanitize, safeSchema]]} components={components}>{source}</ReactMarkdown></article></GlossaryInteraction>;
 }

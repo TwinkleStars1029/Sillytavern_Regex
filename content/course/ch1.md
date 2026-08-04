@@ -16,7 +16,7 @@
 
 本課 punchline 是：
 
-> Pattern 決定找誰；flag 決定找到以後還要不要繼續。
+> %Pattern% 決定找誰；flag 決定找到以後還要不要繼續。
 
 # 先把 Regex 當成一台文字偵測器
 
@@ -66,7 +66,7 @@ Find 和 Replace 不是兩條互相競爭的 Regex。Regex 負責找，Replace �
 
 我們用 `g` flag 告訴執行器：找到一筆以後，繼續往後找。`g` 是 global 的縮寫，白話文就是「找完整段 Input 裡的全部符合項目」。
 
-如果工具使用 `/pattern/flags` 格式，會寫成 `/鳴人/g`；如果介面把 Pattern 與 Flags 分開，就在 Pattern 填 `鳴人`，Flags 選 `g`。
+如果工具使用 `/pattern/flags` 格式，會寫成 `/鳴人/g`；如果介面把 Pattern 與 %Flags% 分開，就在 Pattern 填 `鳴人`，Flags 選 `g`。
 
 你可能會想說，`g` 也是 Pattern 的一部分嗎？
 
@@ -97,7 +97,7 @@ SillyTavern 的 Regex Script 仍然是同一條流程：
 
 `AI 或玩家產生文字` → `Find Regex 尋找 match` → `Replace With 產生新文字`
 
-但平台還需要知道規則要看哪一種文字，以及結果只改畫面還是連原始資料一起改。這些由 `Affects`、Ephemerality 等設定控制。
+但平台還需要知道規則要看哪一種文字，以及結果只改畫面還是連原始資料一起改。這些由 `Affects`、%Ephemerality% 等設定控制。
 
 這一課先不要背設定。第五課會把第一條規則實際掛進 SillyTavern。現在只要守住責任邊界：Find／Replace 描述文字轉換，平台設定決定這條轉換在哪裡執行。
 

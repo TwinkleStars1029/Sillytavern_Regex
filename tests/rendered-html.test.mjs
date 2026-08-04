@@ -72,6 +72,35 @@ test("lesson renders the finalized Find, Replace and Output rule card", async ()
   assert.match(html, /帶入 Playground/);
 });
 
+test("all lessons server-render authored glossary markers as safe dictionary links", async () => {
+  const lessons = [
+    ["regex-as-text-detector", 3], ["special-characters-and-escaping", 1], ["dot-star-plus", 3],
+    ["capture-groups-and-replacement", 1], ["sillytavern-regex-workflow", 4], ["greedy-and-lazy", 2],
+    ["groups-alternation-optionals", 1], ["multiline-and-whitespace", 3], ["lookaround", 2],
+    ["flags-and-match-modes", 1], ["hide-thinking-blocks", 2], ["render-story-card", 2],
+    ["render-json-patch", 0], ["interactive-buttons", 1], ["complete-output-system", 2],
+  ];
+  let total = 0;
+  let firstLessonHtml = "";
+  for (const [slug, expected] of lessons) {
+    const response = await render(`/learn/${slug}`);
+    const html = await response.text();
+    assert.equal(response.status, 200, slug);
+    const count = html.match(/class="glossary-term"/g)?.length ?? 0;
+    assert.equal(count, expected, slug);
+    if (slug === "regex-as-text-detector") firstLessonHtml = html;
+    total += count;
+  }
+  assert.equal(total, 28);
+  assert.match(firstLessonHtml, /class="glossary-interaction"/);
+
+  const response = await render("/learn/regex-as-text-detector");
+  const html = await response.text();
+  assert.match(html, /data-glossary-id="gl-pattern"/);
+  assert.match(html, /href="(?:\/Sillytavern_Regex)?\/glossary#gl-pattern"[^>]*>Pattern<\/a>/);
+  assert.doesNotMatch(html, /%Pattern%/);
+});
+
 test("exercise explanations preserve the authored demo template", async () => {
   const component = await readFile(new URL("../components/exercise/ExerciseExplanation.tsx", import.meta.url), "utf8");
   const panel = await readFile(new URL("../components/exercise/ExercisePanel.tsx", import.meta.url), "utf8");

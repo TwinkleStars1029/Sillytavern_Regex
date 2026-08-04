@@ -68,7 +68,7 @@
 
 SillyTavern 是持續更新的專案，選項位置與翻譯可能隨版本不同。以下依功能名稱說明；找不到相同文字時，請對照[完整設定附錄](附錄-在SillyTavern掛上規則.md)與你目前版本的介面。
 
-從 Extensions／擴充功能打開 Regex 設定，新增一條 Regex Script。這一課先用 Global 或 Scoped 都可以：所有角色都要共用就選 Global；只屬於某張角色卡、希望跟卡一起分享就選 Scoped。
+從 Extensions／擴充功能打開 Regex 設定，新增一條 Regex Script。這一課先用 %Global% 或 %Scoped% 都可以：所有角色都要共用就選 Global；只屬於某張角色卡、希望跟卡一起分享就選 Scoped。
 
 接著填入這組設定：
 
@@ -82,9 +82,9 @@ SillyTavern 是持續更新的專案，選項位置與翻譯可能隨版本不�
 
 這裡的 Find 比 Playground 多了外層 `/.../g`。`g` 代表找到一段後繼續找下一段；沒有它，同一則回覆若有兩段 `<story>`，通常只會處理第一段。因為 Pattern 使用 `/.../flags` 格式，結束標籤裡的 `/` 要寫成 `<\/story>`。Flags 會在第十課完整整理，這裡先知道它解決「要處理幾筆」。
 
-為什麼 `Affects` 要選 `AI Response`？因為 `<story>` 出現在 AI 的回覆。若只選 `User Input`，規則會檢查玩家送出的文字；Pattern 再正確，也根本看不到目標。
+為什麼 %Affects% 要選 `AI Response`？因為 `<story>` 出現在 AI 的回覆。若只選 `User Input`，規則會檢查玩家送出的文字；Pattern 再正確，也根本看不到目標。
 
-為什麼只勾 `Alter Chat Display`？因為我們正在做渲染。玩家看到的是 div，聊天記錄與後續送給模型的內容仍保留簡單的 `<story>`。若兩個 Ephemerality 選項都不勾，Regex 預設會直接改寫聊天檔案；這不是本課要做的事。
+為什麼只勾 `Alter Chat Display`？因為我們正在做渲染。玩家看到的是 div，聊天記錄與後續送給模型的內容仍保留簡單的 `<story>`。若兩個 %Ephemerality% 選項都不勾，Regex 預設會直接改寫聊天檔案；這不是本課要做的事。
 
 儲存前可用 SillyTavern Regex 編輯器的 Test Mode 再測一次。它能把同一份 script 設定直接套在測試 Input 上，比在正式聊天裡反覆碰運氣更容易定位問題。
 
