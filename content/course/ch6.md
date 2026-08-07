@@ -24,7 +24,7 @@ Regex 沒壞。真正的問題是：當同一個結束標籤出現很多次，`*
 
 # 一、先讓最直覺的 `.*` 撞牆
 
-假設 Input 是 `<thinking>A</thinking><thinking>B</thinking>`。
+假設 Input 裡有兩個 %thinking block%：`<thinking>A</thinking><thinking>B</thinking>`。
 
 開始標籤是 `<thinking>`，結束標籤是 `</thinking>`，中間長度不固定。照第三課的直覺，很自然會寫成 `<thinking>.*</thinking>`。
 
@@ -34,7 +34,7 @@ Regex 沒壞。真正的問題是：當同一個結束標籤出現很多次，`*
 
 可以把它想成 RPG 地圖上有好幾個出口。Greedy 的隊伍先衝最遠的出口；如果任務無法完成，才往回找別條路。
 
-不過類比到這裡就停。Regex 不是真的看見出口再做決定；實際機制是先盡量取長，再依後續 Pattern 是否成立進行 backtracking，也就是回溯。
+不過類比到這裡就停。Regex 不是真的看見出口再做決定；實際機制是先盡量取長，再依後續 Pattern 是否成立進行 %Backtracking%，也就是回溯。
 
 # 二、我們不是禁止它走遠，而是改成先試最近的位置
 

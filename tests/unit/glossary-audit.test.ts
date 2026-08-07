@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import test from "node:test";
 import { glossaryItems } from "../../content/glossary/index.ts";
-import lessons from "../../content/lessons/index.json" with { type: "json" };
+import { glossaryAuditDocuments } from "../../lib/content/glossary-audit-documents.ts";
 import {
   filterAuditLessons,
   filterGlossaryItems,
@@ -26,6 +26,7 @@ test("finds glossary terms and aliases with source context and risk", () => {
     ["gl-pattern", "Pattern", "low", 2],
     ["gl-lookahead", "前瞻", "high", 2],
     ["gl-pattern", "模式", "high", 2],
+    ["gl-regex", "Regex", "low", 2],
   ]);
   assert.match(candidates[0].context, /Pattern 可以搭配前瞻/);
 });
@@ -74,23 +75,32 @@ test("supports lesson and glossary filters", () => {
   assert.deepEqual(filterGlossaryItems(glossaryItems, "前瞻").map((item) => item.id), ["gl-lookahead"]);
 });
 
-test("every authored course marker resolves to a published glossary item", async () => {
+test("every marker in the Phase 3 corpus resolves to a published glossary item", async () => {
   const publishedNames = new Map<string, string>();
   for (const item of glossaryItems.filter((entry) => entry.status === "published")) {
-    for (const name of [item.term, ...item.aliases]) publishedNames.set(normalizeGlossaryName(name), item.id);
+    for (const name of [item.termEn, item.termZh, ...item.aliases]) publishedNames.set(normalizeGlossaryName(name), item.id);
   }
 
   let markerCount = 0;
-  const markedLessons = new Set<string>();
-  for (const lessonMetadata of lessons) {
-    const source = await readFile(lessonMetadata.sourceFile, "utf8");
+  const markedDocuments = new Set<string>();
+  const markedGlossaryIds = new Set<string>();
+  for (const document of glossaryAuditDocuments) {
+    const source = await readFile(document.sourceFile, "utf8");
     for (const marker of source.matchAll(/%([^%\r\n]+)%/g)) {
       markerCount++;
-      markedLessons.add(lessonMetadata.id);
-      assert.ok(publishedNames.has(normalizeGlossaryName(marker[1])), `${lessonMetadata.id}: unknown glossary marker %${marker[1]}%`);
+      markedDocuments.add(document.id);
+      const glossaryId = publishedNames.get(normalizeGlossaryName(marker[1]));
+      assert.ok(glossaryId, `${document.id}: unknown glossary marker %${marker[1]}%`);
+      markedGlossaryIds.add(glossaryId);
     }
   }
 
-  assert.equal(markerCount, 28);
-  assert.equal(markedLessons.size, 14);
+  const phase3Ids = [
+    "gl-regex", "gl-replace", "gl-input", "gl-escaping", "gl-quantifier", "gl-wildcard", "gl-backtracking", "gl-dotall",
+    "gl-html", "gl-css", "gl-json", "gl-output-contract", "gl-data-flow", "gl-thinking-block", "gl-nested-structure", "gl-html-attribute", "gl-html-sanitization", "gl-choice-block",
+    "gl-reasoning", "gl-regex-script", "gl-quick-replies", "gl-test-mode",
+  ];
+  assert.equal(markerCount, 77);
+  assert.equal(markedDocuments.size, 17);
+  for (const id of phase3Ids) assert.ok(markedGlossaryIds.has(id), `${id}: no reviewed Phase 3 marker`);
 });

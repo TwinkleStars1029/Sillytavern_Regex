@@ -64,15 +64,6 @@
   - 可能方向：補齊關鍵步驟圖片後，依照圖片順序與畫面標示調整說明。
   - 提案日期：2026-07-24
 
-- `PROP-008` `[P2]` 建立字典分類並擴充跨領域詞彙
-  - 現象：課程同時使用 Regex、程式／資料／Web 與 SillyTavern 專有名詞；現有字典尚未分類，部分新手需要的詞彙也沒有解釋。
-  - 影響：讀者不容易判斷一個名詞屬於 Regex 語法、通用程式概念，還是 SillyTavern 功能；字典繼續擴充後也會更難瀏覽。
-  - 初步分類：第一版採「Regex 語法與觀念」、「程式、資料與 Web」、「SillyTavern 功能與設定」三類。若第二類擴充後超過約 15 個詞，再評估拆成「程式與資料格式」及「Web／HTML 顯示與安全」。
-  - 內容原則：新增詞彙仍需逐篇語意審查；原則上每段最多標示一個新概念，同一術語在同一小節通常只標第一次，避免正文變成滿版提示。
-  - 可能階段：Phase 1 定義分類模型並遷移現有詞條；Phase 2 全文掃描與缺詞清單；Phase 3 新增詞條及逐篇標記；Phase 4 字典分類 UI、提示卡分類資訊與驗收。
-  - 待釐清：各分類的正式名稱、首批新增詞彙、第二類的拆分類門檻，以及課程前言與 SillyTavern 附錄是否一併納入掃描。
-  - 提案日期：2026-08-04
-
 ## 受阻
 
 <!-- 註明卡住的原因，以及解除阻礙所需的人員、資訊或決策。 -->
@@ -82,6 +73,14 @@
 <!-- 建議依月份整理，例如：### 2026-07 -->
 
 ### 2026-08
+
+- [x] `PROP-008` `[P2]` 建立字典分類並擴充跨領域詞彙（2026-08-06）
+  - 內容：掃描 17 份文件與 25 個候選，新增 22 詞，字典共 37 個雙語詞條；分類為 Regex 17、程式與資料 11、SillyTavern 9，正文共保留 77 個經審查 marker。
+  - 資料契約：正式詞與候選均使用 `termZh`／`termEn`，aliases 只保存其他名稱；修正 Reasoning／thinking、Quick Replies／STscript、g flag／Global script 等歧義。
+  - Phase 4：字典提供資料導出的分類計數、搜尋交集、獨立清除、分類 badge 與穩定深層連結；課內提示卡顯示同一共享分類 label。
+  - 無障礙與版型：分類控制具 `fieldset`／`legend`、`aria-pressed` 與 live 結果數；完成 1280px、390px、320px、light／dark、大字級、鍵盤、觸控及提示卡焦點回復驗收。
+  - 驗證：format、lint、typecheck、內容與題庫 validation、93 個內部連結、production build、101/101 主測試、7/7 安全測試、7/7 smoke、8/8 E2E、bundle 與 38 路由 production audit 通過。
+  - 文件：[`content/glossary/README.md`](content/glossary/README.md)、[`docs/PROP-008_Phase-2_缺詞掃描報告.md`](docs/PROP-008_Phase-2_缺詞掃描報告.md)、[`docs/PROP-008_開發手冊.md`](docs/PROP-008_開發手冊.md)
 
 - [x] `PROP-007` `[P2]` 為課程內的字典詞彙提供標示與即時解釋（2026-08-05）
   - 完成內容：建立 glossary lookup、全文候選掃描器與安全 HAST transformer；15 課均完成語意審查，共加入 28 個可對應已發佈字典的 marker。

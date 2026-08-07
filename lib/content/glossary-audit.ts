@@ -7,6 +7,7 @@ import { findStaticExerciseSection } from "./strip-static-exercises.ts";
 
 export type GlossaryCandidateRisk = "low" | "medium" | "high";
 export type GlossaryMatchKind = "term" | "alias";
+export type GlossaryAuditItem = Pick<GlossaryItem, "id" | "termEn" | "termZh" | "aliases"> & Partial<Pick<GlossaryItem, "status">>;
 
 export interface GlossaryAuditLesson {
   id: string;
@@ -24,7 +25,8 @@ export interface GlossaryCandidate {
   line: number;
   column: number;
   glossaryId: string;
-  term: string;
+  termEn: string;
+  termZh: string;
   matchedText: string;
   matchedName: string;
   matchKind: GlossaryMatchKind;
@@ -33,7 +35,7 @@ export interface GlossaryCandidate {
 }
 
 interface GlossaryVariant {
-  item: GlossaryItem;
+  item: GlossaryAuditItem;
   name: string;
   normalizedName: string;
   matchKind: GlossaryMatchKind;
@@ -68,23 +70,23 @@ const blockedNodeTypes = new Set([
 const ambiguousAliases = new Set(["或", "模式", "選擇", "前瞻"]);
 
 function variantRisk(name: string, matchKind: GlossaryMatchKind): GlossaryCandidateRisk {
-  if (matchKind === "term") return "low";
   if (ambiguousAliases.has(name) || /^[\p{Script=Han}]{1,2}$/u.test(name)) return "high";
+  if (matchKind === "term") return "low";
   if (/^[\x20-\x7e]+$/.test(name)) return "low";
   return "medium";
 }
 
-function buildVariants(items: GlossaryItem[]): GlossaryVariant[] {
+function buildVariants(items: GlossaryAuditItem[]): GlossaryVariant[] {
   const variants: GlossaryVariant[] = [];
   for (const item of items) {
-    if (item.status !== "published") continue;
-    for (const [index, name] of [item.term, ...item.aliases].entries()) {
+    if (item.status === "draft") continue;
+    for (const [index, name] of [item.termEn, item.termZh, ...item.aliases].entries()) {
       variants.push({
         item,
         name,
         normalizedName: normalizeGlossaryName(name),
-        matchKind: index === 0 ? "term" : "alias",
-        risk: variantRisk(name, index === 0 ? "term" : "alias"),
+        matchKind: index < 2 ? "term" : "alias",
+        risk: variantRisk(name, index < 2 ? "term" : "alias"),
       });
     }
   }
@@ -171,7 +173,7 @@ function isParentNode(node: AuditNode): node is ParentNode | Root {
 export function scanLessonGlossaryCandidates(
   lesson: GlossaryAuditLesson,
   markdown: string,
-  glossaryItems: GlossaryItem[],
+  glossaryItems: GlossaryAuditItem[],
 ): GlossaryCandidate[] {
   const source = maskStaticExerciseSection(markdown);
   const tree = unified().use(remarkParse).parse(source) as Root;
@@ -217,7 +219,8 @@ export function scanLessonGlossaryCandidates(
           line: location.line,
           column: location.column,
           glossaryId: match.variant.item.id,
-          term: match.variant.item.term,
+          termEn: match.variant.item.termEn,
+          termZh: match.variant.item.termZh,
           matchedText: textNode.value.slice(match.start, match.end),
           matchedName: match.variant.name,
           matchKind: match.variant.matchKind,
@@ -243,5 +246,5 @@ export function filterGlossaryItems(items: GlossaryItem[], query?: string): Glos
   const published = items.filter((item) => item.status === "published");
   if (!query) return published;
   const normalized = normalizeGlossaryName(query);
-  return published.filter((item) => [item.id, item.term, ...item.aliases].some((value) => normalizeGlossaryName(value) === normalized));
+  return published.filter((item) => [item.id, item.termEn, item.termZh, ...item.aliases].some((value) => normalizeGlossaryName(value) === normalized));
 }

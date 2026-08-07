@@ -26,7 +26,7 @@ Regex 是 SillyTavern 的內建擴充，通常在這裡：
 → 打開它的設定面板
 ```
 
-打開後，你會看到一個規則清單，以及一個「新增規則」的按鈕（通常是 `+` 或「New Scoped / Global Script」之類）。
+打開後，你會看到一個 %Regex script% 清單，以及一個「新增規則」的按鈕（通常是 `+` 或「New Scoped / Global Script」之類）。
 
 每一條規則，酒館稱為一個 **Regex Script（正則腳本）**。  
 你在前面課學的每一條 Find / Replace，掛進來就是一條 script。
@@ -53,7 +53,7 @@ Replace With：<div class="story-card"><div class="story-content">$1</div></div>
 
 Replace 留空的規則（例如第十一課隱藏 thinking），就是 Replace With 欄位什麼都不填。
 
-編輯器上方的 **Test Mode** 會顯示 Input 與 Output 對照。先把代表性的 AI 輸出貼入 Input，確認結果正確，再把 script 用在正式聊天。它比只在外部 Regex 工具測試更接近 SillyTavern 的實際設定。
+編輯器上方的 **%Test Mode%** 會顯示 Input 與 Output 對照。先把代表性的 AI 輸出貼入 Input，確認結果正確，再把 script 用在正式聊天。它比只在外部 Regex 工具測試更接近 SillyTavern 的實際設定。
 
 * * *
 
@@ -85,7 +85,7 @@ Replace 留空的規則（例如第十一課隱藏 thinking），就是 Replace 
 | User Input（使用者輸入） | 你自己送出的訊息 |
 | Slash Commands | 斜線指令產生的文字 |
 | World Info | 世界書內容 |
-| Reasoning | Chat Completion API 回傳的 reasoning 內容 |
+| %Reasoning% | Chat Completion API 回傳的獨立 reasoning 內容 |
 
 **本課程從第十一課到第十五課，主要處理 AI 的回覆**（thinking、story、UpdateVariable、choice 都是 AI 吐出來的）。所以一般渲染規則請先勾 **AI Response**。若模型把推理放在獨立 reasoning 欄位，而不是回覆文字內的 `<thinking>`，則要另外評估勾選 **Reasoning**。
 
@@ -124,8 +124,8 @@ Replace 留空的規則（例如第十一課隱藏 thinking），就是 Replace 
 
 | 範圍 | 意思 |
 | --- | --- |
-| Global（全域腳本） | 存在你的設定裡，套用到所有角色 |
-| Scoped（角色腳本） | 綁在某張角色卡上，匯出角色卡時會一起帶走 |
+| %Global%（全域腳本） | 存在你的設定裡，套用到所有角色 |
+| %Scoped%（角色腳本） | 綁在某張角色卡上，匯出角色卡時會一起帶走 |
 
 判斷方式：
 

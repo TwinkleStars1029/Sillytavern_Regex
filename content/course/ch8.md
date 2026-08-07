@@ -99,7 +99,7 @@
 - `([\s\S]*?)` 保存一個區塊裡的跨行資料。
 - `\s*` 接住標籤與標籤之間可忽略的排版。
 
-捕捉組從左到右編號，所以 `$1` 是 Analysis，`$2` 是 JSONPatch。Replace 將它們放進 HTML；CSS 才決定 details、div 與 pre 的外觀。Regex 不會驗證 JSONPatch 是否為合法 JSON，也不會替捕捉內容做 HTML sanitization。
+捕捉組從左到右編號，所以 `$1` 是 Analysis，`$2` 是 JSONPatch。Replace 將它們放進 HTML；CSS 才決定 details、div 與 pre 的外觀。Regex 不會驗證 JSONPatch 是否為合法 %JSON%，也不會替捕捉內容做 HTML 淨化。
 
 若在 SillyTavern 使用 `/pattern/flags` 格式，Pattern 裡字面的 `/` 需要跳脫；若同一則回覆可能有多個 UpdateVariable，才使用 `g`。同樣地，`Affects`、Ephemerality 與顯示設定仍沿用第五課的資料流判斷。
 

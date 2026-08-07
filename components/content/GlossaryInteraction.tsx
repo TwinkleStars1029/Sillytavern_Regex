@@ -3,6 +3,7 @@
 import { type FocusEvent, type KeyboardEvent as ReactKeyboardEvent, type MouseEvent, type ReactNode, useCallback, useEffect, useId, useMemo, useRef, useState } from "react";
 import { glossaryItems } from "@/content/glossary/index";
 import { getGlossaryPopoverPosition, type GlossaryPopoverPosition } from "@/lib/content/glossary-popover";
+import { glossaryCategoryLabels } from "@/lib/library/types";
 import { withBasePath } from "@/lib/paths";
 
 type OpenMode = "hover" | "focus" | "click";
@@ -197,7 +198,7 @@ export function GlossaryInteraction({ children }: { children: ReactNode }) {
           }}
         >
           <div className="glossary-popover-heading">
-            <div><span>字典詞彙</span><h2 id={titleId}>{activeItem.term}</h2></div>
+            <div><span className="glossary-popover-kicker">字典詞彙</span><h2 id={titleId}>{activeItem.termZh}</h2><p className="glossary-popover-term-en" lang="en">{activeItem.termEn}</p><p className="glossary-category-badge glossary-popover-category">{glossaryCategoryLabels.get(activeItem.category)}</p></div>
             <button type="button" className="glossary-popover-close" aria-label="關閉詞彙解釋" onClick={() => close(true)}>×</button>
           </div>
           <p id={descriptionId}>{activeItem.definition}</p>

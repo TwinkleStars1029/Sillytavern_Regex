@@ -72,7 +72,7 @@
 | `$1` | `story` 或 `content` |
 | `$2` | 標籤裡的正文 |
 
-把兩種輸出統一轉成 `<article>`，完整資料流如下：
+把兩種輸出統一轉成 `<article>`，完整%資料流%如下：
 
 ```regex-rule
 {
@@ -135,7 +135,7 @@
 
 若使用 `/pattern/flags` 格式，`<(story|content)>([\s\S]*?)<\/\1>` 裡字面 `/` 要跳脫；若 Pattern 與 flags 分欄，則可直接保留 `</\1>`。
 
-產生 `<article class="story-card">...</article>` 只完成文字到 HTML 的轉換。CSS 才負責外觀；Regex 也不是 HTML sanitizer。不要把未受限制的捕捉內容直接拼進 `class`、`data-*` 等 attribute。
+產生 `<article class="story-card">...</article>` 只完成文字到 HTML 的轉換。CSS 才負責外觀；Regex 也不會自動完成 %HTML sanitization%。不要把未受限制的捕捉內容直接拼進 `class`、`data-*` 等屬性。
 
 # 六、常見錯誤，都是「範圍」或「記憶」出問題
 

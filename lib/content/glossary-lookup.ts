@@ -8,7 +8,7 @@ export function buildGlossaryLookup(items: GlossaryItem[]): Map<string, Glossary
   const lookup = new Map<string, GlossaryItem>();
   for (const item of items) {
     if (item.status !== "published") continue;
-    for (const name of [item.term, ...item.aliases]) {
+    for (const name of [item.termEn, item.termZh, ...item.aliases]) {
       const key = normalizeGlossaryName(name);
       const existing = lookup.get(key);
       if (existing && existing.id !== item.id) throw new Error(`Glossary name collision: ${name} maps to ${existing.id} and ${item.id}`);

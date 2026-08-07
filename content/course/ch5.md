@@ -68,7 +68,7 @@
 
 SillyTavern 是持續更新的專案，選項位置與翻譯可能隨版本不同。以下依功能名稱說明；找不到相同文字時，請對照[完整設定附錄](附錄-在SillyTavern掛上規則.md)與你目前版本的介面。
 
-從 Extensions／擴充功能打開 Regex 設定，新增一條 Regex Script。這一課先用 %Global% 或 %Scoped% 都可以：所有角色都要共用就選 Global；只屬於某張角色卡、希望跟卡一起分享就選 Scoped。
+從 Extensions／擴充功能打開 Regex 設定，新增一條 %Regex Script%。這一課先用 %Global% 或 %Scoped% 都可以：所有角色都要共用就選 Global；只屬於某張角色卡、希望跟卡一起分享就選 Scoped。
 
 接著填入這組設定：
 
@@ -86,7 +86,7 @@ SillyTavern 是持續更新的專案，選項位置與翻譯可能隨版本不�
 
 為什麼只勾 `Alter Chat Display`？因為我們正在做渲染。玩家看到的是 div，聊天記錄與後續送給模型的內容仍保留簡單的 `<story>`。若兩個 %Ephemerality% 選項都不勾，Regex 預設會直接改寫聊天檔案；這不是本課要做的事。
 
-儲存前可用 SillyTavern Regex 編輯器的 Test Mode 再測一次。它能把同一份 script 設定直接套在測試 Input 上，比在正式聊天裡反覆碰運氣更容易定位問題。
+儲存前可用 SillyTavern Regex 編輯器的 %Test Mode% 再測一次。它能把同一份 script 設定直接套在測試 Input 上，比在正式聊天裡反覆碰運氣更容易定位問題。
 
 # 五、規則成功了，為什麼還不像卡片？
 
@@ -102,7 +102,7 @@ class 只是掛在 HTML 上的名稱。真正的外觀要由 CSS 提供。以下
 }
 ```
 
-不要把這段 CSS 填進 Replace With。Replace 建立 HTML 結構，自訂 CSS 才替結構上色；兩者是不同層。
+不要把這段 %CSS% 填進 Replace With。Replace 建立 HTML 結構，自訂 CSS 才替結構上色；兩者是不同層。
 
 如果畫面直接印出 `<div class="story-card">`，也不要改 Regex。先檢查 User Settings 裡的 `Show <tags> in responses` 是否需要關閉，以及目前版本的 HTML／Markdown 顯示設定。此時資料已經轉完，只是顯示層把 HTML 當成普通文字。
 
@@ -132,9 +132,9 @@ class 只是掛在 HTML 上的名稱。真正的外觀要由 CSS 提供。以下
 
 把捕捉內容塞進 HTML，不代表內容已經變安全。
 
-本課把 `$1` 放在元素內容區。日後若把模型輸出直接放進 `class`、`data-*` 或其他 attribute，引號、`<`、`>`、`&` 都可能破壞結構。不要把任意值直接拼進屬性；需要時應限制可接受值，並依 SillyTavern 當前的 sanitization 與顯示設定實測。
+本課把 `$1` 放在元素內容區。日後若把模型輸出直接放進 `class`、`data-*` 或其他 %HTML attribute%，引號、`<`、`>`、`&` 都可能破壞結構。不要把任意值直接拼進屬性；需要時應限制可接受值，並依 SillyTavern 當前的淨化與顯示設定實測。
 
-Regex 適合轉換約定好的文字格式。它不是 HTML sanitizer，也不是能可靠處理任意巢狀 HTML 的 parser。匯入別人的 script 時，先查看 Find、Replace、Affects 與 Ephemerality；不要直接啟用未知規則。
+Regex 適合轉換約定好的文字格式。它不會自動完成 %HTML sanitization%，也不能可靠處理任意巢狀 HTML。匯入別人的 script 時，先查看 Find、Replace、Affects 與 Ephemerality；不要直接啟用未知規則。
 
 # 八、本課回顧
 
@@ -144,7 +144,7 @@ Regex 適合轉換約定好的文字格式。它不是 HTML sanitizer，也不�
 
 第二，規則掛進 SillyTavern 後，還要選對 `Affects` 與 Ephemerality。做畫面渲染時，優先只勾 `Alter Chat Display`，避免改寫聊天檔案與送給模型的內容。
 
-第三，出錯時按 Input → Find → capture → Replace → Affects → display 的資料流逐層查，不要一次亂改所有設定。
+第三，出錯時按 Input → Find → capture → Replace → Affects → display 的%資料流%逐層查，不要一次亂改所有設定。
 
 所以今天的 punchline 再講一次：
 

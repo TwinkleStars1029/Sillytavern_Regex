@@ -20,9 +20,9 @@
 
 # 先把 Regex 當成一台文字偵測器
 
-先不要管特殊符號。把 Regex 當成一個 black box：你交給它一條 Pattern 和一段 Input，它回報哪些文字符合。
+先不要管特殊符號。把 %Regex% 當成一個 black box：你交給它一條 Pattern 和一段 Input，它回報哪些文字符合。
 
-Pattern 是「符合條件」，Input 是「接受檢查的原文」，match 則是實際找到的文字。
+Pattern 是「符合條件」，%Input% 是「接受檢查的原文」，match 則是實際找到的文字。
 
 假設 Pattern 是 `鳴人`，Input 是「鳴人正在吃拉麵，佐助坐在旁邊。鳴人又加點了一碗。」符合 Pattern 的位置就是兩個「鳴人」。
 
@@ -39,7 +39,7 @@ Pattern 是「符合條件」，Input 是「接受檢查的原文」，match 則
 SillyTavern 常做的不只是找位置，而是把找到的內容換掉。這時流程多一個步驟：
 
 - Find Regex 決定原文中哪些部分符合。
-- Replace With 決定每一份 match 要變成什麼。
+- %Replace With% 決定每一份 match 要變成什麼。
 
 下面是一條完整但最簡單的轉換：
 
@@ -64,7 +64,7 @@ Find 和 Replace 不是兩條互相競爭的 Regex。Regex 負責找，Replace �
 
 因為「什麼算符合」和「要找幾筆」是兩個設定。
 
-我們用 `g` flag 告訴執行器：找到一筆以後，繼續往後找。`g` 是 global 的縮寫，白話文就是「找完整段 Input 裡的全部符合項目」。
+我們用 `g` flag 告訴執行器：找到一筆以後，繼續往後找。`g` 是 global 的縮寫，在這裡表示%全域尋找%：找完一筆後繼續檢查完整段 Input；它不是 SillyTavern 的 Global script。
 
 如果工具使用 `/pattern/flags` 格式，會寫成 `/鳴人/g`；如果介面把 Pattern 與 %Flags% 分開，就在 Pattern 填 `鳴人`，Flags 選 `g`。
 

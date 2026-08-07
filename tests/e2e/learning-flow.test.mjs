@@ -69,7 +69,7 @@ test("library routes render filters, detail settings and safe Playground transfe
   const examples = await page("/examples?category=cards&difficulty=basic"); assert.equal(examples.response.status,200); assert.match(examples.html,/Regex 經典案例庫/); assert.match(examples.html,/功能/);
   const detail = await page("/examples/render-story-card"); assert.equal(detail.response.status,200); assert.match(detail.html,/Affects/); assert.match(detail.html,/Ephemerality/); assert.match(detail.html,/常見失敗格式/);
   const pipeline = await page("/examples/complete-output-pipeline"); assert.equal(pipeline.response.status,200); assert.equal((pipeline.html.match(/class="pipeline-step"/g)??[]).length,4); assert.match(pipeline.html,/4(?:<!-- -->)? 步執行後/);
-  const glossary = await page("/glossary"); assert.equal(glossary.response.status,200); assert.match(glossary.html,/捕捉組/); assert.match(glossary.html,/Lookahead/);
+  const glossary = await page("/glossary"); assert.equal(glossary.response.status,200); assert.match(glossary.html,/捕捉組/); assert.match(glossary.html,/Lookahead/); assert.match(glossary.html,/依分類瀏覽/); assert.match(glossary.html,/data-glossary-category="regex"/); assert.match(glossary.html,/Regex 語法與觀念/);
   const setup = await page("/sillytavern"); assert.equal(setup.response.status,200); assert.match(setup.html,/2026-07-16/); assert.match(setup.html,/完整附錄/); assert.match(setup.html,/AI Response/); assert.match(setup.html,/Test Mode/); assert.match(setup.html,/規則沒作用時的檢查清單/); assert.match(setup.html,/docs\.sillytavern\.app\/extensions\/regex/);
   const workflow = await page("/learn/sillytavern-regex-workflow"); assert.match(workflow.html,/href="\/sillytavern"/); assert.doesNotMatch(workflow.html,/href="\/about#sillytavern"/);
 });

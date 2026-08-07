@@ -44,5 +44,5 @@ export const contentSchemas = {
   exercise: { required: ["id", "lessonId", "order", "title", "type", "prompt", "tests", "referenceAnswer", "explanation", "status"] },
   example: { required: ["id", "slug", "title", "category", "description", "find", "flags", "replace", "input", "output", "status"] },
   cheatsheet: { required: ["id", "slug", "title", "stage", "entries", "status"] },
-  glossary: { required: ["id", "term", "aliases", "definition", "relatedLessonIds", "status"] },
+  glossary: { required: ["id", "termEn", "termZh", "aliases", "category", "definition", "syntax", "lessonIds", "exampleSlugs", "status"] },
 } as const;

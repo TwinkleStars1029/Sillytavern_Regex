@@ -61,7 +61,7 @@ function textReport(candidates: GlossaryCandidate[], lessons: GlossaryAuditLesso
     }
     for (const candidate of lessonCandidates) {
       lines.push(
-        `${candidate.sourceFile}:${candidate.line}:${candidate.column} [${candidate.risk}] ${candidate.glossaryId} · ${candidate.term} (${candidate.matchKind}: ${candidate.matchedText})`,
+        `${candidate.sourceFile}:${candidate.line}:${candidate.column} [${candidate.risk}] ${candidate.glossaryId} · ${candidate.termEn}／${candidate.termZh} (${candidate.matchKind}: ${candidate.matchedText})`,
         `  ${candidate.context}`,
       );
     }

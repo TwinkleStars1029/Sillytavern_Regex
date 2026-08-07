@@ -41,6 +41,6 @@ test("leaves percentages, unknown names and blocked elements unchanged", () => {
 });
 
 test("rejects normalized names that point to different glossary items", () => {
-  const duplicate: GlossaryItem = { ...glossaryItems[0], id: "duplicate", term: "pattern", aliases: [] };
+  const duplicate: GlossaryItem = { ...glossaryItems[0], id: "duplicate", termEn: "pattern", termZh: "重複模式", aliases: [] };
   assert.throws(() => buildGlossaryLookup([...glossaryItems, duplicate]), /Glossary name collision/);
 });

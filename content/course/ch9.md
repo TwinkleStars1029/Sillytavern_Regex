@@ -126,7 +126,7 @@ Lookahead 檢查目前位置後方。若條件在目前位置前方，就使用 
 
 Lookbehind 不是捕捉分組的升級版。若只是取得 `角色：` 後面的單行文字，`角色：([^\r\n]+)` 再用 `$1` 往往更直白。
 
-另外，Lookbehind 的支援與可接受寫法取決於 JavaScript runtime／瀏覽器。SillyTavern 與瀏覽器版本會更新；使用前請在目前環境的 Test Mode 實測，不要只因為外部測試網站成功就假設酒館一定相同。
+另外，Lookbehind 的支援與可接受寫法取決於 JavaScript runtime／瀏覽器。SillyTavern 與瀏覽器版本會更新；使用前請在目前環境的 %Test Mode% 實測，不要只因為外部測試網站成功就假設酒館一定相同。
 
 # 七、放進多條 SillyTavern 規則時，邊界就是相依關係
 
@@ -141,7 +141,7 @@ Lookahead 真正有價值的地方，常常不是單條 Pattern 比較短，而�
 
 反過來說，如果 `<content>` 本來就應由第一條一起刪除或替換，直接把它寫進普通 Pattern 更簡單。不要看到邊界就反射性加入 Lookahead。先問：**這個邊界，後面還有人要用嗎？**
 
-沿用第五課的責任邊界：Regex 只重排文字。Replace 產生的 `<details>` 是否能顯示、外觀長什麼樣，由 SillyTavern 的 HTML 顯示設定、sanitization 與 CSS 決定。
+沿用第五課的責任邊界：Regex 只重排文字。Replace 產生的 `<details>` 是否能顯示、外觀長什麼樣，由 SillyTavern 的 HTML 顯示設定、%HTML sanitization% 與 CSS 決定。
 
 # 八、遇到新需求，先問三個問題
 

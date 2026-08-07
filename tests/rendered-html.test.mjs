@@ -28,6 +28,22 @@ test("server-renders course overview and supporting routes", async () => {
   }
 });
 
+test("glossary renders explicit Chinese and English term columns", async () => {
+  const response = await render("/glossary");
+  const html = await response.text();
+  assert.equal(response.status, 200);
+  assert.match(html, /class="glossary-term-heading"/);
+  assert.match(html, /中文<\/small><strong>正規表示式<\/strong>/);
+  assert.match(html, /English<\/small><strong>Regex<\/strong>/);
+  assert.match(html, /其他名稱：/);
+  assert.match(html, /依分類瀏覽/);
+  assert.match(html, /aria-pressed="true">全部/);
+  for (const label of ["Regex 語法與觀念", "程式與資料概念", "SillyTavern 功能與設定"]) assert.match(html, new RegExp(label));
+  assert.match(html, /id="gl-regex" data-glossary-category="regex"/);
+  assert.match(html, /class="glossary-category-badge">Regex 語法與觀念/);
+  assert.match(html, /找到 <!-- -->37<!-- --> 個術語|找到 37 個術語/);
+});
+
 test("course overview renders exercise counts from the exercise catalog", async () => {
   const response = await render("/learn");
   const html = await response.text();
@@ -74,11 +90,11 @@ test("lesson renders the finalized Find, Replace and Output rule card", async ()
 
 test("all lessons server-render authored glossary markers as safe dictionary links", async () => {
   const lessons = [
-    ["regex-as-text-detector", 3], ["special-characters-and-escaping", 1], ["dot-star-plus", 3],
-    ["capture-groups-and-replacement", 1], ["sillytavern-regex-workflow", 4], ["greedy-and-lazy", 2],
-    ["groups-alternation-optionals", 1], ["multiline-and-whitespace", 3], ["lookaround", 2],
-    ["flags-and-match-modes", 1], ["hide-thinking-blocks", 2], ["render-story-card", 2],
-    ["render-json-patch", 0], ["interactive-buttons", 1], ["complete-output-system", 2],
+      ["regex-as-text-detector", 7], ["special-characters-and-escaping", 2], ["dot-star-plus", 5],
+      ["capture-groups-and-replacement", 2], ["sillytavern-regex-workflow", 10], ["greedy-and-lazy", 4],
+      ["groups-alternation-optionals", 3], ["multiline-and-whitespace", 4], ["lookaround", 4],
+      ["flags-and-match-modes", 3], ["hide-thinking-blocks", 5], ["render-story-card", 6],
+      ["render-json-patch", 3], ["interactive-buttons", 4], ["complete-output-system", 5],
   ];
   let total = 0;
   let firstLessonHtml = "";
@@ -91,7 +107,7 @@ test("all lessons server-render authored glossary markers as safe dictionary lin
     if (slug === "regex-as-text-detector") firstLessonHtml = html;
     total += count;
   }
-  assert.equal(total, 28);
+    assert.equal(total, 67);
   assert.match(firstLessonHtml, /class="glossary-interaction"/);
 
   const response = await render("/learn/regex-as-text-detector");
