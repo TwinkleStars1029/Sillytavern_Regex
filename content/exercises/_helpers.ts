@@ -25,8 +25,8 @@ function scenarioCopy(scenario: ScenarioDraft, starterInput: string, index: numb
   if (/missing|unclosed|incomplete/.test(id)) return { label: scenario.label ?? "格式不完整的文字", hint: scenario.hint ?? "檢查缺少邊界時，規則是否依題意停止或不匹配。" };
   if (/mixed/.test(id)) return { label: scenario.label ?? "混合多種內容", hint: scenario.hint ?? "檢查規則是否只改動目標內容並保留其他文字。" };
   if (/boundary|preserve|context/.test(id)) return { label: scenario.label ?? "前後還有其他文字", hint: scenario.hint ?? "檢查匹配邊界，確認前後文字不會被誤改。" };
-  if (/multi|many|three|two/.test(id) || (scenario.expectedMatches?.length ?? scenario.expectedMatchCount ?? 0) > 1) return { label: scenario.label ?? "同時出現多筆內容", hint: scenario.hint ?? "檢查規則是否能處理所有符合項目。" };
   if (/line|newline/.test(id) || input.includes("\n") && !starterInput.includes("\n")) return { label: scenario.label ?? "包含換行的文字", hint: scenario.hint ?? "檢查規則是否能正確處理換行內容。" };
+  if (/(?:^|-)(?:multi|many|three|two)(?:-|$)/.test(id) || (scenario.expectedMatches?.length ?? scenario.expectedMatchCount ?? 0) > 1) return { label: scenario.label ?? "同時出現多筆內容", hint: scenario.hint ?? "檢查規則是否能處理所有符合項目。" };
   if (index === 0 || input === starterInput) return { label: scenario.label ?? "題目中的文字", hint: scenario.hint ?? "對照題目要求，檢查匹配內容與替換結果。" };
   return { label: scenario.label ?? "不同文字情境", hint: scenario.hint ?? "檢查規則的匹配範圍是否能套用到不同文字。" };
 }
@@ -47,6 +47,7 @@ export const forbidFlags = (...flags: string[]): WritingRequirement[] => flags.m
 export const requireTechnique = (value: Extract<WritingRequirement, { type: "required-technique" }>["value"], label: string, hint: string): WritingRequirement => ({ id: `technique-${value}`, label, type: "required-technique", value, required: true, hint });
 export const requireCaptureGroups = (minimum = 1): WritingRequirement => ({ id: `capture-groups-${minimum}`, label: minimum === 1 ? "使用捕捉組保存內容" : `使用至少 ${minimum} 個捕捉組`, type: "required-capture-group", minimum, required: true, hint: "用括號保存稍後需要取用的內容。" });
 export const requireReplacementToken = (value: string): WritingRequirement => ({ id: `replacement-${value.replace("$", "")}`, label: `在 Replace 使用 ${value}`, type: "required-replacement-token", value, required: true, hint: `先用捕捉組保存內容，再以 ${value} 放回。` });
+export const requireTextConcepts = (id: string, label: string, value: string[][], hint: string): WritingRequirement => ({ id, label, type: "required-text-concepts", value, required: true, hint });
 
 export function defineExercise(value: ExerciseDraft): Exercise {
   const order = Number(value.lessonId.replace(/\D/g, ""));

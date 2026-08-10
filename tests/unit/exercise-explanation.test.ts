@@ -7,7 +7,7 @@ import { trustedReferenceRunner } from "../../lib/grading/reference-runner.ts";
 const byId = (id: string) => exercises.find((exercise) => exercise.id === id)!;
 
 test("nine-type calibration batch has complete authored guides", () => {
-  for (const id of ["l01-e01", "l01-e02", "l01-e03", "l02-e02", "l02-e05", "l04-e01", "l05-e02", "l05-e05", "l11-e03"]) {
+  for (const id of ["l01-e01", "l01-e02", "l01-e03", "l02-e02", "l02-e05", "l04-e01", "l05-e02", "l10-e02", "l11-e03"]) {
     const guide = byId(id).explanationGuide;
     assert.ok(guide, id);
     assert.ok(guide.steps.length >= 2 && guide.steps.length <= 4, id);
@@ -42,7 +42,7 @@ test("explanation models reproduce the reference and common mistake results", as
   assert.equal(design.referenceRun?.ok && design.referenceRun.replacement, "");
   assert.equal(design.wrongRun?.ok && design.wrongRun.replacement, design.input);
 
-  const flags = await buildExerciseExplanation(byId("l05-e05"), trustedReferenceRunner);
+  const flags = await buildExerciseExplanation(byId("l10-e02"), trustedReferenceRunner);
   assert.equal(flags.referenceRun?.ok && flags.referenceRun.matches.length, 1);
   assert.equal(flags.wrongRun?.ok && flags.wrongRun.matches.length, 0);
 
@@ -95,13 +95,13 @@ test("lesson 3–4 content batch reproduces multiline and capture evidence", asy
   assert.equal(singleLine.referenceRun?.ok && singleLine.referenceRun.matches[0]?.text, singleLine.input);
   assert.equal(singleLine.wrongRun?.ok && singleLine.wrongRun.matches.length, 0);
 
-  const multiline = await buildExerciseExplanation(byId("l03-e07"), trustedReferenceRunner);
-  assert.equal(multiline.referenceRun?.ok && multiline.referenceRun.matches.length, 1);
-  assert.equal(multiline.wrongRun?.ok && multiline.wrongRun.matches.length, 0);
+  const nonEmptyName = await buildExerciseExplanation(byId("l03-e07"), trustedReferenceRunner);
+  assert.equal(nonEmptyName.referenceRun?.ok && nonEmptyName.referenceRun.matches.length, 0);
+  assert.equal(nonEmptyName.wrongRun?.ok && nonEmptyName.wrongRun.matches.length, 1);
 
-  const lineBoundary = await buildExerciseExplanation(byId("l03-e08"), trustedReferenceRunner);
-  assert.deepEqual(lineBoundary.referenceRun?.ok && lineBoundary.referenceRun.matches.map((match) => match.text), ["歧墨"]);
-  assert.deepEqual(lineBoundary.wrongRun?.ok && lineBoundary.wrongRun.matches.map((match) => match.text), ["歧", "歧墨"]);
+  const minimumOne = await buildExerciseExplanation(byId("l03-e08"), trustedReferenceRunner);
+  assert.deepEqual(minimumOne.referenceRun?.ok && minimumOne.referenceRun.matches.map((match) => match.text), []);
+  assert.deepEqual(minimumOne.wrongRun?.ok && minimumOne.wrongRun.matches.map((match) => match.text), ["歧"]);
 
   const storyBox = await buildExerciseExplanation(byId("l04-e02"), trustedReferenceRunner);
   assert.equal(storyBox.referenceRun?.ok && storyBox.referenceRun.replacement, "<div class=\"story-box\">歧墨站在窗邊。</div>");

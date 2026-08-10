@@ -22,3 +22,10 @@ test("recognizes supported lesson techniques", () => {
   assert.equal(checkRequirement(requirement({ type: "required-technique", value: "backreference" }), answer).passed, true);
   assert.equal(checkRequirement(requirement({ type: "required-technique", value: "lookahead" }), answer).passed, false);
 });
+
+test("checks required explanation concepts with alternatives", () => {
+  const textAnswer = { ...answer, text: "規則處理 AI 回覆，而且只改畫面顯示。" };
+  assert.equal(checkRequirement(requirement({ type: "required-text-concepts", value: [["AI Response", "AI 回覆"], ["Alter Chat Display", "只改畫面"]] }), textAnswer).passed, true);
+  assert.equal(checkRequirement(requirement({ type: "required-text-concepts", value: [["AI Response", "AI 回覆"], ["Ephemerality"]] }), textAnswer).passed, false);
+  assert.equal(checkRequirement(requirement({ type: "required-text-concepts", value: [["Find"], ["Replace"]] }), { ...answer, text: "每條規則都會把輸入轉成卡片。" }).passed, true);
+});

@@ -39,7 +39,8 @@ export async function gradeExercise(exercise: Exercise, answer: ExerciseAnswer, 
   if (exercise.type === "open-design" && answer.text && !answer.pattern) {
     const minimum = exercise.minimumTextLength ?? 20;
     const passed = normalizeText(answer.text).length >= minimum;
-    return finalize([], exercise.scenarios.map((scenario) => scenarioResult(scenario, passed, `請至少寫 ${minimum} 個字，清楚說明設計。`)));
+    const requirementResults = exercise.requirements.map((requirement) => checkRequirement(requirement, answer));
+    return finalize(requirementResults, exercise.scenarios.map((scenario) => scenarioResult(scenario, passed, `請至少寫 ${minimum} 個字，清楚說明設計。`)));
   }
 
   const parsed = parsePattern(answer.pattern, answer.flags);
