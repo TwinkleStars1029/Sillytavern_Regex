@@ -54,3 +54,10 @@ test("turns a runner timeout into a timed-out grade", async () => {
   assert.equal(report.passed, false);
   assert.equal(report.status, "timed-out");
 });
+
+test("does not pass a long open-design answer that omits required concepts", async () => {
+  const exercise = exercises.find((item) => item.id === "l05-e07")!;
+  const report = await gradeExercise(exercise, { ...exercise.referenceAnswer, text: "這是一段長度足夠，但只重複空泛敘述且完全沒有回答資料如何從輸入流向輸出的設計說明。" }, trustedReferenceRunner);
+  assert.equal(report.passed, false);
+  assert.equal(report.requirementResults.some((item) => item.type === "required-text-concepts" && !item.passed), true);
+});

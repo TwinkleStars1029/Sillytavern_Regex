@@ -9,8 +9,8 @@ const errors: string[] = [];
 const fail = (id: string, message: string) => errors.push(`${id}: ${message}`);
 const expectedCounts: Record<string, number> = { "lesson-01": 3, "lesson-02": 5, "lesson-03": 8, "lesson-04": 10, "lesson-05": 7, "lesson-06": 5, "lesson-07": 5, "lesson-08": 5, "lesson-09": 5, "lesson-10": 5, "lesson-11": 3, "lesson-12": 3, "lesson-13": 3, "lesson-14": 3, "lesson-15": 4 };
 const behavioral = new Set(["regex-find", "regex-replace", "fix-regex", "flags", "open-design", "ordering"]);
-const supportedRequirements = new Set(["valid-pattern", "required-flag", "forbidden-flag", "required-capture-group", "required-replacement-token", "required-technique"]);
-const explanationCalibrationIds = new Set(["l01-e01", "l01-e02", "l01-e03", "l02-e02", "l02-e05", "l04-e01", "l05-e02", "l05-e05", "l11-e03"]);
+const supportedRequirements = new Set(["valid-pattern", "required-flag", "forbidden-flag", "required-capture-group", "required-replacement-token", "required-technique", "required-text-concepts"]);
+const explanationCalibrationIds = new Set(["l01-e01", "l01-e02", "l01-e03", "l02-e02", "l02-e05", "l04-e01", "l05-e02", "l10-e02", "l11-e03"]);
 
 if (exercises.length !== 78) fail("catalog", `expected 78 exercises, found ${exercises.length}`);
 const ids = new Set<string>();
@@ -31,11 +31,15 @@ for (const exercise of exercises) {
   }
   if (!exercise.scenarios.length) fail(exercise.id, "missing execution scenario");
   const scenarioIds = new Set<string>();
+  const scenarioAssertions = new Set<string>();
   for (const scenario of exercise.scenarios) {
     if (scenarioIds.has(scenario.id)) fail(exercise.id, `duplicate scenario id ${scenario.id}`);
     scenarioIds.add(scenario.id);
     if (!scenario.label.trim()) fail(exercise.id, `scenario ${scenario.id} missing label`);
     if (!scenario.hint.trim()) fail(exercise.id, `scenario ${scenario.id} missing hint`);
+    const assertion = JSON.stringify({ input: scenario.input, expectedMatches: scenario.expectedMatches, expectedMatchCount: scenario.expectedMatchCount, expectedGroups: scenario.expectedGroups, expectedOutput: scenario.expectedOutput, acceptedTexts: scenario.acceptedTexts, expectedChoiceId: scenario.expectedChoiceId, expectedOrder: scenario.expectedOrder });
+    if (scenarioAssertions.has(assertion)) fail(exercise.id, `scenario ${scenario.id} duplicates another assertion`);
+    scenarioAssertions.add(assertion);
   }
   const requirementIds = new Set<string>();
   for (const requirement of exercise.requirements) {
@@ -43,7 +47,11 @@ for (const exercise of exercises) {
     requirementIds.add(requirement.id);
     if (!supportedRequirements.has(requirement.type)) fail(exercise.id, `unsupported requirement ${requirement.type}`);
     if (!requirement.label.trim() || !requirement.hint.trim()) fail(exercise.id, `requirement ${requirement.id} needs label and hint`);
+    if (requirement.type === "required-text-concepts" && (!requirement.value.length || requirement.value.some((alternatives) => !alternatives.length || alternatives.some((term) => !term.trim())))) fail(exercise.id, `requirement ${requirement.id} needs non-empty concept alternatives`);
   }
+  if (exercise.type === "open-design" && !exercise.requirements.some((requirement) => requirement.type === "required-text-concepts")) fail(exercise.id, "open-design exercise must check its required explanation concepts");
+  const serialized = JSON.stringify(exercise);
+  if (serialized.includes("[sS]")) fail(exercise.id, "contains a runtime [sS] escape typo; source likely needs [\\s\\S]");
   if (behavioral.has(exercise.type) && exercise.type !== "ordering") {
     const inputs = exercise.scenarios.map((scenario) => scenario.input).filter((input): input is string => input !== undefined);
     if (inputs.length > 1 && new Set(inputs).size < 2) fail(exercise.id, "behavioral scenarios must use distinct inputs");

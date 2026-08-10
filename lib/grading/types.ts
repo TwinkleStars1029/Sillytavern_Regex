@@ -10,7 +10,8 @@ export type WritingRequirement =
   | (RequirementBase & { type: "required-flag" | "forbidden-flag"; value: string })
   | (RequirementBase & { type: "required-capture-group"; minimum?: number })
   | (RequirementBase & { type: "required-replacement-token"; value: string })
-  | (RequirementBase & { type: "required-technique"; value: "lazy-quantifier" | "alternation" | "backreference" | "lookahead" });
+  | (RequirementBase & { type: "required-technique"; value: "lazy-quantifier" | "alternation" | "backreference" | "lookahead" })
+  | (RequirementBase & { type: "required-text-concepts"; value: string[][] });
 
 export type ExecutionScenario = {
   id: string;
