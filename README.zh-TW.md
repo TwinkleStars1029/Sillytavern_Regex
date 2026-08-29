@@ -1,6 +1,6 @@
 # Regex Tavern 互動教室
 
-專為 SillyTavern 使用者設計的繁體中文 Regex 靜態教材網站。1.0 內容包含 15 課、77 題行為式互動練習、安全 Playground、練習／錯題中心、34 個速查模板、12 個教材案例及 15 個術語。
+專為 SillyTavern 使用者設計的繁體中文 Regex 靜態教材網站。目前包含 20 課教材，涵蓋 Regex 基礎、回應處理與世界書索引；另有 94 題行為式互動練習、安全 Playground、練習／錯題中心、44 個速查模板、17 個教材案例及 58 個術語。
 
 這是獨立製作的非官方教學資源。第三方產品名稱僅用於說明相容性與教學情境；本專案與 SillyTavern 專案、維護者及相關服務沒有隸屬、合作或背書關係，也不包含第三方 Logo 或專有素材。
 
@@ -23,7 +23,7 @@ npm run dev
 npm run quality
 ```
 
-此命令依序執行 format、lint、typecheck、內容／無障礙稽核、15 課／77 題／案例驗證、連結、unit/security、production build、bundle budget、production audit、smoke 與 E2E。
+此命令依序執行 format、lint、typecheck、內容／無障礙稽核、20 課／94 題／案例驗證、連結、unit/security、production build、bundle budget、production audit、smoke 與 E2E。
 
 ## 安全與隱私
 
@@ -35,7 +35,7 @@ npm run quality
 ## 主要路由
 
 ```text
-/learn/[slug]             15 課教材與課內題
+/learn/[slug]             20 課教材與課內題
 /playground               安全 Regex 實驗室
 /practice                 篩選、隨機與 session
 /practice/challenges      三階段與總挑戰
@@ -44,7 +44,9 @@ npm run quality
 /examples/[slug]          資料驅動案例
 /glossary                 Regex／SillyTavern 字典
 /learn/introduction       課程前言
-/sillytavern              完整非官方設定附錄
+/sillytavern              Regex／世界書設定指南入口
+/sillytavern/regex        Regex Extension 完整設定附錄
+/sillytavern/world-info   世界書完整設定附錄
 /progress                 本機學習進度
 ```
 

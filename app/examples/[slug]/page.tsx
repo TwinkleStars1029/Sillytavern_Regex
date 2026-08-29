@@ -14,6 +14,7 @@ export default async function ExamplePage({params}:Props){
  const item=exampleItems.find((x)=>x.slug===slug);if(!item)notFound();
  const lessonById=new Map(getLessons().map((lesson)=>[lesson.id,lesson]));
  const terms=glossaryItems.filter((term)=>term.exampleSlugs.includes(item.slug));
+ const setupHref=item.functions.includes("world-info-key")?"/sillytavern/world-info":"/sillytavern/regex";
  return <main className="standard-page example-detail">
   <header className="page-hero"><p className="eyebrow">{item.category} · {item.difficulty}</p><h1>{item.title}</h1><p>{item.summary}</p><Link href="/examples">← 返回案例庫</Link></header>
   <section><h2>使用情境</h2><p>{item.scenario}</p><p><strong>對應課程：</strong>{item.lessonIds.map((id)=><Link key={id} href={`/learn/${lessonById.get(id)?.slug}`}>{lessonById.get(id)?.title??id}</Link>)}</p>{terms.length>0&&<p><strong>相關術語：</strong>{terms.map((term)=><Link key={term.id} href={`/glossary#${term.id}`}>{term.termZh}（{term.termEn}）</Link>)}</p>}</section>
@@ -24,6 +25,6 @@ export default async function ExamplePage({params}:Props){
    <section><h2>規則</h2><RuleBlock find={item.find} flags={item.flags} replace={item.replace} input={item.sampleInput}/></section>
    <section className="sample-compare"><div><h2>原始輸入</h2><pre>{item.sampleInput}</pre></div><div><h2>預期結果</h2><pre>{item.expectedOutput}</pre></div></section>
   </>}
-  <section><h2>規則拆解</h2><ul>{item.breakdown.map((x)=><li key={x}>{x}</li>)}</ul><h2>SillyTavern 設定建議</h2><dl><dt>Affects</dt><dd>{item.affects}</dd><dt>Ephemerality</dt><dd>{item.ephemerality}</dd><dt>執行順序</dt><dd>{item.order}</dd></dl><p><Link href="/sillytavern">查看完整設定指南</Link></p><h2>常見失敗格式</h2><ul>{item.failures.map((x)=><li key={x}>{x}</li>)}</ul><h2>風險與限制</h2><ul>{item.warnings.map((x)=><li key={x}>{x}</li>)}</ul></section>
+  <section><h2>規則拆解</h2><ul>{item.breakdown.map((x)=><li key={x}>{x}</li>)}</ul><h2>SillyTavern 設定建議</h2><dl><dt>Affects</dt><dd>{item.affects}</dd><dt>Ephemerality</dt><dd>{item.ephemerality}</dd><dt>執行順序</dt><dd>{item.order}</dd></dl><p><Link href={setupHref}>查看完整設定指南</Link></p><h2>常見失敗格式</h2><ul>{item.failures.map((x)=><li key={x}>{x}</li>)}</ul><h2>風險與限制</h2><ul>{item.warnings.map((x)=><li key={x}>{x}</li>)}</ul></section>
  </main>
 }

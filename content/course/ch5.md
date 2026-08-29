@@ -34,10 +34,10 @@
 
 ```regex-rule
 {
-  "input": "<story>\n佐助沒有回頭，只是聲音低了下去。\n千渟站在原地，沒有追上去。\n</story>",
+  "input": "<story>\n佐助沒有回頭，只是聲音低了下去。\n鳴人站在原地，沒有追上去。\n</story>",
   "find": "<story>([\\s\\S]*?)</story>",
   "replace": "<div class=\"story-card\">$1</div>",
-  "outputHtml": "<div class=\"story-card\">\n佐助沒有回頭，只是聲音低了下去。\n千渟站在原地，沒有追上去。\n</div>"
+  "outputHtml": "<div class=\"story-card\">\n佐助沒有回頭，只是聲音低了下去。\n鳴人站在原地，沒有追上去。\n</div>"
 }
 ```
 
@@ -54,7 +54,7 @@
 ```playground-test
 {
   "pattern": "<story>([\\s\\S]*?)</story>",
-  "input": "<story>\n佐助回頭。\n千渟沒有說話。\n</story>",
+  "input": "<story>\n佐助回頭。\n鳴人沒有說話。\n</story>",
   "replace": "<div class=\"story-card\">$1</div>",
   "expectedCapture": "第 1 組：換行後的兩句正文（不含 story 開尾標籤）"
 }

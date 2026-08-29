@@ -25,7 +25,7 @@ const candidate = (
 
 export const glossaryGapCandidates: GlossaryGapCandidate[] = [
   candidate("gl-regex", "Regex", "正規表示式", [], "regex", "high", "課程主題本身尚無獨立字典定義。"),
-  candidate("gl-replace", "Replace", "替換內容", ["Replace With", "替換欄位"], "regex", "high", "與 Pattern 並列的核心操作，新手容易混淆尋找與替換。"),
+  candidate("gl-replace", "Replace With", "取代為", ["Replace", "替換欄位"], "regex", "high", "與 Pattern 並列的核心操作，新手容易混淆尋找與替換。"),
   candidate("gl-escaping", "Escaping", "跳脫", ["跳脫字元"], "regex", "high", "特殊字元教學的核心概念。"),
   candidate("gl-wildcard", "Wildcard", "萬用字元", [], "regex", "medium", "用來解釋點號的匹配角色。"),
   candidate("gl-quantifier", "Quantifier", "量詞", [], "regex", "high", "貫穿星號、加號、問號與貪婪行為。"),
@@ -46,7 +46,7 @@ export const glossaryGapCandidates: GlossaryGapCandidate[] = [
   candidate("gl-reasoning", "Reasoning", "推理欄位", ["推理來源"], "sillytavern", "high", "SillyTavern 中與 AI Response 不同的文字來源。"),
   candidate("gl-regex-script", "Regex script", "Regex 規則腳本", [], "sillytavern", "high", "連結教材 Regex 與 SillyTavern 規則實體。"),
   candidate("gl-test-mode", "Test Mode", "測試模式", [], "sillytavern", "medium", "附錄中用於驗證規則是否即時生效。"),
-  candidate("gl-macros", "Macros", "巨集", [], "sillytavern", "medium", "影響 Find Regex 是否會先展開 SillyTavern 變數。"),
+  candidate("gl-macros", "Macros in Find Regex", "巨集替換模式", ["Macros", "巨集"], "sillytavern", "medium", "影響 Find Regex 是否會先展開 SillyTavern 變數。"),
   candidate("gl-depth-range", "Min Depth / Max Depth", "最小／最大訊息深度", ["Min Depth", "Max Depth"], "sillytavern", "medium", "控制規則套用的訊息深度範圍。"),
   candidate("gl-run-on-edit", "Run On Edit", "編輯時執行", [], "sillytavern", "low", "只在特定編輯流程中需要，非課程預設。"),
 ];

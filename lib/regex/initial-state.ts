@@ -1,7 +1,7 @@
 import type { PlaygroundInitialState } from "./types.ts";
 
 export const PLAYGROUND_SESSION_KEY = "regex-playground-initial-state";
-export const defaultPlaygroundState: PlaygroundInitialState = { pattern: "佐助", flags: "g", replacement: "宇智波佐助", input: "佐助看著千渟，佐助沒有說話。" };
+export const defaultPlaygroundState: PlaygroundInitialState = { pattern: "佐助", flags: "g", replacement: "宇智波佐助", input: "佐助看著鳴人，佐助沒有說話。" };
 
 export function savePlaygroundInitialState(storage: Pick<Storage, "setItem">, state: PlaygroundInitialState): string {
   storage.setItem(PLAYGROUND_SESSION_KEY, JSON.stringify(state));

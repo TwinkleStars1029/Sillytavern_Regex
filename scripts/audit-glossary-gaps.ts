@@ -31,7 +31,7 @@ Options:
   --format <text|json|markdown>  Output format (default: text)
   --help                     Show this help
 
-The Phase 2 audit scans 15 lessons, the course introduction and the SillyTavern appendix.
+The Phase 2 audit scans 20 lessons, the course introduction and the SillyTavern appendix.
 It is read-only and never adds glossary entries or Markdown markers.`;
 
 function parseOptions(args: string[]): CliOptions {

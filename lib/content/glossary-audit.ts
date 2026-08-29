@@ -68,6 +68,7 @@ const blockedNodeTypes = new Set([
 ]);
 
 const ambiguousAliases = new Set(["或", "模式", "選擇", "前瞻"]);
+const auditExcludedNames = new Set(["name"]);
 
 function variantRisk(name: string, matchKind: GlossaryMatchKind): GlossaryCandidateRisk {
   if (ambiguousAliases.has(name) || /^[\p{Script=Han}]{1,2}$/u.test(name)) return "high";
@@ -91,7 +92,7 @@ function buildVariants(items: GlossaryAuditItem[]): GlossaryVariant[] {
     }
   }
   return variants
-    .filter((variant) => variant.normalizedName.length > 0)
+    .filter((variant) => variant.normalizedName.length > 0 && !auditExcludedNames.has(variant.normalizedName))
     .toSorted((a, b) => b.normalizedName.length - a.normalizedName.length || Number(a.matchKind === "alias") - Number(b.matchKind === "alias") || a.item.id.localeCompare(b.item.id));
 }
 

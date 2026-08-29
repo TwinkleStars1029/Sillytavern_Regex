@@ -1,6 +1,6 @@
 # Regex Tavern: Interactive Pattern Learning
 
-An interactive, Traditional Chinese learning platform that teaches practical regular expressions through 15 structured lessons, 77 behavior-graded exercises, a safe in-browser playground, review queues, reference patterns, and worked examples.
+An interactive, Traditional Chinese learning platform that teaches practical regular expressions through 20 structured lessons, 94 behavior-graded exercises, a safe in-browser playground, review queues, reference patterns, and worked examples.
 
 The product is designed for people who customize AI role-play interfaces but find conventional Regex documentation too abstract. Learners can read a concept, change a pattern, see matches and capture groups, run hidden behavioral tests, and immediately understand why an answer works.
 
@@ -12,13 +12,13 @@ Live demo: **https://twinklestars1029.github.io/Sillytavern_Regex/**
 
 ## What the project does
 
-- Guides learners through 15 lessons in three progressive stages.
-- Grades 77 exercises by observable behavior instead of exact answer strings, so alternative correct Regex solutions can pass.
+- Guides learners through 20 lessons in four progressive stages, including response processing and World Info indexing.
+- Grades 94 exercises by observable behavior instead of exact answer strings, so alternative correct Regex solutions can pass.
 - Runs user-authored Regex in a dedicated Web Worker with a 400 ms timeout, a 100,000-character input limit, and a 5,000-match limit.
 - Sanitizes generated HTML and displays it in a permissionless sandboxed iframe with a dedicated Content Security Policy.
 - Provides a free-form Playground with match highlighting, numbered and named capture groups, replacement output, and safe HTML preview.
 - Builds personalized practice sessions and a review queue from failed or revealed answers.
-- Includes 34 cheatsheet patterns, 12 worked examples, and a 15-term glossary.
+- Includes 44 cheatsheet patterns, 17 worked examples, a 58-term glossary, and separate SillyTavern Regex Extension and World Info setup guides.
 - Stores learning progress only on the learner's device. It does not collect chat content, character cards, API keys, or account data.
 
 ## Quick test
@@ -50,15 +50,15 @@ Run the complete release gate:
 npm run quality
 ```
 
-The gate covers formatting, linting, type checking, content and accessibility audits, all lesson and exercise data, internal links, unit tests, security tests, a production build, bundle budgets, 38 audited routes, smoke tests, and end-to-end learning flows.
+The gate covers formatting, linting, type checking, content and accessibility audits, all lesson and exercise data, internal links, unit tests, security tests, a production build, bundle budgets, 50 audited routes, smoke tests, and end-to-end learning flows.
 
-Latest local verification on July 16, 2026:
+Latest local verification on August 22, 2026:
 
-- 44/44 main tests passed.
+- 113/113 main tests passed.
 - 7/7 security tests passed.
 - 7/7 production smoke tests passed.
 - 8/8 end-to-end tests passed.
-- All 15 lessons, 77 exercises, 34 cheatsheets, 12 examples, and 15 glossary terms passed data validation.
+- All 20 lessons, 94 exercises, 44 cheatsheets, 17 examples, 58 glossary terms, and both SillyTavern setup guides passed data validation.
 
 ## Technical implementation
 

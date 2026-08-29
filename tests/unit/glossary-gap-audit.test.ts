@@ -8,11 +8,12 @@ import { scanLessonGlossaryCandidates } from "../../lib/content/glossary-audit.t
 import { normalizeGlossaryName } from "../../lib/content/glossary-lookup.ts";
 import { glossaryCategories } from "../../lib/library/types.ts";
 
-test("Phase 2 scans all lessons plus the introduction and SillyTavern appendix", () => {
-  assert.equal(glossaryAuditDocuments.length, 17);
+test("Phase 2 scans all lessons plus the introduction and both SillyTavern appendices", () => {
+  assert.equal(glossaryAuditDocuments.length, 23);
   assert.equal(glossaryAuditDocuments[0].id, "course-introduction");
-  assert.deepEqual(glossaryAuditDocuments.slice(1, 16).map((document) => document.id), Array.from({ length: 15 }, (_, index) => `lesson-${String(index + 1).padStart(2, "0")}`));
-  assert.equal(glossaryAuditDocuments[16].id, "sillytavern-appendix");
+  assert.deepEqual(glossaryAuditDocuments.slice(1, 21).map((document) => document.id), Array.from({ length: 20 }, (_, index) => `lesson-${String(index + 1).padStart(2, "0")}`));
+  assert.equal(glossaryAuditDocuments[21].id, "sillytavern-appendix");
+  assert.equal(glossaryAuditDocuments[22].id, "world-info-appendix");
 });
 
 test("Phase 2 candidates remain unique and published candidates keep their original IDs", () => {
@@ -46,4 +47,5 @@ test("every high-priority gap has prose evidence in the Phase 2 corpus", async (
   for (const [id, count] of counts) assert.ok(count > 0, `${id}: no prose evidence`);
   assert.ok(seenDocuments.has("course-introduction"));
   assert.ok(seenDocuments.has("sillytavern-appendix"));
+  assert.ok(seenDocuments.has("world-info-appendix"));
 });

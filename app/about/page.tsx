@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "@/components/common/BaseLink";
+import { LatestReleaseCard } from "@/components/release/LatestReleaseCard";
 import { absoluteSiteUrl } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -17,10 +18,11 @@ export default function AboutPage() {
   return (
     <main className="standard-page prose-page">
       <header className="page-hero">
-        <p className="eyebrow">About · v1.0.0</p>
+        <p className="eyebrow">About</p>
         <h1>關於本站</h1>
         <p>把難讀的 Regex 符號，整理成能一步步操作與驗證的繁體中文教材。</p>
       </header>
+      <LatestReleaseCard />
       <section>
         <h2>網站定位</h2>
         <p>

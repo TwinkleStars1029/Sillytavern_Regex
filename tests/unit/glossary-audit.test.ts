@@ -100,7 +100,7 @@ test("every marker in the Phase 3 corpus resolves to a published glossary item",
     "gl-html", "gl-css", "gl-json", "gl-output-contract", "gl-data-flow", "gl-thinking-block", "gl-nested-structure", "gl-html-attribute", "gl-html-sanitization", "gl-choice-block",
     "gl-reasoning", "gl-regex-script", "gl-quick-replies", "gl-test-mode",
   ];
-  assert.equal(markerCount, 77);
-  assert.equal(markedDocuments.size, 17);
+  assert.equal(markerCount, 120);
+  assert.equal(markedDocuments.size, 23);
   for (const id of phase3Ids) assert.ok(markedGlossaryIds.has(id), `${id}: no reviewed Phase 3 marker`);
 });

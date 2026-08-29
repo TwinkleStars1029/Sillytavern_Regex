@@ -1,4 +1,4 @@
-export const lessonStages = ["beginner", "intermediate", "applied"] as const;
+export const lessonStages = ["beginner", "intermediate", "applied", "worldbook"] as const;
 export const contentStatuses = ["draft", "coming-soon", "published"] as const;
 export const exerciseTypes = ["regex-find", "regex-replace", "predict-match", "predict-groups", "multiple-choice", "fix-regex", "flags", "open-design", "ordering"] as const;
 
