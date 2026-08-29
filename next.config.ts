@@ -1,7 +1,7 @@
 import type { NextConfig } from "next";
 
 const isGitHubPages = process.env.GITHUB_PAGES === "true";
-const githubPagesBasePath = "/Sillytavern_Regex";
+const githubPagesBasePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "/SillytavernRegex";
 
 const nextConfig: NextConfig = {
   output: isGitHubPages ? "export" : undefined,

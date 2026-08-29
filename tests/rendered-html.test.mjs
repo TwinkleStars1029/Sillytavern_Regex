@@ -19,7 +19,7 @@ async function render(pathname = "/", redirects = 0) {
 
 test("server-renders the formal homepage without starter markers", async () => {
   const response = await render(); const html = await response.text();
-  assert.equal(response.status, 200); assert.match(html, /lang="zh-Hant"/); assert.match(html, /先別急著背 Regex/); assert.match(html, /從前言開始/); assert.match(html, /查看完整學習路線/); assert.match(html, /href="(?:\/Sillytavern_Regex)?\/playground"[^>]*>我想先試試 Regex/); assert.doesNotMatch(html, /codex-preview|react-loading-skeleton/i);
+  assert.equal(response.status, 200); assert.match(html, /lang="zh-Hant"/); assert.match(html, /先別急著背 Regex/); assert.match(html, /從前言開始/); assert.match(html, /查看完整學習路線/); assert.match(html, /href="(?:\/SillytavernRegex)?\/playground"[^>]*>我想先試試 Regex/); assert.doesNotMatch(html, /codex-preview|react-loading-skeleton/i);
 });
 
 test("site navigation distributes primary and supporting destinations", async () => {
@@ -32,7 +32,7 @@ test("site navigation distributes primary and supporting destinations", async ()
   assert.equal(desktopNav.match(/<a /g)?.length, 8);
   assert.match(desktopNav, />課程<[\s\S]*>練習<[\s\S]*>速查<[\s\S]*>案例<[\s\S]*>字典<[\s\S]*>酒館設定<[\s\S]*>Playground<[\s\S]*>本站導覽</);
   assert.doesNotMatch(desktopNav, /AI 協助|學習進度|推薦網站|關於本站|版本更新/);
-  assert.doesNotMatch(footer, /href="(?:\/Sillytavern_Regex)?\/learn"/);
+  assert.doesNotMatch(footer, /href="(?:\/SillytavernRegex)?\/learn"/);
   assert.equal(footer.match(/<a /g)?.length, 5);
   assert.match(footer, />AI 協助<[\s\S]*>學習進度<[\s\S]*>推薦網站<[\s\S]*>關於本站<[\s\S]*>版本更新</);
 });
@@ -49,7 +49,7 @@ test("about page and changelog render the latest release path", async () => {
   assert.equal(aboutResponse.status, 200);
   assert.match(aboutHtml, /Latest release/);
   assert.match(aboutHtml, /v(?:<!-- -->)?1\.1\.0/);
-  assert.match(aboutHtml, /href="(?:\/Sillytavern_Regex)?\/changelog#v1-1-0"/);
+  assert.match(aboutHtml, /href="(?:\/SillytavernRegex)?\/changelog#v1-1-0"/);
 
   const changelogResponse = await render("/changelog");
   const changelogHtml = await changelogResponse.text();
@@ -91,9 +91,9 @@ test("course overview renders all four published stages", async () => {
   assert.equal(html.match(/class="lesson-number"/g)?.length, 20);
   assert.match(html, /第四階段 · 用 Regex 觸發世界書知識/);
   assert.match(html, /再照順序完成第 11～20 課即可/);
-  assert.match(html, /href="(?:\/Sillytavern_Regex)?\/learn\/world-info-regex-keys"/);
+  assert.match(html, /href="(?:\/SillytavernRegex)?\/learn\/world-info-regex-keys"/);
   for (const anchor of ["beginner", "intermediate", "applied", "final"])
-    assert.match(html, new RegExp(`href="(?:/Sillytavern_Regex)?/practice/challenges#${anchor}"`));
+    assert.match(html, new RegExp(`href="(?:/SillytavernRegex)?/practice/challenges#${anchor}"`));
   assert.equal(html.match(/Checkpoint · 階段驗收/g)?.length, 3);
 
   const progressResponse = await render("/progress");
@@ -108,10 +108,10 @@ test("site map and progress derive the complete World Info catalog totals", asyn
   assert.equal(siteMapResponse.status, 200);
   for (const marker of ["20(?:<!-- -->)? 課", "94(?:<!-- -->)? 題", "44(?:<!-- -->)? 個規則與指南", "17(?:<!-- -->)? 個可篩選案例", "58(?:<!-- -->)? 個常用術語", "世界書 · 建立索引"])
     assert.match(siteMapHtml, new RegExp(marker));
-  assert.match(siteMapHtml, /href="(?:\/Sillytavern_Regex)?\/learn\/world-info-index-system"/);
-  assert.match(siteMapHtml, /href="(?:\/Sillytavern_Regex)?\/ai-assist"[^>]*>AI 協助/);
+  assert.match(siteMapHtml, /href="(?:\/SillytavernRegex)?\/learn\/world-info-index-system"/);
+  assert.match(siteMapHtml, /href="(?:\/SillytavernRegex)?\/ai-assist"[^>]*>AI 協助/);
   assert.match(siteMapHtml, /複製 Prompt，請自己的 AI 協助解說與除錯/);
-  assert.match(siteMapHtml, /href="(?:\/Sillytavern_Regex)?\/resources"[^>]*>推薦網站/);
+  assert.match(siteMapHtml, /href="(?:\/SillytavernRegex)?\/resources"[^>]*>推薦網站/);
 
   const progressResponse = await render("/progress");
   const progressHtml = await progressResponse.text();
@@ -126,7 +126,7 @@ test("recommended resources page preserves supplied copy and external-link seman
   const html = await response.text();
   assert.equal(response.status, 200);
   assert.match(html, /推薦網站｜Regex Tavern 互動教室/);
-  assert.match(html, /class="site-footer-navigation"[\s\S]*href="(?:\/Sillytavern_Regex)?\/resources"[^>]*>推薦網站/);
+  assert.match(html, /class="site-footer-navigation"[\s\S]*href="(?:\/SillytavernRegex)?\/resources"[^>]*>推薦網站/);
   assert.equal(html.match(/class="resource-entry"/g)?.length, 10);
   assert.equal(html.match(/target="_blank" rel="noopener noreferrer"/g)?.length, 10);
   assert.match(html, /正規表達式資源/);
@@ -151,7 +151,7 @@ test("AI assist page server-renders all prompts and copy surfaces without relyin
   const html = await response.text();
   assert.equal(response.status, 200);
   assert.match(html, /AI 協助學習｜Regex Tavern 互動教室/);
-  assert.match(html, /class="site-footer-navigation"[\s\S]*href="(?:\/Sillytavern_Regex)?\/ai-assist"[^>]*>AI 協助/);
+  assert.match(html, /class="site-footer-navigation"[\s\S]*href="(?:\/SillytavernRegex)?\/ai-assist"[^>]*>AI 協助/);
   assert.match(html, /把本站教材、你的 Regex 或錯誤案例交給自己常用的 AI/);
   assert.equal(html.match(/class="prompt-card"/g)?.length, 4);
   assert.equal(html.match(/class="button secondary prompt-copy-button"/g)?.length, 4);
@@ -159,7 +159,7 @@ test("AI assist page server-renders all prompts and copy surfaces without relyin
     assert.match(html, new RegExp(marker));
   }
   assert.match(html, /role="status"/);
-  assert.match(html, /href="(?:\/Sillytavern_Regex)?\/playground"[^>]*>Regex Playground/);
+  assert.match(html, /href="(?:\/SillytavernRegex)?\/playground"[^>]*>Regex Playground/);
   assert.doesNotMatch(html, /<form/i);
 });
 
@@ -182,8 +182,8 @@ test("World Info lessons render their authored boundaries and final handoff", as
   assert.match(firstHtml, /class="sillytavern-interface-panel"/);
   assert.match(firstHtml, /05-world-info-overview\.webp/);
   assert.match(firstHtml, /06-world-info-entry-overview\.webp/);
-  assert.match(firstHtml, /href="(?:\/Sillytavern_Regex)?\/sillytavern\/world-info(?:#[^"]+)?"/);
-  assert.match(firstHtml, /href="(?:\/Sillytavern_Regex)?\/learn\/world-info-alias-indexes"/);
+  assert.match(firstHtml, /href="(?:\/SillytavernRegex)?\/sillytavern\/world-info(?:#[^"]+)?"/);
+  assert.match(firstHtml, /href="(?:\/SillytavernRegex)?\/learn\/world-info-alias-indexes"/);
 
   const secondResponse = await render("/learn/world-info-alias-indexes");
   const secondHtml = await secondResponse.text();
@@ -255,7 +255,7 @@ test("all lessons server-render authored glossary markers as safe dictionary lin
   const response = await render("/learn/regex-as-text-detector");
   const html = await response.text();
   assert.match(html, /data-glossary-id="gl-pattern"/);
-  assert.match(html, /href="(?:\/Sillytavern_Regex)?\/glossary#gl-pattern"[^>]*>Pattern<\/a>/);
+  assert.match(html, /href="(?:\/SillytavernRegex)?\/glossary#gl-pattern"[^>]*>Pattern<\/a>/);
   assert.doesNotMatch(html, /%Pattern%/);
 });
 

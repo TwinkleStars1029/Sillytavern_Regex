@@ -8,7 +8,7 @@ The product is designed for people who customize AI role-play interfaces but fin
 
 [繁體中文 README](README.zh-TW.md)
 
-Live demo: **https://twinklestars1029.github.io/Sillytavern_Regex/**
+Live demo: **https://estherairp.github.io/SillytavernRegex/**
 
 ## What the project does
 

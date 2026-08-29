@@ -4,7 +4,7 @@
 
 這是獨立製作的非官方教學資源。第三方產品名稱僅用於說明相容性與教學情境；本專案與 SillyTavern 專案、維護者及相關服務沒有隸屬、合作或背書關係，也不包含第三方 Logo 或專有素材。
 
-線上版本：**https://twinklestars1029.github.io/Sillytavern_Regex/**
+線上版本：**https://estherairp.github.io/SillytavernRegex/**
 
 ## 本機開發
 

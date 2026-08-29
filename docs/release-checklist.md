@@ -29,7 +29,7 @@
 
 - [ ] 在 repository 的 Settings → Pages 將 Source 設為 GitHub Actions。
 - [ ] 推送 `main`，確認 Deploy GitHub Pages workflow 的 build、audit 與 deploy 全部通過。
-- [ ] 確認正式 URL 為 `https://twinklestars1029.github.io/Sillytavern_Regex/`。
+- [ ] 確認正式 URL 為 `https://estherairp.github.io/SillytavernRegex/`。
 - [ ] 執行 `npm run audit:production -- <production-url>` 或正式 URL smoke 流程。
 - [ ] 檢查 robots、sitemap、favicon、manifest、OG 圖與 404。
 - [ ] 建立 release tag，保存上一個可用 artifact／版本。

@@ -72,7 +72,7 @@ The second challenge was fair grading. Exact-string grading would reject valid a
 
 ## Judge testing instructions
 
-Hosted URL: **https://twinklestars1029.github.io/Sillytavern_Regex/**
+Hosted URL: **https://estherairp.github.io/SillytavernRegex/**
 
 No login or credentials should be required. Recommended flow:
 

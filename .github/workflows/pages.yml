@@ -16,8 +16,8 @@ concurrency:
 
 env:
   GITHUB_PAGES: "true"
-  NEXT_PUBLIC_BASE_PATH: /Sillytavern_Regex
-  NEXT_PUBLIC_SITE_URL: https://twinklestars1029.github.io/Sillytavern_Regex
+  NEXT_PUBLIC_BASE_PATH: /SillytavernRegex
+  NEXT_PUBLIC_SITE_URL: https://estherairp.github.io/SillytavernRegex
 
 jobs:
   build:

@@ -2,8 +2,8 @@ import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
 import { join } from "node:path";
 
 const outputDir = join(process.cwd(), "dist", "client");
-const basePath = "/Sillytavern_Regex";
-const siteUrl = "https://twinklestars1029.github.io/Sillytavern_Regex";
+const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "/SillytavernRegex";
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://estherairp.github.io/SillytavernRegex";
 const requiredFiles = [
   "index.html",
   "learn/regex-as-text-detector/index.html",
