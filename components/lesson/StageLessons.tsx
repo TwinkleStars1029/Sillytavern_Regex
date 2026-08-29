@@ -19,7 +19,7 @@ export type LessonSummary = {
   guide?: LessonGuide;
 };
 
-const stageCheckpoints: Record<LessonStage, { title: string; description: string; href: string; label: string }> = {
+const stageCheckpoints: Partial<Record<LessonStage, { title: string; description: string; href: string; label: string }>> = {
   beginner: {
     title: "先確認：你已經能把文字找出來、留下來、換掉了嗎？",
     description: "這一關會把搜尋、量詞、捕捉組與替換串在一起。不用追求一次答對；看得出自己卡在哪個觀念，就已經有收穫。",
@@ -55,7 +55,7 @@ export function StageLessons({ title, description, lessons }: { title: string; d
   const checkpoint = firstStage && lessons.every((lesson) => lesson.stage === firstStage) ? stageCheckpoints[firstStage] : undefined;
 
   return (
-    <section className="stage-section">
+    <section className="stage-section" id={firstStage}>
       <div className="stage-heading">
         <div>
           <p>{done}/{lessons.length} 完成</p>

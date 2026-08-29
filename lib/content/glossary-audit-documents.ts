@@ -21,4 +21,11 @@ export const glossaryAuditDocuments: GlossaryAuditLesson[] = [
     title: "附錄：在 SillyTavern 裡掛上你的 Regex 規則",
     sourceFile: "content/course/附錄-在SillyTavern掛上規則.md",
   },
+  {
+    id: "world-info-appendix",
+    order: 17,
+    slug: "sillytavern-world-info",
+    title: "附錄：在 SillyTavern 裡建立與設定世界書",
+    sourceFile: "content/course/附錄-在SillyTavern設定世界書.md",
+  },
 ];

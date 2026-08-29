@@ -13,6 +13,11 @@ import ch12 from "@/content/course/ch12.md?raw";
 import ch13 from "@/content/course/ch13.md?raw";
 import ch14 from "@/content/course/ch14.md?raw";
 import ch15 from "@/content/course/ch15.md?raw";
+import ch16 from "@/content/course/ch16.md?raw";
+import ch17 from "@/content/course/ch17.md?raw";
+import ch18 from "@/content/course/ch18.md?raw";
+import ch19 from "@/content/course/ch19.md?raw";
+import ch20 from "@/content/course/ch20.md?raw";
 
 export const rawLessonSources: Record<string, string> = {
   "content/course/ch1.md": ch1,
@@ -30,4 +35,9 @@ export const rawLessonSources: Record<string, string> = {
   "content/course/ch13.md": ch13,
   "content/course/ch14.md": ch14,
   "content/course/ch15.md": ch15,
+  "content/course/ch16.md": ch16,
+  "content/course/ch17.md": ch17,
+  "content/course/ch18.md": ch18,
+  "content/course/ch19.md": ch19,
+  "content/course/ch20.md": ch20,
 };

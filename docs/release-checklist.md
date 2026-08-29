@@ -4,15 +4,26 @@
 
 - [ ] 凍結大型功能，確認 changelog 與版本。
 - [ ] 執行 `npm ci`、`npm run quality`、`npm audit --audit-level=high`。
-- [ ] 15 課、77 題、34 速查、12 案例、15 字典驗證通過。
+- [ ] 20 課、94 題、44 速查、17 案例、58 字典驗證通過。
+- [ ] `/sillytavern`、`/sillytavern/regex` 與 `/sillytavern/world-info` 的分流、圖片、錨點及 canonical 驗證通過。
+- [ ] `content/releases/index.ts`、`CHANGELOG.md` 與關於頁最新版本卡片的版本號一致。
 - [ ] 確認 `/og.png` 已由發布負責人產生，且為 1200×630。
 
 ## 必須由發布負責人完成的人工 QA
 
-- [ ] Chrome、Edge、Firefox、Safari；360px、768px、1280px。
+- [ ] Chrome、Edge、Firefox、Safari；320px、390px、768px、1280px。
 - [ ] 鍵盤完成課程題、排序題、案例載入與 Playground。
 - [ ] 200% zoom、深淺色、reduced motion、螢幕閱讀器抽查。
 - [ ] 逐頁像素／點擊 QA，確認導覽、篩選、複製與焦點。
+- [ ] `/about` 最新版本卡片、`/changelog` 時間軸與 footer「版本更新」連結在手機與桌機寬度可正常閱讀與點擊。
+
+## AI push 前確認
+
+- [ ] 已閱讀根目錄 `AGENTS.md` 的 push 前規則。
+- [ ] 已判斷本次修改是否需要版本更新紀錄，並在回覆中說明結果。
+- [ ] 若需要版本更新，已同步更新 `CHANGELOG.md` 與 `content/releases/index.ts`。
+- [ ] 已確認 `/about` 最新版本卡片、`/changelog`、`app/sitemap.ts` 與站內導覽連結一致。
+- [ ] 已執行 `npm run prepush:release`，或列出未執行原因與風險。
 
 ## GitHub Pages（只由發布負責人執行）
 

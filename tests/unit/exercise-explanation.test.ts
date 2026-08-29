@@ -71,7 +71,7 @@ test("lesson 2–3 content batch reproduces its teaching evidence", async () => 
   assert.equal(literalDot.predictionRun?.ok && literalDot.predictionRun.matches.length, 2);
 
   const anyCharacter = await buildExerciseExplanation(byId("l03-e01"), trustedReferenceRunner);
-  assert.equal(anyCharacter.predictionRun?.ok && anyCharacter.predictionRun.matches.length, 11);
+  assert.equal(anyCharacter.predictionRun?.ok && anyCharacter.predictionRun.matches.length, 12);
 
   const namedMatches = await buildExerciseExplanation(byId("l03-e02"), trustedReferenceRunner);
   assert.deepEqual(namedMatches.predictionRun?.ok && namedMatches.predictionRun.matches.map((match) => match.text), ["歧墨", "歧路", "歧視"]);
@@ -111,7 +111,7 @@ test("lesson 3–4 content batch reproduces multiline and capture evidence", asy
   assert.deepEqual(groups.predictionRun?.ok && groups.predictionRun.matches[0]?.groups.map((group) => group.value), ["地點", "南街"]);
 
   const dialogue = await buildExerciseExplanation(byId("l04-e04"), trustedReferenceRunner);
-  assert.equal(dialogue.wrongRun?.ok && dialogue.wrongRun.replacement, "<p><b>我不想再等了。</b>：千渟</p>");
+  assert.equal(dialogue.wrongRun?.ok && dialogue.wrongRun.replacement, "<p><b>我不想再等了。</b>：鳴人</p>");
 
   const typedGroups = await buildExerciseExplanation(byId("l04-e05"), trustedReferenceRunner);
   assert.deepEqual(typedGroups.predictionRun?.ok && typedGroups.predictionRun.matches[0]?.groups.map((group) => group.value), ["回憶", "佐助想起了小時候。"]);

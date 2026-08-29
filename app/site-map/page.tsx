@@ -6,6 +6,7 @@ import { glossaryItems } from "@/content/glossary/index";
 import { exercises } from "@/lib/content/exercises";
 import { getLessons } from "@/lib/content/loader";
 import { pageMetadata } from "@/lib/metadata";
+import { mobileNavigationGroups } from "@/lib/navigation";
 
 export const metadata: Metadata = pageMetadata(
   "本站導覽",
@@ -17,6 +18,7 @@ const stageLabels = {
   beginner: "初階 · 建立直覺",
   intermediate: "進階 · 控制匹配",
   applied: "應用 · 組成系統",
+  worldbook: "世界書 · 建立索引",
 } as const;
 
 const startingPoints = [
@@ -49,14 +51,16 @@ const startingPoints = [
   },
   {
     number: "04",
-    title: "要把規則放進 SillyTavern",
-    body: "對照欄位、作用範圍與測試流程，完成實際掛載。",
+    title: "要在 SillyTavern 實際設定",
+    body: "依需求選擇 Regex Extension 或世界書，對照欄位與測試流程完成設定。",
     links: [
       { href: "/sillytavern", label: "查看酒館設定指南" },
-      { href: "/learn/sillytavern-regex-workflow", label: "複習基本流程" },
+      { href: "/sillytavern/world-info", label: "建立世界書條目" },
     ],
   },
 ];
+
+const [learningNavigation, toolsNavigation, sillytavernNavigation, siteNavigation] = mobileNavigationGroups;
 
 export default function SiteMapPage() {
   const lessons = getLessons();
@@ -111,8 +115,8 @@ export default function SiteMapPage() {
           <section className="site-map-panel site-map-lessons" aria-labelledby="map-lessons">
             <div className="site-map-panel-heading">
               <div>
-                <p className="eyebrow">Learn</p>
-                <h3 id="map-lessons">課程</h3>
+                <p className="eyebrow">{learningNavigation.eyebrow}</p>
+                <h3 id="map-lessons">{learningNavigation.label}</h3>
               </div>
               <strong>{lessons.length} 課</strong>
             </div>
@@ -133,41 +137,49 @@ export default function SiteMapPage() {
               </div>
             ))}
             <p className="site-map-panel-action"><Link href="/learn">查看課程總覽與學習路線 →</Link></p>
+            <ul className="site-map-link-list">
+              {learningNavigation.items.slice(1).map((item) => {
+                const description = item.href === "/practice" ? `${publishedExercises.length} 題，${item.description}` : item.description;
+                return <li key={item.href}><Link href={item.href}>{item.label}<span>{description}</span></Link></li>;
+              })}
+              <li><Link href="/practice/challenges">綜合挑戰<span>練習跨觀念解題</span></Link></li>
+              <li><Link href="/practice/review">錯題重練<span>回到尚未通過的題目</span></Link></li>
+            </ul>
           </section>
 
           <div className="site-map-side-stack">
-            <section className="site-map-panel" aria-labelledby="map-practice">
+            <section className="site-map-panel" aria-labelledby="map-tools">
               <div className="site-map-panel-heading">
-                <div><p className="eyebrow">Practice</p><h3 id="map-practice">練習與工具</h3></div>
-                <strong>{publishedExercises.length} 題</strong>
+                <div><p className="eyebrow">{toolsNavigation.eyebrow}</p><h3 id="map-tools">{toolsNavigation.label}</h3></div>
               </div>
               <ul className="site-map-link-list">
-                <li><Link href="/practice">練習中心<span>依課程、難度與狀態篩選</span></Link></li>
-                <li><Link href="/practice/challenges">綜合挑戰<span>練習跨觀念解題</span></Link></li>
-                <li><Link href="/practice/review">錯題重練<span>回到尚未通過的題目</span></Link></li>
-                <li><Link href="/playground">Regex Playground<span>自由測試 Find 與 Replace</span></Link></li>
-                <li><Link href="/progress">學習進度<span>查看課程與練習完成狀態</span></Link></li>
+                {toolsNavigation.items.map((item) => {
+                  const description = item.href === "/cheatsheets" ? `${publishedCheatsheets.length} 個規則與指南`
+                    : item.href === "/examples" ? `${publishedExamples.length} 個可篩選案例`
+                      : item.href === "/glossary" ? `${publishedGlossary.length} 個常用術語`
+                        : item.description;
+                  return <li key={item.href}><Link href={item.href}>{item.label}<span>{description}</span></Link></li>;
+                })}
               </ul>
             </section>
 
-            <section className="site-map-panel" aria-labelledby="map-library">
+            <section className="site-map-panel" aria-labelledby="map-sillytavern">
               <div className="site-map-panel-heading">
-                <div><p className="eyebrow">Library</p><h3 id="map-library">查詢與套用</h3></div>
+                <div><p className="eyebrow">{sillytavernNavigation.eyebrow}</p><h3 id="map-sillytavern">{sillytavernNavigation.label}</h3></div>
               </div>
               <ul className="site-map-link-list">
-                <li><Link href="/cheatsheets">Regex 速查<span>{publishedCheatsheets.length} 個規則與指南</span></Link></li>
-                <li><Link href="/examples">完整案例<span>{publishedExamples.length} 個可篩選案例</span></Link></li>
-                <li><Link href="/glossary">Regex 與 SillyTavern 字典<span>{publishedGlossary.length} 個常用術語</span></Link></li>
+                {sillytavernNavigation.items.map((item) => <li key={item.href}><Link href={item.href}>{item.label}<span>{item.description}</span></Link></li>)}
+                <li><Link href="/sillytavern/regex">Regex Extension 設定<span>掛載、測試與除錯文字轉換規則</span></Link></li>
+                <li><Link href="/sillytavern/world-info">世界書設定<span>建立條目、Key、掃描、預算與遞迴</span></Link></li>
               </ul>
             </section>
 
             <section className="site-map-panel" aria-labelledby="map-support">
               <div className="site-map-panel-heading">
-                <div><p className="eyebrow">Guide</p><h3 id="map-support">設定與本站資訊</h3></div>
+                <div><p className="eyebrow">{siteNavigation.eyebrow}</p><h3 id="map-support">{siteNavigation.label}</h3></div>
               </div>
               <ul className="site-map-link-list">
-                <li><Link href="/sillytavern">SillyTavern 完整設定指南<span>掛載、測試與除錯規則</span></Link></li>
-                <li><Link href="/about">關於本站<span>網站定位、製作方式、隱私與聲明</span></Link></li>
+                {siteNavigation.items.map((item) => <li key={item.href}><Link href={item.href}>{item.label}<span>{item.description}</span></Link></li>)}
               </ul>
             </section>
           </div>

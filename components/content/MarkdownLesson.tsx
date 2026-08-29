@@ -6,10 +6,15 @@ import remarkGfm from "remark-gfm";
 import { CodeBlock } from "./CodeBlock";
 import { GlossaryInteraction } from "./GlossaryInteraction";
 import { PlaygroundTestCard, RegexRuleCard } from "./RegexRuleCard";
+import { SetupScreenshot } from "./SetupScreenshot";
+import { SillyTavernInterfaceGuide } from "./SillyTavernInterfaceGuide";
+import { SillyTavernWorldInfoGuide, SillyTavernWorldInfoPanel } from "./SillyTavernWorldInfoGuide";
 import { glossaryItems } from "@/content/glossary/index";
 import { rehypeGlossaryMarkers } from "@/lib/content/glossary-markup";
 import type { TocItem } from "@/lib/content/loader";
 import { parsePlaygroundTestBlock, parseRegexRuleBlock } from "@/lib/content/regex-rule";
+import { parseSetupScreenshotBlock } from "@/lib/content/setup-screenshot";
+import { parseWorldInfoInterfacePanel } from "@/lib/content/world-info-interface-panel";
 import { withBasePath } from "@/lib/paths";
 import { sanitizePreviewHtml } from "@/lib/security/html-preview";
 
@@ -51,6 +56,16 @@ export function MarkdownLesson({ source, toc }: { source: string; toc: TocItem[]
       if (language === "playground-test") {
         const test = parsePlaygroundTestBlock(code);
         if (test) return <PlaygroundTestCard {...test} />;
+      }
+      if (language === "sillytavern-ui-guide") return <SillyTavernInterfaceGuide />;
+      if (language === "world-info-ui-guide") return <SillyTavernWorldInfoGuide />;
+      if (language === "world-info-ui-panel") {
+        const panel = parseWorldInfoInterfacePanel(code);
+        if (panel) return <SillyTavernWorldInfoPanel panel={panel} />;
+      }
+      if (language === "sillytavern-shot") {
+        const screenshot = parseSetupScreenshotBlock(code);
+        if (screenshot) return <SetupScreenshot {...screenshot} />;
       }
       return <CodeBlock code={code} language={language} />;
     },

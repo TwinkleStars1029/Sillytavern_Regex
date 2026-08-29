@@ -13,7 +13,12 @@ import { lesson12Exercises } from "./lesson-12.ts";
 import { lesson13Exercises } from "./lesson-13.ts";
 import { lesson14Exercises } from "./lesson-14.ts";
 import { lesson15Exercises } from "./lesson-15.ts";
+import { lesson16Exercises } from "./lesson-16.ts";
+import { lesson17Exercises } from "./lesson-17.ts";
+import { lesson18Exercises } from "./lesson-18.ts";
+import { lesson19Exercises } from "./lesson-19.ts";
+import { lesson20Exercises } from "./lesson-20.ts";
 import { challengeExercises } from "./challenges.ts";
 
-export const exercises = [...lesson01Exercises, ...lesson02Exercises, ...lesson03Exercises, ...lesson04Exercises, ...lesson05Exercises, ...lesson06Exercises, ...lesson07Exercises, ...lesson08Exercises, ...lesson09Exercises, ...lesson10Exercises, ...lesson11Exercises, ...lesson12Exercises, ...lesson13Exercises, ...lesson14Exercises, ...lesson15Exercises, ...challengeExercises];
+export const exercises = [...lesson01Exercises, ...lesson02Exercises, ...lesson03Exercises, ...lesson04Exercises, ...lesson05Exercises, ...lesson06Exercises, ...lesson07Exercises, ...lesson08Exercises, ...lesson09Exercises, ...lesson10Exercises, ...lesson11Exercises, ...lesson12Exercises, ...lesson13Exercises, ...lesson14Exercises, ...lesson15Exercises, ...lesson16Exercises, ...lesson17Exercises, ...lesson18Exercises, ...lesson19Exercises, ...lesson20Exercises, ...challengeExercises];
 export const exercisesByLesson = (lessonId: string) => exercises.filter((exercise) => exercise.lessonId === lessonId).toSorted((a, b) => a.order - b.order);

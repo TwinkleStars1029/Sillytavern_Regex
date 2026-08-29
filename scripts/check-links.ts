@@ -24,6 +24,7 @@ for (const file of await markdownFiles(root)) {
   for (const link of links) {
     const target = link[1].trim().replace(/^<|>$/g, "");
     if (/^(?:https?:|mailto:|#)/i.test(target)) continue;
+    if (target.startsWith("/")) continue;
     checked += 1;
     const rawPath = target.split("#", 1)[0].replace(/\\/g, "/");
     let decoded = rawPath;

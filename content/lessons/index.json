@@ -60,33 +60,63 @@
     "sourceFile": "content/course/ch10.md", "status": "published", "updatedAt": "2026-07-14"
   },
   {
-    "id": "lesson-11", "order": 11, "slug": "hide-thinking-blocks", "title": "隱藏 AI 的思考區塊",
-    "description": "先辨認推理來源，再決定顯示層與送模層的處理方式。", "stage": "applied",
-    "objectives": ["區分 inline thinking 與獨立 reasoning 來源", "搭配 Affects 與 Ephemerality 安全處理顯示"], "prerequisites": ["lesson-10"],
-    "sourceFile": "content/course/ch11.md", "status": "published", "updatedAt": "2026-07-23"
+    "id": "lesson-11", "order": 11, "slug": "hide-thinking-blocks", "title": "優化 AI 回覆——從隱藏思考區塊開始",
+    "description": "建立 AI 回覆處理資料流，並從隱藏思考區塊開始清理模型輸出。", "stage": "applied",
+    "objectives": ["說明正規表示式擴充如何清理、渲染、驗收與重組 AI 回覆", "區分回覆內的 thinking 與獨立推理欄位，安全處理顯示"], "prerequisites": ["lesson-10"],
+    "sourceFile": "content/course/ch11.md", "status": "published", "updatedAt": "2026-08-26"
   },
   {
-    "id": "lesson-12", "order": 12, "slug": "render-story-card", "title": "把 story 變成正文卡",
+    "id": "lesson-12", "order": 12, "slug": "render-story-card", "title": "把 story 標籤變成正文卡",
     "description": "用同名標籤配對與清楚分組，安全渲染 story/content。", "stage": "applied",
     "objectives": ["用反向引用避免混搭開尾標籤", "建立支援跨行內容的正文卡"], "prerequisites": ["lesson-11"],
-    "sourceFile": "content/course/ch12.md", "status": "published", "updatedAt": "2026-07-23"
+    "sourceFile": "content/course/ch12.md", "status": "published", "updatedAt": "2026-08-26"
   },
   {
-    "id": "lesson-13", "order": 13, "slug": "render-json-patch", "title": "拆解巢狀輸出區塊——以 UpdateVariable 為例",
+    "id": "lesson-13", "order": 13, "slug": "render-json-patch", "title": "拆解巢狀輸出區塊",
     "description": "驗證必要子區塊後才渲染，並讓不完整資料保留原樣。", "stage": "applied",
     "objectives": ["驗證 Analysis 與 JSONPatch 的完整結構", "區分正式成功卡與外層除錯包裝"], "prerequisites": ["lesson-12"],
-    "sourceFile": "content/course/ch13.md", "status": "published", "updatedAt": "2026-07-23"
+    "sourceFile": "content/course/ch13.md", "status": "published", "updatedAt": "2026-08-26"
   },
   {
     "id": "lesson-14", "order": 14, "slug": "interactive-buttons", "title": "選項資料與互動邊界",
     "description": "分清輸出資料、Regex 視覺轉換與真正互動三層責任。", "stage": "applied",
     "objectives": ["辨識資料、畫面與行為的責任邊界", "把 choice 安全轉成純顯示結構"], "prerequisites": ["lesson-10"],
-    "sourceFile": "content/course/ch14.md", "status": "published", "updatedAt": "2026-07-23"
+    "sourceFile": "content/course/ch14.md", "status": "published", "updatedAt": "2026-08-26"
   },
   {
-    "id": "lesson-15", "order": 15, "slug": "complete-output-system", "title": "把四種資料組成一套輸出協議",
+    "id": "lesson-15", "order": 15, "slug": "complete-output-system", "title": "把 AI 回覆規則組成一套輸出協議",
     "description": "以輸出契約、相依關係與測試矩陣整合四類資料。", "stage": "applied",
     "objectives": ["設計 thinking、story、UpdateVariable、choice 輸出契約", "由相依關係排序並以測試矩陣驗收"], "prerequisites": ["lesson-11", "lesson-12", "lesson-13", "lesson-14"],
-    "sourceFile": "content/course/ch15.md", "status": "published", "updatedAt": "2026-07-23"
+    "sourceFile": "content/course/ch15.md", "status": "published", "updatedAt": "2026-08-26"
+  },
+  {
+    "id": "lesson-16", "order": 16, "slug": "world-info-regex-keys", "title": "世界書怎麼運作？認識一般關鍵字與正規關鍵字",
+    "description": "理解世界書的生成前資料流，並選擇一般關鍵字或正規關鍵字。", "stage": "worldbook",
+    "objectives": ["說明世界書從掃描到插入提示內容的資料流", "區分一般關鍵字、正規關鍵字與正規表示式擴充"], "prerequisites": ["lesson-10"],
+    "sourceFile": "content/course/ch16.md", "status": "published", "updatedAt": "2026-08-26"
+  },
+  {
+    "id": "lesson-17", "order": 17, "slug": "world-info-alias-indexes", "title": "建立第一個正規關鍵字與別名索引",
+    "description": "從第一個 `/pattern/flags` 開始，整合別名、空白與格式變體。", "stage": "worldbook",
+    "objectives": ["建立不依賴取代階段的第一個正規關鍵字", "用分組、選擇分支與旗標整理別名"], "prerequisites": ["lesson-16"],
+    "sourceFile": "content/course/ch17.md", "status": "published", "updatedAt": "2026-08-26"
+  },
+  {
+    "id": "lesson-18", "order": 18, "slug": "world-info-precise-triggers", "title": "降低誤觸發——不要看到一個字就載入無關設定",
+    "description": "使用語境、附加篩選條件與排除條件縮小觸發範圍。", "stage": "worldbook",
+    "objectives": ["辨認過度寬鬆的世界書索引", "設計主要關鍵字與附加篩選條件的分工"], "prerequisites": ["lesson-17"],
+    "sourceFile": "content/course/ch18.md", "status": "published", "updatedAt": "2026-08-26"
+  },
+  {
+    "id": "lesson-19", "order": 19, "slug": "world-info-scan-scope", "title": "世界書到底掃描了哪些訊息？",
+    "description": "從掃描深度、匹配來源與預算追查世界書為何啟用或沉默。", "stage": "worldbook",
+    "objectives": ["理解世界書掃描資料流", "區分尋找規則、掃描設定與預算問題"], "prerequisites": ["lesson-16"],
+    "sourceFile": "content/course/ch19.md", "status": "published", "updatedAt": "2026-08-26"
+  },
+  {
+    "id": "lesson-20", "order": 20, "slug": "world-info-index-system", "title": "設計一套可維護的世界書索引協議",
+    "description": "以責任卡、相依關係與測試矩陣整合多筆世界書條目。", "stage": "worldbook",
+    "objectives": ["建立世界書索引責任卡", "驗收別名、排除、掃描與遞迴案例"], "prerequisites": ["lesson-17", "lesson-18", "lesson-19"],
+    "sourceFile": "content/course/ch20.md", "status": "published", "updatedAt": "2026-08-26"
   }
 ]

@@ -41,7 +41,9 @@ function normalizeMarkdown(source: string, lesson: Lesson): string {
     "6~10課的綜合練習.md": "/learn",
     "6~10課的模板速查表.md": "/learn",
     "11~15課的模板速查表.md": "/learn",
-    "附錄-在SillyTavern掛上規則.md": "/sillytavern",
+    "16~20課的世界書索引速查表.md": "/cheatsheets?stage=applied",
+    "附錄-在SillyTavern掛上規則.md": "/sillytavern/regex",
+    "附錄-在SillyTavern設定世界書.md": "/sillytavern/world-info",
   });
   normalized = normalized.replace(/\]\(6~10課的綜合練習\.md\)/g, "](/practice/challenges#intermediate)");
   normalized = normalized.replace(/\]\(([^)#]+\.md)(#[^)]+)?\)/g, (full, file: string, hash = "") => routeByFile[file] ? `](${routeByFile[file]}${hash})` : full);

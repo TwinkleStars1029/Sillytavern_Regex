@@ -54,4 +54,24 @@ export const exampleVerificationCases: Record<string, ExampleVerificationCase[]>
     { id: "multiple", label: "摺疊多段 thinking", input: "<thinking>A</thinking><thinking>B</thinking>", expectedOutput: "<details class=\"thinking-box\"><summary>內部思考</summary><div>A</div></details><details class=\"thinking-box\"><summary>內部思考</summary><div>B</div></details>" },
     { id: "unclosed", label: "缺尾標籤時保留原文", input: "<thinking>A", expectedOutput: "<thinking>A" },
   ],
+  "ex-wi-character-alias": [
+    { id: "short-name", label: "簡稱也會命中", input: "佐助沒有回答。", expectedOutput: "【佐助條目命中】沒有回答。" },
+    { id: "unrelated", label: "其他人物不會命中", input: "鳴人走進房間。", expectedOutput: "鳴人走進房間。" },
+  ],
+  "ex-wi-location-alias": [
+    { id: "alternate-script", label: "日文漢字別名會命中", input: "目的地是木ノ葉隠れ。", expectedOutput: "目的地是【木葉條目命中】。" },
+    { id: "other-village", label: "其他村落不會命中", input: "目的地是砂隱村。", expectedOutput: "目的地是砂隱村。" },
+  ],
+  "ex-wi-precise-event": [
+    { id: "exact", label: "完整事件名稱會命中", input: "黑門事件仍未落幕。", expectedOutput: "【黑門事件條目命中】仍未落幕。" },
+    { id: "ordinary-door", label: "普通的門不會命中", input: "請把黑色的門關上。", expectedOutput: "請把黑色的門關上。" },
+  ],
+  "ex-wi-speaker-action": [
+    { id: "player", label: "玩家訊息中的行動會命中", input: "\x01玩家:打開寶箱", expectedOutput: "【玩家開箱條目命中】" },
+    { id: "character", label: "角色訊息中的同一句不會命中", input: "\x01角色:我會打開寶箱", expectedOutput: "\x01角色:我會打開寶箱" },
+  ],
+  "ex-wi-negative-context": [
+    { id: "candidate", label: "地點語境先成為候選", input: "龍之谷位於北方。", expectedOutput: "【龍之谷候選】位於北方。" },
+    { id: "key-only", label: "同名遊戲仍會通過 Key，須交給 Filter 排除", input: "登入龍之谷遊戲伺服器。", expectedOutput: "登入【龍之谷候選】遊戲伺服器。" },
+  ],
 };
